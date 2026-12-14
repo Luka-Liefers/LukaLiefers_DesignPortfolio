@@ -148,42 +148,61 @@ img { display: block; }
   font-size: 1.5rem; font-weight: 600; color: var(--text-white); position: absolute;
   transition: opacity 0.3s ease, transform 0.3s ease; z-index: 1;
 }
-.connect-link { opacity: 0; transform: translateY(10px); font-size: 1rem !important; font-weight: 400; text-transform: uppercase; letter-spacing: 0.15em; }
+.connect-link { opacity: 0; transform: translateY(10px); font-size: 1.3rem !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
 .connect-card:hover .connect-text,
 .connect-card:focus-visible .connect-text { opacity: 0; transform: translateY(-10px); }
 .connect-card:hover .connect-link,
 .connect-card:focus-visible .connect-link { opacity: 1; transform: translateY(0); }
 
 /* Falling stars behind the landing page and the 404 page.
-   The star layer is oversized up/left and slid with `transform`, which the GPU
-   composites, instead of animating background-position (a full repaint every
-   frame). Offsets are chosen so the stars travel the exact same path as before. */
+   Six star tiles of unrelated sizes overlap, so the pattern never visibly repeats.
+   The layer is skewed so a straight fall reads as the old diagonal drift, and it slides
+   with `transform` (GPU-composited, no repainting). One loop falls 800px, a multiple
+   of every tile height, so it restarts seamlessly. */
 .notfound-page::before,
 .homepage::before {
   content: "";
-  position: absolute; top: -400px; left: -100px; right: 0; bottom: 0; z-index: 0;
-  background-position: 100px 200px;
+  position: fixed; top: -800px; left: calc(-25vh - 200px); right: 0; bottom: 0; z-index: 0;
+  transform-origin: 0 0;
   will-change: transform;
   background-image:
-    radial-gradient(2px 2px at 20px 30px, white, transparent),
-    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 90px 40px, white, transparent),
-    radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.9), transparent),
-    radial-gradient(1px 1px at 160px 20px, white, transparent),
-    radial-gradient(2px 2px at 200px 60px, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1px 1px at 50px 100px, white, transparent),
-    radial-gradient(2px 2px at 100px 120px, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 180px 110px, white, transparent),
-    radial-gradient(2px 2px at 70px 150px, rgba(255,255,255,0.9), transparent);
-  background-size: 250px 200px;
-  animation: fallingStars 8s linear infinite;
+    radial-gradient(2px 2px at 101px 12px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 93px 149px, white, transparent),
+    radial-gradient(1px 1px at 9px 22px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 35px 123px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 30px 289px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 298px 31px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 25px 113px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 148px 53px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 292px 315px, white, transparent),
+    radial-gradient(2px 2px at 52px 595px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 190px 99px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 288px 61px, white, transparent),
+    radial-gradient(2px 2px at 254px 696px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 160px 476px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 185px 306px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 357px 798px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 294px 307px, white, transparent),
+    radial-gradient(2px 2px at 175px 746px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 311px 74px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 84px 775px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 250px 431px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 285px 586px, white, transparent),
+    radial-gradient(2px 2px at 179px 608px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 35px 95px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 33px 62px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 145px 733px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 11px 472px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 312px 119px, rgba(255,255,255,0.9), transparent);
+  background-size: 173px 160px, 229px 200px, 229px 200px, 311px 400px, 311px 400px, 311px 400px, 311px 400px, 263px 100px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 397px 800px, 331px 800px, 331px 800px, 331px 800px, 331px 800px, 331px 800px, 331px 800px, 331px 800px, 331px 800px, 331px 800px;
+  animation: fallingStars 16s linear infinite;
 }
 /* Behind the cards: the page is its own stacking context so the stars sit above its background. */
 .homepage, .notfound-page { position: relative; isolation: isolate; overflow: hidden; }
 .homepage::before, .notfound-page::before { z-index: -1; pointer-events: none; }
 @keyframes fallingStars {
-  0%   { transform: translate(0, 0); }
-  100% { transform: translate(100px, 400px); }
+  from { transform: skewX(14deg) translateY(0); }
+  to   { transform: skewX(14deg) translateY(800px); }
 }
 
 /* Thumbnail cards */
