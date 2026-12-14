@@ -164,12 +164,17 @@ img { display: block; }
   border: 3px solid rgba(255, 255, 255, 0.8);
 }
 /* Slide at least 5.5rem so even short cards (e.g. Branding) fully uncover the title. */
-.thumb-card:hover .thumb-image { transform: rotate(-10deg) translate(5%, max(30%, 5.5rem)); }
+.thumb-card:hover .thumb-image,
+.thumb-card:focus-visible .thumb-image { transform: rotate(-10deg) translate(5%, max(30%, 5.5rem)); }
 .thumb-title {
   position: absolute; top: 2.5rem; left: 2.5rem;
   font-size: 1.2rem; font-weight: 400; color: #2a2a2a; text-align: left; z-index: 0;
 }
 @media (min-width: 1440px) { .thumb-title { top: 3rem; left: 3rem; } }
+@media (hover: none) { .thumb-image { height: calc(100% - 4.5rem); } }
+
+/* One visible keyboard focus ring for every link and button. */
+:focus-visible { outline: 2px solid var(--purple-3); outline-offset: 3px; }
 
 .thumb-1 { grid-column: 6 / 9; grid-row: 1 / 5; }
 .thumb-4 { grid-column: 6 / 9; grid-row: 5 / 9; }
@@ -342,7 +347,7 @@ img { display: block; }
 .project-bar {
   width: 100%; background: transparent; border: none;
   border-bottom: 1px solid rgba(255,255,255,0.2); color: #fff;
-  text-align: left; cursor: pointer; transition: background-color 0.3s ease;
+  text-align: left; transition: background-color 0.3s ease;
   padding: 0; font-family: inherit;
 }
 .project-bar:first-child { border-top: 1px solid rgba(255,255,255,0.2); }
@@ -350,6 +355,7 @@ img { display: block; }
 .project-bar.expanded { background-color: rgba(139,92,246,0.1); }
 
 .project-bar-header {
+  width: 100%; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   display: grid; grid-template-columns: 60px 1fr 100px 1fr;
   align-items: center; padding: 2.5rem 2rem; gap: 2rem;
 }
@@ -359,10 +365,11 @@ img { display: block; }
 .project-tags { font-size: 0.85rem; color: rgba(255,255,255,0.4); text-align: right; }
 
 .project-details-wrapper {
-  display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s ease-out; overflow: hidden;
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  /* visibility waits for the collapse to finish, so closed projects aren't read out by screen readers. */
+  transition: grid-template-rows 0.4s ease-out, visibility 0s 0.4s; overflow: hidden;
 }
-.project-details-wrapper.open { grid-template-rows: 1fr; }
+.project-details-wrapper.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.4s ease-out, visibility 0s; }
 .project-details {
   min-height: 0; padding: 0 2rem; padding-left: calc(60px + 4rem);
   opacity: 0; transition: opacity 0.3s ease, padding 0.4s ease;
@@ -424,7 +431,7 @@ img { display: block; }
   .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 1rem; }
   .hero-card { grid-column: 1 / -1; grid-row: auto; min-height: 350px; }
   .connect-card { grid-column: 1 / -1; grid-row: auto; min-height: 80px; }
-  .thumb-1, .thumb-2, .thumb-3, .thumb-4 { grid-column: span 1; grid-row: auto; min-height: 180px; }
+  .thumb-1, .thumb-2, .thumb-3, .thumb-4 { grid-column: span 1; grid-row: auto; min-height: 240px; }
   .resume-card { grid-column: 1 / -1; grid-row: auto; min-height: 150px; }
   .thumb-title { font-size: 1rem; top: 2rem; left: 2rem; }
   .hero-overlay h1 { font-size: 2rem; }
@@ -439,10 +446,11 @@ img { display: block; }
   .card { border-radius: 1rem; border-width: 2px; }
   .hero-card { min-height: 300px; }
   .connect-card { min-height: 70px; }
-  .thumb-1, .thumb-2, .thumb-3, .thumb-4 { min-height: 150px; }
+  .thumb-1, .thumb-2, .thumb-3, .thumb-4 { min-height: 240px; }
   .thumb-title { font-size: 0.9rem; top: 1.5rem; left: 1.5rem; }
   .thumb-image { border-width: 2px; }
-  .thumb-card:hover .thumb-image { transform: none; }
+  .thumb-card:hover .thumb-image,
+.thumb-card:focus-visible .thumb-image { transform: none; }
   .resume-card { min-height: 120px; }
   .resume-card .resume-text { font-size: clamp(2rem, 12vw, 4rem); }
   .hero-overlay { padding: 1rem; }

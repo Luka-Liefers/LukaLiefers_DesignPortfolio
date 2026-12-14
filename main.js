@@ -301,6 +301,7 @@ function playTransitionSound() {
       const w = other.querySelector(".project-details-wrapper");
       const isTarget = other === bar;
       other.classList.toggle("expanded", isTarget);
+      other.querySelector(".project-bar-header").setAttribute("aria-expanded", isTarget);
       if (w) w.classList.toggle("open", isTarget);
     });
     buildPreview(bar);
@@ -309,10 +310,12 @@ function playTransitionSound() {
   projectBars.forEach((bar) => {
     const wrapper = bar.querySelector(".project-details-wrapper");
     if (!wrapper) return;
-    bar.addEventListener("click", () => {
+    const header = bar.querySelector(".project-bar-header");
+    header.addEventListener("click", () => {
       if (bar.classList.contains("expanded")) {
         // Collapse: stop the carousel; the left highlight image stays.
         bar.classList.remove("expanded");
+        header.setAttribute("aria-expanded", "false");
         wrapper.classList.remove("open");
         if (carouselStop) {
           carouselStop();
