@@ -145,10 +145,10 @@ function playTransitionSound() {
 
   // Each Visuals category folder, with its sequential image count + extension.
   const FOLDERS = {
-    illustration: { dir: "illustration", ext: "png", count: 3 },
-    photography: { dir: "photography", ext: "jpg", count: 31 },
-    "3d-modeling": { dir: "3d-modeling", ext: "png", count: 1 },
-    branding: { dir: "branding", ext: "png", count: 2 },
+    illustration: { dir: "illustration", ext: "webp", count: 3 },
+    photography: { dir: "photography", ext: "webp", count: 31 },
+    "3d-modeling": { dir: "3d-modeling", ext: "webp", count: 1 },
+    branding: { dir: "branding", ext: "webp", count: 2 },
   };
 
   function imagesFor(bar) {
@@ -197,6 +197,8 @@ function playTransitionSound() {
       img.src = images[idx];
       img.classList.add("is-fade");
       if (counter) counter.textContent = idx + 1 + " / " + images.length;
+      // Warm the cache with the next image so the following slide appears instantly.
+      if (images.length > 1) new Image().src = images[(idx + 1) % images.length];
     }
 
     if (images.length > 1) {
