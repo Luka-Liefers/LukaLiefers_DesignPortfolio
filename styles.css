@@ -394,6 +394,8 @@ img { display: block; }
   padding: 0.4rem 0.85rem; font: inherit; font-size: 1.1rem; line-height: 1;
   cursor: pointer; transition: background-color 0.2s ease;
 }
+.carousel-btn { display: flex; align-items: center; justify-content: center; }
+.carousel-btn svg { width: 0.9em; height: 0.9em; display: block; }
 .carousel-btn:hover { background: var(--coral-solid); }
 .carousel-btn:focus-visible { outline: 2px solid var(--coral-light); outline-offset: -2px; }
 .carousel-counter {

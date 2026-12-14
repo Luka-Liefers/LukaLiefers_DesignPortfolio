@@ -141,13 +141,13 @@
       prevBtn.type = "button";
       prevBtn.className = "carousel-btn carousel-prev";
       prevBtn.setAttribute("aria-label", "Previous image");
-      prevBtn.innerHTML = "‹";
+      prevBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
       const nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "carousel-btn carousel-next";
       nextBtn.setAttribute("aria-label", "Next image");
-      nextBtn.innerHTML = "›";
+      nextBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
       counter = document.createElement("div");
       counter.className = "carousel-counter";
