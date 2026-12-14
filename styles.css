@@ -154,11 +154,11 @@ img { display: block; }
 .connect-card:hover .connect-link,
 .connect-card:focus-visible .connect-link { opacity: 1; transform: translateY(0); }
 
-/* Falling-stars overlay (404 card, and behind the landing page).
+/* Falling stars behind the landing page and the 404 page.
    The star layer is oversized up/left and slid with `transform`, which the GPU
    composites, instead of animating background-position (a full repaint every
    frame). Offsets are chosen so the stars travel the exact same path as before. */
-.notfound-card::before,
+.notfound-page::before,
 .homepage::before {
   content: "";
   position: absolute; top: -400px; left: -100px; right: 0; bottom: 0; z-index: 0;
@@ -179,8 +179,8 @@ img { display: block; }
   animation: fallingStars 8s linear infinite;
 }
 /* Behind the cards: the page is its own stacking context so the stars sit above its background. */
-.homepage { position: relative; isolation: isolate; }
-.homepage::before { z-index: -1; pointer-events: none; }
+.homepage, .notfound-page { position: relative; isolation: isolate; overflow: hidden; }
+.homepage::before, .notfound-page::before { z-index: -1; pointer-events: none; }
 @keyframes fallingStars {
   0%   { transform: translate(0, 0); }
   100% { transform: translate(100px, 400px); }
@@ -291,6 +291,7 @@ img { display: block; }
 .notfound-text { margin-top: 1rem; color: rgba(255, 255, 255, 0.7); }
 .notfound-link { color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
 .notfound-card:hover .notfound-link { color: #fff; }
+.notfound-card.has-shader > span { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
 
 /* =========================================================
    RESUME PAGE — accordion
@@ -564,7 +565,7 @@ img { display: block; }
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .notfound-card::before,
+  .notfound-page::before,
   .homepage::before {
     animation: none !important;
   }

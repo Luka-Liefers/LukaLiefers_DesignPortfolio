@@ -293,12 +293,12 @@
 
 /* ---------------------------------------------------------
    Card gradient: the ShaderGradient scene (built from gradient/ into assets/js/gradient.js)
-   renders once, off-screen, and each of the CONNECT, RESUME and highlight cards shows its own
+   renders once, off-screen, and each of the CONNECT, RESUME, highlight and 404 cards shows its own
    slice of it, like windows onto the same surface. It loads after the page has appeared;
    until then (or without WebGL) the cards keep their CSS backgrounds. Reduced motion: still frame.
    --------------------------------------------------------- */
 (function () {
-  const cards = document.querySelectorAll(".connect-card, .resume-card, .thumb-card");
+  const cards = document.querySelectorAll(".connect-card, .resume-card, .thumb-card, .notfound-card");
   if (!cards.length) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
