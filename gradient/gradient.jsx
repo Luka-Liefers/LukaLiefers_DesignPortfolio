@@ -7,7 +7,7 @@ export function mount(el, { still = false } = {}) {
   createRoot(el).render(
     <ShaderGradientCanvas
       style={{ position: "absolute", inset: 0 }}
-      pixelDensity={3}
+      pixelDensity={1}
       fov={45}
       pointerEvents="none"
       lazyLoad={false}
@@ -34,9 +34,9 @@ export function mount(el, { still = false } = {}) {
         fov={45}
         frameRate={10}
         gizmoHelper="hide"
-        grain="on"
+        grain="off"
         lightType="3d"
-        pixelDensity={3}
+        pixelDensity={1}
         positionX={0}
         positionY={0}
         positionZ={0}
