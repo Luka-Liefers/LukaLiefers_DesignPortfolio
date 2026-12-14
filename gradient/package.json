@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-gradient",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild gradient.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../assets/js/gradient.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Luka-Liefers/LukaLiefers_DesignPortfolio.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Luka-Liefers/LukaLiefers_DesignPortfolio/issues"
+  },
+  "homepage": "https://github.com/Luka-Liefers/LukaLiefers_DesignPortfolio#readme",
+  "devDependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@shadergradient/react": "^2.4.20",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.169.0"
+  },
+  "private": true
+}

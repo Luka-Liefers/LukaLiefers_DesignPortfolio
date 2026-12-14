@@ -292,102 +292,61 @@
 })();
 
 /* ---------------------------------------------------------
-   Card gradient: one slow WebGL wave (dark, coral, white, grain) drawn once per frame
-   and shown through the CONNECT, RESUME and highlight cards, like windows onto the same surface.
-   Without WebGL the cards keep their CSS backgrounds; with reduced motion it is a still frame.
+   Card gradient: the ShaderGradient scene (built from gradient/ into assets/js/gradient.js)
+   renders once, off-screen, and each of the CONNECT, RESUME and highlight cards shows its own
+   slice of it, like windows onto the same surface. It loads after the page has appeared;
+   until then (or without WebGL) the cards keep their CSS backgrounds. Reduced motion: still frame.
    --------------------------------------------------------- */
 (function () {
   const cards = document.querySelectorAll(".connect-card, .resume-card, .thumb-card");
   if (!cards.length) return;
-  const field = document.createElement("canvas");
-  const gl = field.getContext("webgl", { antialias: false, alpha: false });
-  if (!gl) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const vert = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
-  const frag = `precision mediump float;
-uniform vec2 uRes; uniform float uTime;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
-}
-float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.0; a *= 0.5; } return v; }
-void main() {
-  vec2 uv = gl_FragCoord.xy / uRes.y;
-  float c = cos(-1.05), s = sin(-1.05);
-  uv = mat2(c, -s, s, c) * uv;
-  float t = uTime * 0.075;
-  vec2 q = vec2(fbm(uv * 1.5 + t), fbm(uv * 1.5 - t + 3.1));
-  float n = fbm(uv * vec2(1.5, 0.8) + q * 1.5 + vec2(t * 0.6, 0.0));
-  vec3 col = mix(vec3(0.0), vec3(0.102), smoothstep(0.08, 0.3, n));
-  col = mix(col, vec3(1.0, 0.369, 0.357), smoothstep(0.36, 0.6, n));
-  col = mix(col, vec3(1.0), smoothstep(0.7, 0.88, n) * 0.6);
-  col = col * 1.1 + (hash(gl_FragCoord.xy) - 0.5) * 0.08;
-  gl_FragColor = vec4(col, 1.0);
-}`;
-  function shader(type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    return sh;
+  function start() {
+    const host = document.createElement("div");
+    host.className = "gradient-source";
+    host.setAttribute("aria-hidden", "true");
+    document.body.appendChild(host);
+    import("./assets/js/gradient.js").then(({ mount }) => {
+      mount(host, { still });
+      waitForCanvas(host);
+    }).catch(() => host.remove()); // no gradient: cards keep their CSS backgrounds
   }
-  const prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vert));
-  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, frag));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, "uRes");
-  const uTime = gl.getUniformLocation(prog, "uTime");
 
-  const SCALE = 0.5; // half resolution: the wave is soft, so this halves the GPU work unseen
-  const targets = [...cards].map((card) => {
-    const cv = document.createElement("canvas");
-    cv.className = "card-shader";
-    cv.setAttribute("aria-hidden", "true");
-    card.prepend(cv);
-    card.classList.add("has-shader");
-    return { card, cv, ctx: cv.getContext("2d") };
-  });
-
-  function size() {
-    field.width = Math.ceil(innerWidth * SCALE);
-    field.height = Math.ceil(innerHeight * SCALE);
-    gl.viewport(0, 0, field.width, field.height);
-    gl.uniform2f(uRes, field.width, field.height);
-    targets.forEach((t) => {
-      t.cv.width = Math.max(1, Math.round(t.card.clientWidth * SCALE));
-      t.cv.height = Math.max(1, Math.round(t.card.clientHeight * SCALE));
+  function waitForCanvas(host) {
+    const field = host.querySelector("canvas");
+    if (!field || !field.width) return requestAnimationFrame(() => waitForCanvas(host));
+    const targets = [...cards].map((card) => {
+      const cv = document.createElement("canvas");
+      cv.className = "card-shader";
+      cv.setAttribute("aria-hidden", "true");
+      card.prepend(cv);
+      card.classList.add("has-shader");
+      return { card, cv, ctx: cv.getContext("2d") };
     });
+    const SCALE = 0.5; // the card copies stay soft; half size keeps the copying cheap
+    function size() {
+      targets.forEach((t) => {
+        t.cv.width = Math.max(1, Math.round(t.card.clientWidth * SCALE));
+        t.cv.height = Math.max(1, Math.round(t.card.clientHeight * SCALE));
+      });
+    }
+    size();
+    new ResizeObserver(size).observe(document.body);
+    let last = 0;
+    (function loop(now) {
+      requestAnimationFrame(loop); // paused by the browser in background tabs
+      if (now - last < (still ? 500 : 33)) return; // ~30 fps copies; a still frame needs few
+      last = now;
+      const k = field.width / innerWidth; // canvas pixels per CSS pixel
+      targets.forEach((t) => {
+        const r = t.card.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return; // off screen: skip
+        t.ctx.drawImage(field, r.left * k, r.top * k, r.width * k, r.height * k, 0, 0, t.cv.width, t.cv.height);
+      });
+    })(0);
   }
 
-  function draw(time) {
-    gl.uniform1f(uTime, 8 + time / 1000);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    targets.forEach((t) => {
-      const r = t.card.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return; // off screen: skip
-      t.ctx.drawImage(field, r.left * SCALE, r.top * SCALE, r.width * SCALE, r.height * SCALE, 0, 0, t.cv.width, t.cv.height);
-    });
-  }
-
-  size();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    draw(0);
-    new ResizeObserver(() => { size(); draw(0); }).observe(document.body);
-    return;
-  }
-  new ResizeObserver(size).observe(document.body);
-  addEventListener("resize", size);
-  let last = 0;
-  (function loop(now) {
-    requestAnimationFrame(loop); // the browser pauses this in background tabs
-    if (now - last < 33) return; // about 30 fps is plenty for a slow wave
-    last = now;
-    draw(now);
-  })(0);
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start);
 })();

@@ -217,8 +217,10 @@ img { display: block; }
   .thumb-card:focus-visible .thumb-image { transform: none; }
 }
 
-/* Animated card gradient (main.js): the canvas sits behind the card's content; without it the CSS background shows. */
+/* Animated card gradient (ShaderGradient, via main.js): the canvas sits behind the card's content; without it the CSS background shows. */
 .has-shader { isolation: isolate; }
+/* The ShaderGradient scene renders here, invisible; main.js copies each card's slice from it. */
+.gradient-source { position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: -1; }
 .card-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
 .thumb-card.has-shader .thumb-title { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .connect-card.has-shader .connect-text,
