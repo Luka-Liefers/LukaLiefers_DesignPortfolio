@@ -141,7 +141,7 @@ img { display: block; }
 /* Connect card */
 .connect-card {
   grid-column: 1 / 6; grid-row: 8 / 9;
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  background: var(--bg-dark);
   display: flex; align-items: center; justify-content: center; position: relative;
 }
 .connect-text, .connect-link {
@@ -260,7 +260,7 @@ img { display: block; }
 /* Resume card */
 .resume-card {
   grid-column: 9 / 13; grid-row: 6 / 9;
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  background: var(--bg-dark);
   display: flex; align-items: center; justify-content: center;
   position: relative; overflow: hidden;
 }
