@@ -1,18 +1,30 @@
 // The landing-page card gradient: ShaderGradient with the exact settings from shadergradient.co.
 // Build with `npm run build` in this folder; it writes ../assets/js/gradient.js (commit that file).
+import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
+import { useThree } from "@react-three/fiber";
 import { ShaderGradientCanvas, ShaderGradient } from "@shadergradient/react";
 
-export function mount(el, { still = false } = {}) {
+// Draw only when main.js asks (about 30 times a second, and only while a card is on screen)
+// instead of at the screen's full refresh rate. The animation clock runs on real time, so the speed is unchanged.
+function OnDemand({ onReady }) {
+  const setFrameloop = useThree((s) => s.setFrameloop);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => { setFrameloop("demand"); onReady(invalidate); }, []);
+  return null;
+}
+
+export function mount(el, { still = false, density = 1, onReady = () => {} } = {}) {
   createRoot(el).render(
     <ShaderGradientCanvas
       style={{ position: "absolute", inset: 0 }}
-      pixelDensity={1}
+      pixelDensity={density}
       fov={45}
       pointerEvents="none"
       lazyLoad={false}
       preserveDrawingBuffer // lets main.js copy each card's slice of the canvas
     >
+      <OnDemand onReady={onReady} />
       <ShaderGradient
         control="props"
         animate={still ? "off" : "on"}

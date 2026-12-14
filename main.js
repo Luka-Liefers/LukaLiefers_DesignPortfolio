@@ -301,6 +301,9 @@
   const cards = document.querySelectorAll(".connect-card, .resume-card, .thumb-card, .notfound-card");
   if (!cards.length) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Phones and tablets draw the scene at half size: it's soft, so it looks the same for a quarter of the work.
+  const density = window.matchMedia("(max-width: 1024px)").matches ? 0.5 : 1;
+  let redraw = () => {};
 
   function start() {
     const host = document.createElement("div");
@@ -308,7 +311,7 @@
     host.setAttribute("aria-hidden", "true");
     document.body.appendChild(host);
     import("./assets/js/gradient.js").then(({ mount }) => {
-      mount(host, { still });
+      mount(host, { still, density, onReady: (fn) => (redraw = fn) });
       waitForCanvas(host);
     }).catch(() => host.remove()); // no gradient: cards keep their CSS backgrounds
   }
@@ -339,9 +342,14 @@
       if (now - last < (still ? 500 : 33)) return; // ~30 fps copies; a still frame needs few
       last = now;
       const k = field.width / innerWidth; // canvas pixels per CSS pixel
-      targets.forEach((t) => {
+      const seen = targets.filter((t) => {
         const r = t.card.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return; // off screen: skip
+        return r.bottom > 0 && r.top < innerHeight;
+      });
+      if (!seen.length) return; // no gradient card on screen: the scene isn't drawn at all
+      redraw(); // ask for the next frame; copy the one already drawn
+      seen.forEach((t) => {
+        const r = t.card.getBoundingClientRect();
         t.ctx.drawImage(field, r.left * k, r.top * k, r.width * k, r.height * k, 0, 0, t.cv.width, t.cv.height);
       });
     })(0);
