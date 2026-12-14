@@ -208,7 +208,7 @@ img { display: block; }
 /* Thumbnail cards */
 .thumb-card {
   border-radius: 1.5rem; overflow: hidden; position: relative;
-  background: linear-gradient(135deg, #e8e1f8, #c4b4e8, #a5a5d4);
+  background: var(--bg-dark);
 }
 /* At rest the image tucks into the card's bottom-right corner: the card's own outline and rounded
    corner frame those two sides, so the image only draws its top and left edges (no double line, no gap). */
@@ -229,7 +229,7 @@ img { display: block; }
 .thumb-card:focus-visible .thumb-image { transform: rotate(-10deg) translate(5%, max(30%, 5.5rem)); }
 .thumb-title {
   position: absolute; top: 2.5rem; left: 2.5rem;
-  font-size: 1.2rem; font-weight: 400; color: #2a2a2a; text-align: left; z-index: 0;
+  font-size: 1.2rem; font-weight: 400; color: #fff; text-align: left; z-index: 0;
 }
 @media (min-width: 1440px) { .thumb-title { top: 3rem; left: 3rem; } }
 /* Phones, tablets and touch screens: title always visible in a slim band, image flush below it. */
@@ -245,7 +245,7 @@ img { display: block; }
 /* The ShaderGradient scene renders here, invisible; main.js copies each card's slice from it. */
 .gradient-source { position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: -1; }
 .card-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
-.thumb-card.has-shader .thumb-title { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+.thumb-card.has-shader .thumb-title { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .connect-card.has-shader .connect-text,
 .connect-card.has-shader .connect-link { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 
