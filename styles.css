@@ -95,7 +95,7 @@ img { display: block; }
 .hero-text p { font-size: 1.4rem; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
 .hero-text .highlight { font-size: 2rem; font-weight: 700; margin-left: 2rem; }
 
-/* Holographic hero: tilts toward the pointer; a rainbow foil and a soft glare follow it.
+/* Holographic hero: tilts toward the pointer; a coral foil and a soft glare follow it.
    main.js sets --mx/--my (pointer position) and --rx/--ry (tilt) while the mouse is over it. */
 .card.hero-card {
   transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -109,9 +109,10 @@ img { display: block; }
 }
 .hero-card::before {
   z-index: 1;
+  /* Coral foil: bands of the accent, its light and deep shades, and near-white highlights. */
   background: repeating-linear-gradient(110deg,
-    hsl(2 100% 73%) 0%, hsl(53 100% 69%) 5%, hsl(93 100% 69%) 10%,
-    hsl(176 100% 76%) 15%, hsl(228 100% 74%) 20%, hsl(283 100% 73%) 25%, hsl(2 100% 73%) 30%);
+    var(--coral) 0%, var(--coral-light) 5%, #ffe1df 10%,
+    var(--coral-light) 15%, var(--coral-solid) 20%, var(--coral) 25%, var(--coral) 30%);
   background-size: 300% 300%;
   background-position: var(--mx, 50%) var(--my, 50%);
   mix-blend-mode: screen;
