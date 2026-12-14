@@ -347,14 +347,11 @@
       if (now - scrolledAt < 250) return; // mid-scroll on a phone: hold the last frame
       last = now;
       const k = field.width / innerWidth; // canvas pixels per CSS pixel
-      const seen = targets.filter((t) => {
-        const r = t.card.getBoundingClientRect();
-        return r.bottom > 0 && r.top < innerHeight;
-      });
-      if (!seen.length) return; // no gradient card on screen: the scene isn't drawn at all
       redraw(); // ask for the next frame; copy the one already drawn
-      seen.forEach((t) => {
+      // Every card keeps updating, on screen or not, so a card you scroll to shows the current frame.
+      targets.forEach((t) => {
         const r = t.card.getBoundingClientRect();
+        if (!small && (r.bottom < 0 || r.top > innerHeight)) return; // desktop slices follow the screen: copied as they scroll in
         if (small) {
           // Each card gets its own fixed band of the scene, so nothing jumps when scrolling stops.
           // Bands come from the lower half, which is coral; the top holds the white highlight.
