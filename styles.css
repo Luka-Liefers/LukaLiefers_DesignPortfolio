@@ -15,9 +15,9 @@
   --bg-dark: #1a1a1a;
   --card-bg: #2a2a2a;
   --border-color: #4a4a4a;
-  --coral-solid: #d9534f;
-  --coral: #ef6f6c;
-  --coral-light: #f4a09e;
+  --coral-solid: #e8423f;
+  --coral: #ff5e5b;
+  --coral-light: #ff9896;
   --text-white: #ffffff;
   --text-gray: #a0a0a0;
 }
@@ -266,7 +266,7 @@ img { display: block; }
 }
 .item-bar:last-child { border-bottom: none; }
 .item-bar:hover { background-color: rgba(255,255,255,0.05); }
-.item-bar.expanded { background-color: rgba(239,111,108,0.1); }
+.item-bar.expanded { background-color: rgba(255,94,91,0.1); }
 
 .item-bar-header {
   display: grid; grid-template-columns: 60px 1fr 150px 1fr;
@@ -295,8 +295,8 @@ img { display: block; }
 }
 .item-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .tag {
-  padding: 0.4rem 1rem; background: rgba(239,111,108,0.2);
-  border: 1px solid rgba(239,111,108,0.4); border-radius: 2rem;
+  padding: 0.4rem 1rem; background: rgba(255,94,91,0.2);
+  border: 1px solid rgba(255,94,91,0.4); border-radius: 2rem;
   font-size: 0.85rem; color: var(--coral-light);
 }
 
@@ -350,7 +350,7 @@ img { display: block; }
 }
 .project-bar:first-child { border-top: 1px solid rgba(255,255,255,0.2); }
 .project-bar:hover { background-color: rgba(255,255,255,0.05); }
-.project-bar.expanded { background-color: rgba(239,111,108,0.1); }
+.project-bar.expanded { background-color: rgba(255,94,91,0.1); }
 
 .project-bar-header {
   width: 100%; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
