@@ -110,6 +110,14 @@
       if (images.length < 2 || timer || hovered || document.hidden) return;
       timer = setInterval(() => show(idx + 1), 5000);
     }
+    function onEnter() {
+      hovered = true;
+      stopAuto();
+    }
+    function onLeave() {
+      hovered = false;
+      startAuto();
+    }
     // Pause while the browser tab is in the background; resume on return.
     function onVisibility() {
       if (document.hidden) stopAuto();
@@ -157,29 +165,25 @@
         startAuto();
       });
 
-      // One tab in the bottom-right corner: ‹  01 / 31  ›
+      // Own row above the image, so the buttons stay put when the frame changes shape.
       const controls = document.createElement("div");
       controls.className = "carousel-controls";
       controls.append(prevBtn, counter, nextBtn);
-      wrap.appendChild(controls);
-      wrap.addEventListener("mouseenter", () => {
-        hovered = true;
-        stopAuto();
-      });
-      wrap.addEventListener("mouseleave", () => {
-        hovered = false;
-        startAuto();
-      });
+      container.appendChild(controls);
+      container.addEventListener("mouseenter", onEnter);
+      container.addEventListener("mouseleave", onLeave);
       document.addEventListener("visibilitychange", onVisibility);
     }
 
     container.appendChild(wrap);
     show(0);
     startAuto();
-    // Tear-down: stop the timer and drop the tab-visibility listener.
+    // Tear-down: stop the timer and drop the listeners (the container outlives this carousel).
     return function () {
       stopAuto();
       document.removeEventListener("visibilitychange", onVisibility);
+      container.removeEventListener("mouseenter", onEnter);
+      container.removeEventListener("mouseleave", onLeave);
     };
   }
 

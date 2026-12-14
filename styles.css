@@ -318,7 +318,7 @@ img { display: block; }
 
 .image-area { flex: 1; min-height: 0; padding: 0 2rem 2rem; container-type: size; }
 /* The frame hugs each image: as large as the column allows, never any empty bars. */
-.image-area .carousel-img { max-width: calc(100cqw - 4px); max-height: calc(100cqh - 4px); }
+.image-area .carousel-img { max-width: calc(100cqw - 4px); max-height: calc(100cqh - 4px - 3rem); }
 @media (min-width: 901px) { .project-carousel { display: none; } }
 @keyframes fadeIn {
   0%   { opacity: 0; transform: scale(0.98); }
@@ -377,15 +377,13 @@ img { display: block; }
   display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh;
 }
 .carousel-img.is-fade { animation: fadeIn 0.45s ease; }
-/* Controls: one solid tab tucked into the bottom-right corner, framed by the
-   same thin white line as the image — ‹  01 / 31  › — no floating buttons. */
+/* Controls: ‹  01 / 31  › in a fixed row above the image (2.25rem + 0.75rem gap = 3rem),
+   so they never move when the frame changes shape. */
 .carousel-controls {
-  position: absolute; right: 0; bottom: 0; z-index: 2;
-  display: flex; align-items: stretch;
+  display: inline-flex; align-items: stretch; height: 2.25rem; margin-bottom: 0.75rem;
   background: var(--bg-dark);
-  border-top: 2px solid rgba(255, 255, 255, 0.3);
-  border-left: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-left-radius: 0.6rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.6rem;
   overflow: hidden;
 }
 .carousel-btn {
