@@ -310,9 +310,9 @@ img { display: block; }
 .projects-page h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
 .projects-page .subtitle { margin-top: 1.5rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
 
-.image-area { flex: 1; min-height: 0; padding: 0 2rem 2rem; display: flex; }
-.image-area .carousel { height: 100%; }
-.image-area .carousel-img { height: 100%; object-fit: contain; }
+.image-area { flex: 1; min-height: 0; padding: 0 2rem 2rem; container-type: size; }
+/* The frame hugs each image: as large as the column allows, never any empty bars. */
+.image-area .carousel-img { max-width: calc(100cqw - 4px); max-height: calc(100cqh - 4px); }
 @media (min-width: 901px) { .project-carousel { display: none; } }
 @keyframes fadeIn {
   0%   { opacity: 0; transform: scale(0.98); }
@@ -364,12 +364,11 @@ img { display: block; }
 
 /* ---- Image carousel (cycles all images in a project's folder) ---- */
 .carousel {
-  position: relative; width: 100%; border-radius: 1rem; overflow: hidden;
+  position: relative; width: fit-content; max-width: 100%; border-radius: 1rem; overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
 }
 .carousel-img {
-  display: block; width: 100%; height: 340px; object-fit: cover;
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh;
 }
 .carousel-img.is-fade { animation: fadeIn 0.45s ease; }
 /* Controls: one solid tab tucked into the bottom-right corner, framed by the
@@ -462,7 +461,6 @@ img { display: block; }
   .project-year { display: none; }
   .project-details { padding-left: 2rem; padding-right: 2rem; flex-direction: column; }
   .project-carousel { flex: none; max-width: 100%; width: 100%; }
-  .project-carousel .carousel-img { height: 260px; }
   .carousel-btn { padding: 0.6rem 1.1rem; }
 }
 
