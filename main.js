@@ -319,9 +319,9 @@ void main() {
   float t = uTime * 0.075;
   vec2 q = vec2(fbm(uv * 1.5 + t), fbm(uv * 1.5 - t + 3.1));
   float n = fbm(uv * vec2(1.5, 0.8) + q * 1.5 + vec2(t * 0.6, 0.0));
-  vec3 col = mix(vec3(0.0), vec3(0.102), smoothstep(0.05, 0.25, n));
-  col = mix(col, vec3(1.0, 0.369, 0.357), smoothstep(0.3, 0.55, n));
-  col = mix(col, vec3(1.0), smoothstep(0.66, 0.85, n) * 0.6);
+  vec3 col = mix(vec3(0.0), vec3(0.102), smoothstep(0.08, 0.3, n));
+  col = mix(col, vec3(1.0, 0.369, 0.357), smoothstep(0.36, 0.6, n));
+  col = mix(col, vec3(1.0), smoothstep(0.7, 0.88, n) * 0.6);
   col = col * 1.1 + (hash(gl_FragCoord.xy) - 0.5) * 0.08;
   gl_FragColor = vec4(col, 1.0);
 }`;

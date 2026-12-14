@@ -152,12 +152,10 @@ img { display: block; }
 .connect-card:hover .connect-link,
 .connect-card:focus-visible .connect-link { opacity: 1; transform: translateY(0); }
 
-/* Falling-stars overlay (shared).
+/* Falling-stars overlay (404 card).
    The star layer is oversized up/left and slid with `transform`, which the GPU
    composites, instead of animating background-position (a full repaint every
    frame). Offsets are chosen so the stars travel the exact same path as before. */
-.connect-card::before,
-.resume-card::before,
 .notfound-card::before {
   content: "";
   position: absolute; top: -400px; left: -100px; right: 0; bottom: 0; z-index: 0;
@@ -550,8 +548,6 @@ img { display: block; }
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .connect-card::before,
-  .resume-card::before,
   .notfound-card::before {
     animation: none !important;
   }
