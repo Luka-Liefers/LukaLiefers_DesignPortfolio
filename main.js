@@ -1,90 +1,4 @@
 /* ---------------------------------------------------------
-   Subtle UI sound — a soft wind swoosh generated with the Web
-   Audio API (no audio file needed): brown noise with a sweeping
-   band-pass. Played when navigating to another page.
-   --------------------------------------------------------- */
-let _audioCtx = null;
-function playTransitionSound() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!_audioCtx) _audioCtx = new AC();
-    if (_audioCtx.state === "suspended") _audioCtx.resume();
-
-    const ctx = _audioCtx;
-    const t = ctx.currentTime;
-    const dur = 0.6;
-
-    // Brown noise (softer, deeper than white noise → reads as rushing air).
-    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < data.length; i++) {
-      const white = Math.random() * 2 - 1;
-      last = (last + 0.02 * white) / 1.02;
-      data[i] = last * 3.5;
-    }
-    const src = ctx.createBufferSource();
-    src.buffer = buffer;
-
-    // Resonant band-pass with a gentle sweep → a soft wind gust.
-    const filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.Q.value = 2.4;
-    filter.frequency.setValueAtTime(320, t);
-    filter.frequency.exponentialRampToValueAtTime(760, t + dur * 0.5);
-    filter.frequency.exponentialRampToValueAtTime(380, t + dur);
-
-    // Tame any remaining high hiss.
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 1200;
-
-    // Slow swell in, gentle fade out.
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.linearRampToValueAtTime(0.07, t + 0.16);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-    src.connect(filter).connect(lp).connect(gain).connect(ctx.destination);
-    src.start(t);
-    src.stop(t + dur);
-  } catch (e) {
-    /* Audio unavailable — ignore. */
-  }
-}
-
-/* ---------------------------------------------------------
-   Page-transition sound — play the wind swoosh when the user
-   clicks an internal link to another page, briefly delaying
-   the navigation so the sound is heard before the page unloads.
-   --------------------------------------------------------- */
-(function () {
-  function isInternalPageLink(a) {
-    const href = a.getAttribute("href");
-    if (!href) return false;
-    if (a.target && a.target !== "_self") return false;
-    if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return false;
-    if (/^https?:\/\//i.test(href)) return false; // external
-    return /\.html(\?|#|$)/.test(href); // internal page, e.g. work.html?project=...
-  }
-
-  document.addEventListener("click", (e) => {
-    if (e.defaultPrevented || e.button !== 0) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let new-tab etc. through
-    const a = e.target.closest("a[href]");
-    if (!a || !isInternalPageLink(a)) return;
-
-    e.preventDefault();
-    playTransitionSound();
-    const href = a.getAttribute("href");
-    setTimeout(() => {
-      window.location.href = href;
-    }, 320);
-  });
-})();
-
-/* ---------------------------------------------------------
    RESUME block letters (homepage) — each letter nudges to a
    small random offset on hover and eases back on leave,
    matching the behaviour on lukaliefers.nl.
@@ -110,9 +24,10 @@ function playTransitionSound() {
   const bars = document.querySelectorAll(".item-bar");
   bars.forEach((bar) => {
     const wrapper = bar.querySelector(".item-details-wrapper");
-    if (!wrapper) return;
+    const header = bar.querySelector(".item-bar-header");
+    if (!wrapper || !header) return;
 
-    bar.addEventListener("click", () => {
+    header.addEventListener("click", () => {
       const isOpen = bar.classList.contains("expanded");
 
       const list = bar.closest(".item-list");
@@ -120,6 +35,7 @@ function playTransitionSound() {
         list.querySelectorAll(".item-bar.expanded").forEach((other) => {
           if (other !== bar) {
             other.classList.remove("expanded");
+            other.querySelector(".item-bar-header").setAttribute("aria-expanded", "false");
             const w = other.querySelector(".item-details-wrapper");
             if (w) w.classList.remove("open");
           }
@@ -127,6 +43,7 @@ function playTransitionSound() {
       }
 
       bar.classList.toggle("expanded", !isOpen);
+      header.setAttribute("aria-expanded", !isOpen);
       wrapper.classList.toggle("open", !isOpen);
     });
   });
@@ -135,8 +52,8 @@ function playTransitionSound() {
 /* ---------------------------------------------------------
    Visual Works — project accordion with image carousels.
    Opening a project expands it and shows a carousel that
-   cycles through every image in that project's folder, both
-   in the large left preview (desktop) and inline (mobile).
+   cycles through every image in that project's folder: large in
+   the left column on desktop, inline under the text on phones.
    --------------------------------------------------------- */
 (function () {
   const projectBars = document.querySelectorAll(".project-bar");
@@ -145,10 +62,10 @@ function playTransitionSound() {
 
   // Each Visuals category folder, with its sequential image count + extension.
   const FOLDERS = {
-    illustration: { dir: "illustration", ext: "webp", count: 3 },
-    photography: { dir: "photography", ext: "webp", count: 31 },
-    "3d-modeling": { dir: "3d-modeling", ext: "webp", count: 1 },
-    branding: { dir: "branding", ext: "webp", count: 2 },
+    illustration: { dir: "illustration", ext: "webp", count: 3, label: "Illustration" },
+    photography: { dir: "photography", ext: "webp", count: 31, label: "Photography" },
+    "3d-modeling": { dir: "3d-modeling", ext: "webp", count: 1, label: "3D modeling" },
+    branding: { dir: "branding", ext: "webp", count: 2, label: "Branding" },
   };
 
   function imagesFor(bar) {
@@ -173,7 +90,6 @@ function playTransitionSound() {
 
     const img = document.createElement("img");
     img.className = "carousel-img";
-    img.alt = alt;
     img.src = images[0];
     wrap.appendChild(img);
 
@@ -205,6 +121,7 @@ function playTransitionSound() {
       img.classList.remove("is-fade");
       void img.offsetWidth; // restart the fade animation
       img.src = images[idx];
+      img.alt = images.length > 1 ? alt + ", image " + (idx + 1) + " of " + images.length : alt;
       img.classList.add("is-fade");
       if (counter) counter.textContent = pad(idx + 1) + " / " + pad(images.length);
       // Warm the cache with the next image so the following slide appears instantly.
@@ -268,32 +185,21 @@ function playTransitionSound() {
 
   let carouselStop = null;
 
-  // Left column keeps the single highlight image (the project's data-image).
-  function renderHighlight(bar) {
-    if (!imageArea) return;
-    const src = bar.getAttribute("data-image");
-    const title = bar.querySelector(".project-title");
-    const alt = title ? title.textContent.trim() : "";
-    if (src && src !== "placeholder") {
-      imageArea.innerHTML =
-        '<img src="' + src + '" alt="' + alt + '" class="project-image" />';
-    }
-  }
-
+  // Desktop: the big viewer in the left column. Phones and tablets: inline under the project text.
+  const wide = window.matchMedia("(min-width: 901px)");
   function buildPreview(bar) {
-    renderHighlight(bar);
     if (carouselStop) {
       carouselStop();
       carouselStop = null;
     }
-    // Carousel lives on the right of the opened section; revealed as it expands.
-    const slot = bar.querySelector(".project-carousel");
-    if (slot) {
-      const title = bar.querySelector(".project-title");
-      const alt = title ? title.textContent.trim() : "";
-      carouselStop = makeCarousel(slot, imagesFor(bar), alt);
-    }
+    const slot = wide.matches && imageArea ? imageArea : bar.querySelector(".project-carousel");
+    const cfg = FOLDERS[bar.getAttribute("data-project")];
+    if (slot) carouselStop = makeCarousel(slot, imagesFor(bar), cfg ? cfg.label : "");
   }
+  wide.addEventListener("change", () => {
+    const open = document.querySelector(".project-bar.expanded");
+    if (open) buildPreview(open);
+  });
 
   // Expand one project (collapsing the rest) and build its carousel.
   function openBar(bar) {
