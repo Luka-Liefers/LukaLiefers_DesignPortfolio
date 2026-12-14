@@ -449,6 +449,14 @@ img { display: block; }
   margin-bottom: 1.5rem; max-width: 37.5rem;
 }
 .project-tags-expanded { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+/* Fact strip: label column + value, separated by hairlines like the resume rows. */
+.project-facts { margin: 0 0 1.5rem; max-width: 37.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.project-facts > div {
+  display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
+  padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.project-facts dt { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); align-self: center; }
+.project-facts dd { font-size: 0.95rem; color: #fff; }
 
 /* Carousel sits on the right of the opened section */
 .project-carousel { flex: 0 0 40%; max-width: 40%; align-self: stretch; }
