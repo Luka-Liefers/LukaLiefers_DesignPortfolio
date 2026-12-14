@@ -19,9 +19,9 @@ export function mount(el, { still = false } = {}) {
         axesHelper="off"
         bgColor1="#000000"
         bgColor2="#000000"
-        brightness={1.1}
+        brightness={1}
         cAzimuthAngle={180}
-        cDistance={2.81}
+        cDistance={3.11}
         cPolarAngle={80}
         cameraZoom={9.1}
         color1="#1A1A1A"
@@ -34,7 +34,7 @@ export function mount(el, { still = false } = {}) {
         fov={45}
         frameRate={10}
         gizmoHelper="hide"
-        grain="on"
+        grain="off"
         lightType="3d"
         pixelDensity={1}
         positionX={0}
