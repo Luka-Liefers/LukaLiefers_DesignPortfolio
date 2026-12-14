@@ -83,7 +83,7 @@ img { display: block; }
   object-fit: cover; object-position: center top;
 }
 .hero-overlay {
-  position: absolute; inset: 0; padding: 1.5rem;
+  position: absolute; inset: 0; padding: 1.5rem; z-index: 2;
   display: flex; flex-direction: column; justify-content: space-between;
   background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.6) 100%);
 }
@@ -94,6 +94,46 @@ img { display: block; }
 .hero-text { color: #fff; }
 .hero-text p { font-size: 1.4rem; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
 .hero-text .highlight { font-size: 2rem; font-weight: 700; margin-left: 2rem; }
+
+/* Holographic hero: tilts toward the pointer; a rainbow foil and a soft glare follow it.
+   main.js sets --mx/--my (pointer position) and --rx/--ry (tilt) while the mouse is over it. */
+.card.hero-card {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card.hero-card.is-holo { transition: transform 0.12s ease-out; }
+.hero-card::before,
+.hero-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.hero-card::before {
+  z-index: 1;
+  background: repeating-linear-gradient(110deg,
+    hsl(2 100% 73%) 0%, hsl(53 100% 69%) 5%, hsl(93 100% 69%) 10%,
+    hsl(176 100% 76%) 15%, hsl(228 100% 74%) 20%, hsl(283 100% 73%) 25%, hsl(2 100% 73%) 30%);
+  background-size: 300% 300%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%), #000 10%, rgba(0,0,0,0.3) 70%);
+          mask-image: radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%), #000 10%, rgba(0,0,0,0.3) 70%);
+}
+.hero-card::after {
+  z-index: 3;
+  background: radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.08) 35%, transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.hero-card.is-holo::before { opacity: 0.3; }
+.hero-card.is-holo::after { opacity: 1; }
+/* Touch screens have no hover: the foil drifts slowly on its own (moved with transform, so no repainting). */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .hero-card::before {
+    inset: -50%; opacity: 0.25; -webkit-mask-image: none; mask-image: none;
+    animation: holoDrift 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes holoDrift { from { transform: translate(-12%, -8%); } to { transform: translate(12%, 8%); } }
 
 /* Connect card */
 .connect-card {

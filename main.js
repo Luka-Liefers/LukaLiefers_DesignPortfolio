@@ -18,6 +18,40 @@
 })();
 
 /* ---------------------------------------------------------
+   Holographic hero card — tilt, foil and glare follow the mouse.
+   --------------------------------------------------------- */
+(function () {
+  const card = document.querySelector(".hero-card");
+  if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let rect = null;
+  let frame = 0;
+  // Measure once on entry: the tilted card's box changes shape, which would make the tilt jitter.
+  card.addEventListener("pointerenter", () => {
+    rect = card.getBoundingClientRect();
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || !rect) return;
+    const x = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    const y = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      card.style.setProperty("--mx", x * 100 + "%");
+      card.style.setProperty("--my", y * 100 + "%");
+      card.style.setProperty("--rx", (0.5 - y) * 10 + "deg");
+      card.style.setProperty("--ry", (x - 0.5) * 10 + "deg");
+      card.classList.add("is-holo");
+    });
+  });
+  card.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(frame);
+    rect = null;
+    card.classList.remove("is-holo");
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+  });
+})();
+
+/* ---------------------------------------------------------
    Resume accordion — click an item bar to expand its details.
    --------------------------------------------------------- */
 (function () {
