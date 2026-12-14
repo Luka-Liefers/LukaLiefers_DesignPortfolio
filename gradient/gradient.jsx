@@ -26,7 +26,7 @@ export function mount(el, { still = false } = {}) {
         cameraZoom={9.1}
         color1="#1A1A1A"
         color2="#FF5E5B"
-        color3="#1A1A1A"
+        color3="#FFFFFF"
         destination="onCanvas"
         embedMode="off"
         envPreset="city"
