@@ -16,17 +16,17 @@ export function mount(el, { still = false } = {}) {
       <ShaderGradient
         control="props"
         animate={still ? "off" : "on"}
-        axesHelper="off"
+        axesHelper="on"
         bgColor1="#000000"
         bgColor2="#000000"
-        brightness={1}
+        brightness={1.1}
         cAzimuthAngle={180}
-        cDistance={3.11}
-        cPolarAngle={80}
-        cameraZoom={9.1}
+        cDistance={3.9}
+        cPolarAngle={115}
+        cameraZoom={1}
         color1="#1A1A1A"
         color2="#FF5E5B"
-        color3="#1A1A1A"
+        color3="#FFFFFF"
         destination="onCanvas"
         embedMode="off"
         envPreset="city"
@@ -37,24 +37,24 @@ export function mount(el, { still = false } = {}) {
         grain="off"
         lightType="3d"
         pixelDensity={1}
-        positionX={0}
-        positionY={0}
+        positionX={-0.5}
+        positionY={0.1}
         positionZ={0}
         range="disabled"
         rangeEnd={40}
         rangeStart={0}
         reflection={0.1}
-        rotationX={50}
+        rotationX={0}
         rotationY={0}
-        rotationZ={-60}
+        rotationZ={235}
         shader="defaults"
         type="waterPlane"
         uAmplitude={0}
-        uDensity={2}
-        uFrequency={0}
-        uSpeed={0.2}
-        uStrength={1.5}
-        uTime={8}
+        uDensity={1.1}
+        uFrequency={5.5}
+        uSpeed={0.1}
+        uStrength={2.4}
+        uTime={0.2}
         wireframe={false}
       />
     </ShaderGradientCanvas>
