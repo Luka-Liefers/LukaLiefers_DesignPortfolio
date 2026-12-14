@@ -319,7 +319,7 @@ img { display: block; }
   min-height: 100vh; width: 100vw;
   background-color: var(--bg-dark); color: #fff;
 }
-.resume-page .header { padding: 2rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.2); }
+.resume-page .header { padding: 2rem 3rem; border-bottom: 3px solid rgba(255,255,255,0.3); }
 .resume-page .back-link {
   display: inline-block; margin-bottom: 1rem; color: var(--coral);
   transition: color 0.2s; font-size: 0.9rem;
@@ -331,7 +331,7 @@ img { display: block; }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
 
-.section { border-bottom: 1px solid rgba(255,255,255,0.2); }
+.section { border-bottom: 3px solid rgba(255,255,255,0.3); }
 .section:last-child { border-bottom: none; }
 .section-title {
   padding: 2rem 3rem; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.15em;
