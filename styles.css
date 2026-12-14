@@ -65,7 +65,7 @@ img { display: block; }
   border-radius: 1.5rem;
   overflow: hidden;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 3px solid rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.8);
   background: var(--card-bg);
   animation: cardIn 0.4s ease-out backwards;
 }
@@ -191,7 +191,7 @@ img { display: block; }
   position: absolute; bottom: 0; right: 0;
   width: 95%; height: 92%; object-fit: cover; border-radius: 1rem;
   transition: transform 0.4s ease; z-index: 1;
-  border: 3px solid rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.8);
 }
 /* Slide at least 5.5rem so even short cards (e.g. Branding) fully uncover the title. */
 .thumb-card:hover .thumb-image,
