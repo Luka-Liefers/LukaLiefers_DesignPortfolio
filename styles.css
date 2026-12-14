@@ -124,15 +124,15 @@ img { display: block; }
 .hero-card::after {
   z-index: 3;
   background: radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.08) 35%, transparent 70%);
+    rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 35%, transparent 70%);
   mix-blend-mode: soft-light;
 }
-.hero-card.is-holo::before { opacity: 0.3; }
+.hero-card.is-holo::before { opacity: 0.15; }
 .hero-card.is-holo::after { opacity: 1; }
 /* Touch screens have no hover: the foil drifts slowly on its own (moved with transform, so no repainting). */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .hero-card::before {
-    inset: -50%; opacity: 0.25; -webkit-mask-image: none; mask-image: none;
+    inset: -50%; opacity: 0.12; -webkit-mask-image: none; mask-image: none;
     animation: holoDrift 8s ease-in-out infinite alternate;
   }
 }
@@ -154,11 +154,12 @@ img { display: block; }
 .connect-card:hover .connect-link,
 .connect-card:focus-visible .connect-link { opacity: 1; transform: translateY(0); }
 
-/* Falling-stars overlay (404 card).
+/* Falling-stars overlay (404 card, and behind the landing page).
    The star layer is oversized up/left and slid with `transform`, which the GPU
    composites, instead of animating background-position (a full repaint every
    frame). Offsets are chosen so the stars travel the exact same path as before. */
-.notfound-card::before {
+.notfound-card::before,
+.homepage::before {
   content: "";
   position: absolute; top: -400px; left: -100px; right: 0; bottom: 0; z-index: 0;
   background-position: 100px 200px;
@@ -177,6 +178,9 @@ img { display: block; }
   background-size: 250px 200px;
   animation: fallingStars 8s linear infinite;
 }
+/* Behind the cards: the page is its own stacking context so the stars sit above its background. */
+.homepage { position: relative; isolation: isolate; }
+.homepage::before { z-index: -1; pointer-events: none; }
 @keyframes fallingStars {
   0%   { transform: translate(0, 0); }
   100% { transform: translate(100px, 400px); }
@@ -560,7 +564,8 @@ img { display: block; }
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .notfound-card::before {
+  .notfound-card::before,
+  .homepage::before {
     animation: none !important;
   }
   .resume-card .letter:hover { transform: none; }
