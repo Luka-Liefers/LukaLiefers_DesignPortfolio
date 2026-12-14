@@ -97,7 +97,7 @@
   // Each Visuals category folder, with its sequential image count + extension.
   const FOLDERS = {
     illustration: { dir: "illustration", ext: "webp", count: 3, label: "Illustration" },
-    photography: { dir: "photography", ext: "webp", count: 9, label: "Photography" },
+    photography: { dir: "photography-selected", ext: "webp", count: 9, label: "Photography" },
     "3d-modeling": { dir: "3d-modeling", ext: "webp", count: 1, label: "3D modeling" },
     branding: { dir: "branding", ext: "webp", count: 2, label: "Branding" },
   };
