@@ -355,7 +355,7 @@ img { display: block; }
   padding-right: max(3rem, 100vw - 87rem); /* lines run full width; the text stops at 90rem on very wide screens */
 }
 .item-title-wrapper { display: flex; flex-direction: column; gap: 0.25rem; }
-.item-title { font-size: 1.2rem; letter-spacing: 0.05em; }
+.item-title { font-size: 1.2rem; }
 .item-mobile-info { display: none; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
 .item-year { font-size: 0.9rem; color: rgba(255,255,255,0.5); text-align: center; }
 .item-meta { font-size: 0.9rem; color: rgba(255,255,255,0.6); text-align: right; }
