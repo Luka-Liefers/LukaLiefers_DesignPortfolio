@@ -163,7 +163,8 @@ img { display: block; }
   transition: transform 0.4s ease; z-index: 1;
   border: 3px solid rgba(255, 255, 255, 0.8);
 }
-.thumb-card:hover .thumb-image { transform: rotate(-10deg) translate(5%, 30%); }
+/* Slide at least 5.5rem so even short cards (e.g. Branding) fully uncover the title. */
+.thumb-card:hover .thumb-image { transform: rotate(-10deg) translate(5%, max(30%, 5.5rem)); }
 .thumb-title {
   position: absolute; top: 2.5rem; left: 2.5rem;
   font-size: 1.2rem; font-weight: 400; color: #2a2a2a; text-align: left; z-index: 0;
