@@ -240,9 +240,11 @@ function playTransitionSound() {
         startAuto();
       });
 
-      wrap.appendChild(prevBtn);
-      wrap.appendChild(nextBtn);
-      wrap.appendChild(counter);
+      // One tab in the bottom-right corner: ‹  01 / 31  ›
+      const controls = document.createElement("div");
+      controls.className = "carousel-controls";
+      controls.append(prevBtn, counter, nextBtn);
+      wrap.appendChild(controls);
       wrap.addEventListener("mouseenter", () => {
         hovered = true;
         stopAuto();

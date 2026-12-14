@@ -389,27 +389,29 @@ img { display: block; }
   display: block; width: 100%; height: 340px; object-fit: cover;
 }
 .carousel-img.is-fade { animation: fadeIn 0.45s ease; }
-/* Arrows: plain solid discs in the page colour — no glass/blur effects. */
-.carousel-btn {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-  width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: var(--bg-dark); color: #fff;
-  font-size: 1.4rem; line-height: 1; cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-.carousel-btn:hover { background: var(--purple-solid); border-color: var(--purple-solid); }
-.carousel-btn:active { transform: translateY(-50%) scale(0.94); }
-.carousel-prev { left: 0.85rem; }
-.carousel-next { right: 0.85rem; }
-/* Counter: a small solid tab tucked into the corner, numbered like the list (01 / 31). */
-.carousel-counter {
-  position: absolute; bottom: 0; right: 0; z-index: 2;
-  font-family: monospace; font-size: 0.8rem; color: rgba(255, 255, 255, 0.85);
-  padding: 0.35rem 0.75rem;
+/* Controls: one solid tab tucked into the bottom-right corner, framed by the
+   same thin white line as the image — ‹  01 / 31  › — no floating buttons. */
+.carousel-controls {
+  position: absolute; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: stretch;
   background: var(--bg-dark);
+  border-top: 2px solid rgba(255, 255, 255, 0.3);
+  border-left: 2px solid rgba(255, 255, 255, 0.3);
   border-top-left-radius: 0.6rem;
+  overflow: hidden;
+}
+.carousel-btn {
+  border: none; background: transparent; color: #fff;
+  padding: 0.4rem 0.85rem; font: inherit; font-size: 1.1rem; line-height: 1;
+  cursor: pointer; transition: background-color 0.2s ease;
+}
+.carousel-btn:hover { background: var(--purple-solid); }
+.carousel-btn:focus-visible { outline: 2px solid var(--purple-3); outline-offset: -2px; }
+.carousel-counter {
+  display: flex; align-items: center; padding: 0 0.7rem;
+  font-family: monospace; font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 
@@ -477,6 +479,7 @@ img { display: block; }
   .project-details { padding-left: calc(40px + 3rem); padding-right: 2rem; flex-direction: column; }
   .project-carousel { flex: none; max-width: 100%; width: 100%; }
   .project-carousel .carousel-img { height: 260px; }
+  .carousel-btn { padding: 0.6rem 1.1rem; }
 }
 
 @media (max-width: 600px) {
