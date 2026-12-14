@@ -158,10 +158,12 @@ img { display: block; }
   font-size: 1.2rem; font-weight: 400; color: #2a2a2a; text-align: left; z-index: 0;
 }
 @media (min-width: 1440px) { .thumb-title { top: 3rem; left: 3rem; } }
-/* Touch screens: title always visible in a slim band, image evenly inset below it. */
-@media (hover: none) {
+/* Phones, tablets and touch screens: title always visible in a slim band, image flush below it. */
+@media (hover: none), (max-width: 1024px) {
   .thumb-card .thumb-title { top: 1rem; left: 1rem; }
-  .thumb-card .thumb-image { right: 0.5rem; bottom: 0.5rem; width: calc(100% - 1rem); height: calc(100% - 3.5rem); }
+  .thumb-card .thumb-image { right: 0; bottom: 0; width: 100%; height: calc(100% - 3rem); border: none; border-radius: 0; }
+  .thumb-card:hover .thumb-image,
+  .thumb-card:focus-visible .thumb-image { transform: none; }
 }
 
 /* One visible keyboard focus ring for every link and button. */
@@ -410,7 +412,10 @@ img { display: block; }
   .hero-card { grid-column: 1 / -1; grid-row: auto; min-height: 350px; }
   .connect-card { grid-column: 1 / -1; grid-row: auto; min-height: 80px; }
   .thumb-1, .thumb-2, .thumb-3, .thumb-4 { grid-column: span 1; grid-row: auto; min-height: 240px; }
-  .resume-card { grid-column: 1 / -1; grid-row: auto; min-height: 200px; }
+  .resume-card { grid-column: 1 / -1; grid-row: auto; min-height: 140px; }
+  /* One line: Akony is wide (RESUME is about 9.7x the font size), so size it by the window width. */
+  .resume-card .resume-text { font-size: 8vw; white-space: nowrap; }
+  .resume-card .resume-text br { display: none; }
   .thumb-title { font-size: 1rem; top: 2rem; left: 2rem; }
   .hero-overlay h1 { font-size: 2rem; }
   .hero-text p { font-size: 1.1rem; }
@@ -426,11 +431,7 @@ img { display: block; }
   .connect-card { min-height: 70px; }
   .thumb-1, .thumb-2, .thumb-3, .thumb-4 { min-height: 240px; }
   .thumb-title { font-size: 0.9rem; top: 1.5rem; left: 1.5rem; }
-  .thumb-image { border-width: 2px; }
-  .thumb-card:hover .thumb-image,
-.thumb-card:focus-visible .thumb-image { transform: none; }
-  .resume-card { min-height: 150px; }
-  .resume-card .resume-text { font-size: clamp(2rem, 12vw, 4rem); }
+  .resume-card { min-height: 90px; }
   .hero-overlay { padding: 1rem; }
   .hero-overlay h1 { font-size: 1.75rem; }
   .hero-text p { font-size: 1rem; }
