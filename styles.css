@@ -24,6 +24,8 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; }
+/* Text and spacing grow with big screens: 16px up to 1440px wide, rising to 22px at 2560px (1440p). */
+html { font-size: clamp(16px, calc(8.28px + 0.536vw), 22px); }
 
 body {
   font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -233,6 +235,7 @@ img { display: block; }
    ========================================================= */
 .resume-page {
   min-height: 100vh; width: 100vw;
+  padding-right: max(0px, 100vw - 90rem); /* rows stop at 90rem on very wide screens; no change up to 1440px */
   background-color: var(--bg-dark); color: #fff;
 }
 .resume-page .header { padding: 2rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.2); }
@@ -287,7 +290,7 @@ img { display: block; }
 .item-details-wrapper.open .item-details { padding-bottom: 2rem; opacity: 1; }
 .item-description {
   font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.8);
-  margin-bottom: 1.5rem; max-width: 600px;
+  margin-bottom: 1.5rem; max-width: 37.5rem;
 }
 .item-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .tag {
@@ -361,7 +364,7 @@ img { display: block; }
 .project-subtitle { font-size: 1.1rem; color: var(--coral); margin-bottom: 1rem; }
 .project-description {
   font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.8);
-  margin-bottom: 1.5rem; max-width: 600px;
+  margin-bottom: 1.5rem; max-width: 37.5rem;
 }
 .project-tags-expanded { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
@@ -464,6 +467,9 @@ img { display: block; }
   .project-year { display: none; }
   .project-details { padding-left: 2rem; padding-right: 2rem; flex-direction: column; }
   .project-carousel { flex: none; max-width: 100%; width: 100%; }
+  /* Phones and tablets: buttons top right, within thumb reach; a narrower frame lines up under them. */
+  .project-carousel .carousel-controls { display: flex; width: fit-content; margin-left: auto; }
+  .project-carousel .carousel { margin-left: auto; }
   .carousel-btn { padding: 0.6rem 1.1rem; }
 }
 
