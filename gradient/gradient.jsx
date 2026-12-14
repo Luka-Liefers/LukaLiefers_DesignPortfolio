@@ -7,7 +7,7 @@ export function mount(el, { still = false } = {}) {
   createRoot(el).render(
     <ShaderGradientCanvas
       style={{ position: "absolute", inset: 0 }}
-      pixelDensity={1}
+      pixelDensity={3}
       fov={45}
       pointerEvents="none"
       lazyLoad={false}
@@ -26,7 +26,7 @@ export function mount(el, { still = false } = {}) {
         cameraZoom={9.1}
         color1="#1A1A1A"
         color2="#FF5E5B"
-        color3="#FFFFFF"
+        color3="#1A1A1A"
         destination="onCanvas"
         embedMode="off"
         envPreset="city"
@@ -34,9 +34,9 @@ export function mount(el, { still = false } = {}) {
         fov={45}
         frameRate={10}
         gizmoHelper="hide"
-        grain="off"
+        grain="on"
         lightType="3d"
-        pixelDensity={1}
+        pixelDensity={3}
         positionX={0}
         positionY={0}
         positionZ={0}
@@ -50,7 +50,7 @@ export function mount(el, { still = false } = {}) {
         shader="defaults"
         type="waterPlane"
         uAmplitude={0}
-        uDensity={1.5}
+        uDensity={2}
         uFrequency={0}
         uSpeed={0.3}
         uStrength={1.5}
