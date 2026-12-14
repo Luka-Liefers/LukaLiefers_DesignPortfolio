@@ -65,7 +65,7 @@ img { display: block; }
   border-radius: 1.5rem;
   overflow: hidden;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 3px solid rgba(255, 255, 255, 0.8);
+  border: 3px solid rgba(255, 255, 255, 0.2);
   background: var(--card-bg);
   animation: cardIn 0.4s ease-out backwards;
 }
@@ -74,6 +74,8 @@ img { display: block; }
 }
 
 @keyframes cardIn { from { opacity: 0; } }
+/* Keep each card's colour out from under its see-through outline (beats the per-card background shorthands). */
+.bento-grid > .card, .card.notfound-card { background-clip: padding-box; }
 
 /* Hero card */
 .hero-card { grid-column: 1 / 6; grid-row: 1 / 8; position: relative; }
