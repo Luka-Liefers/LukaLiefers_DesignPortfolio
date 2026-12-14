@@ -317,7 +317,6 @@ img { display: block; }
    ========================================================= */
 .resume-page {
   min-height: 100vh; width: 100vw;
-  padding-right: max(0px, 100vw - 90rem); /* rows stop at 90rem on very wide screens; no change up to 1440px */
   background-color: var(--bg-dark); color: #fff;
 }
 .resume-page .header { padding: 2rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.2); }
@@ -353,6 +352,7 @@ img { display: block; }
   width: 100%; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   display: grid; grid-template-columns: 1fr 150px 1fr;
   align-items: center; padding: 2rem 3rem; gap: 2rem;
+  padding-right: max(3rem, 100vw - 87rem); /* lines run full width; the text stops at 90rem on very wide screens */
 }
 .item-title-wrapper { display: flex; flex-direction: column; gap: 0.25rem; }
 .item-title { font-size: 1.2rem; letter-spacing: 0.05em; }
@@ -366,7 +366,7 @@ img { display: block; }
 }
 .item-details-wrapper.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.4s ease-out, visibility 0s; }
 .item-details {
-  min-height: 0; padding: 0 3rem;
+  min-height: 0; padding: 0 3rem; padding-right: max(3rem, 100vw - 87rem);
   opacity: 0; transition: opacity 0.3s ease, padding 0.4s ease;
 }
 .item-details-wrapper.open .item-details { padding-bottom: 2rem; opacity: 1; }
