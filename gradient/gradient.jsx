@@ -52,7 +52,7 @@ export function mount(el, { still = false } = {}) {
         uAmplitude={0}
         uDensity={2}
         uFrequency={0}
-        uSpeed={0.3}
+        uSpeed={0.2}
         uStrength={1.5}
         uTime={8}
         wireframe={false}
