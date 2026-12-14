@@ -209,6 +209,13 @@ img { display: block; }
   .thumb-card:focus-visible .thumb-image { transform: none; }
 }
 
+/* Animated card gradient (main.js): the canvas sits behind the card's content; without it the CSS background shows. */
+.has-shader { isolation: isolate; }
+.card-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+.thumb-card.has-shader .thumb-title { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+.connect-card.has-shader .connect-text,
+.connect-card.has-shader .connect-link { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+
 /* One visible keyboard focus ring for every link and button. */
 :focus-visible { outline: 2px solid var(--coral-light); outline-offset: 3px; }
 
