@@ -1,16 +1,32 @@
 // The landing-page card gradient: ShaderGradient with the exact settings from shadergradient.co.
 // Build with `npm run build` in this folder; it writes ../assets/js/gradient.js (commit that file).
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { useThree } from "@react-three/fiber";
+import { useThree, useFrame } from "@react-three/fiber";
 import { ShaderGradientCanvas, ShaderGradient } from "@shadergradient/react";
 
 // Draw only when main.js asks (about 30 times a second, and only while a card is on screen)
-// instead of at the screen's full refresh rate. The animation clock runs on real time, so the speed is unchanged.
-function OnDemand({ onReady }) {
+// instead of at the screen's full refresh rate.
+// ShaderGradient times its animation by the real clock, so after a pause (scrolling, off screen) it would
+// jump ahead. This gives it its own clock that only moves while frames are drawn, so it resumes where it stopped.
+function OnDemand({ onReady, still }) {
   const setFrameloop = useThree((s) => s.setFrameloop);
   const invalidate = useThree((s) => s.invalidate);
+  const scene = useThree((s) => s.scene);
+  const time = useRef(0);
+  const hooked = useRef(still); // a still frame keeps ShaderGradient's own time
   useEffect(() => { setFrameloop("demand"); onReady(invalidate); }, []);
+  useFrame((_, delta) => {
+    time.current += Math.min(delta, 0.05); // a long gap counts as one ordinary frame
+    if (hooked.current) return;
+    scene.traverse((o) => {
+      const u = o.material && o.material.userData && o.material.userData.uTime;
+      if (u && !hooked.current) {
+        Object.defineProperty(u, "value", { get: () => time.current, set() {} });
+        hooked.current = true;
+      }
+    });
+  });
   return null;
 }
 
@@ -24,7 +40,7 @@ export function mount(el, { still = false, density = 1, onReady = () => {} } = {
       lazyLoad={false}
       preserveDrawingBuffer // lets main.js copy each card's slice of the canvas
     >
-      <OnDemand onReady={onReady} />
+      <OnDemand onReady={onReady} still={still} />
       <ShaderGradient
         control="props"
         animate={still ? "off" : "on"}
