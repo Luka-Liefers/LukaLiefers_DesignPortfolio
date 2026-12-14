@@ -163,7 +163,7 @@ function playTransitionSound() {
     return single && single !== "placeholder" ? [single] : [];
   }
 
-  // Build a carousel inside `container`. Returns a stop() that clears its timer.
+  // Build a carousel inside `container`. Returns a stop() that clears its timer and listeners.
   function makeCarousel(container, images, alt) {
     container.innerHTML = "";
     if (!images.length) return function () {};
@@ -180,6 +180,7 @@ function playTransitionSound() {
     let idx = 0;
     let timer = null;
     let counter = null;
+    let hovered = false;
 
     function stopAuto() {
       if (timer) {
@@ -187,16 +188,25 @@ function playTransitionSound() {
         timer = null;
       }
     }
+    // Auto-advance only while the carousel is visible and not being hovered;
+    // the `timer` guard prevents stacking a second interval.
     function startAuto() {
-      if (images.length > 1) timer = setInterval(() => show(idx + 1), 5000);
+      if (images.length < 2 || timer || hovered || document.hidden) return;
+      timer = setInterval(() => show(idx + 1), 5000);
     }
+    // Pause while the browser tab is in the background; resume on return.
+    function onVisibility() {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    }
+    const pad = (n) => String(n).padStart(2, "0");
     function show(i) {
       idx = (i + images.length) % images.length;
       img.classList.remove("is-fade");
       void img.offsetWidth; // restart the fade animation
       img.src = images[idx];
       img.classList.add("is-fade");
-      if (counter) counter.textContent = idx + 1 + " / " + images.length;
+      if (counter) counter.textContent = pad(idx + 1) + " / " + pad(images.length);
       // Warm the cache with the next image so the following slide appears instantly.
       if (images.length > 1) new Image().src = images[(idx + 1) % images.length];
     }
@@ -233,14 +243,25 @@ function playTransitionSound() {
       wrap.appendChild(prevBtn);
       wrap.appendChild(nextBtn);
       wrap.appendChild(counter);
-      wrap.addEventListener("mouseenter", stopAuto);
-      wrap.addEventListener("mouseleave", startAuto);
+      wrap.addEventListener("mouseenter", () => {
+        hovered = true;
+        stopAuto();
+      });
+      wrap.addEventListener("mouseleave", () => {
+        hovered = false;
+        startAuto();
+      });
+      document.addEventListener("visibilitychange", onVisibility);
     }
 
     container.appendChild(wrap);
     show(0);
     startAuto();
-    return stopAuto;
+    // Tear-down: stop the timer and drop the tab-visibility listener.
+    return function () {
+      stopAuto();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }
 
   let carouselStop = null;

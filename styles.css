@@ -123,12 +123,18 @@ img { display: block; }
 .connect-card:hover .connect-text { opacity: 0; transform: translateY(-10px); }
 .connect-card:hover .connect-link { opacity: 1; transform: translateY(0); }
 
-/* Falling-stars overlay (shared) */
+/* Falling-stars overlay (shared).
+   The star layer is oversized up/left and slid with `transform`, which the GPU
+   composites, instead of animating background-position (a full repaint every
+   frame). Offsets are chosen so the stars travel the exact same path as before. */
 .connect-card::before,
 .thumb-card::before,
-.resume-card::before {
+.resume-card::before,
+.notfound-card::before {
   content: "";
-  position: absolute; inset: 0; z-index: 0;
+  position: absolute; top: -400px; left: -100px; right: 0; bottom: 0; z-index: 0;
+  background-position: 100px 200px;
+  will-change: transform;
   background-image:
     radial-gradient(2px 2px at 20px 30px, white, transparent),
     radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
@@ -144,8 +150,8 @@ img { display: block; }
   animation: fallingStars 8s linear infinite;
 }
 @keyframes fallingStars {
-  0%   { background-position: 0 -200px; }
-  100% { background-position: 100px 200px; }
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(100px, 400px); }
 }
 
 /* Thumbnail cards */
@@ -202,6 +208,28 @@ img { display: block; }
 
 /* Mobile dividers */
 .mobile-divider { display: none; }
+
+/* =========================================================
+   404 PAGE — a single card in the homepage style
+   ========================================================= */
+.notfound-page {
+  min-height: 100vh; padding: 1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.notfound-card {
+  position: relative; width: min(34rem, 100%); padding: 3rem 2rem;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center;
+}
+.notfound-card > span { position: relative; z-index: 1; }
+.notfound-code {
+  font-size: clamp(4rem, 16vw, 7rem); line-height: 0.85;
+  transform: scaleY(1.4);
+}
+.notfound-text { margin-top: 1rem; color: rgba(255, 255, 255, 0.7); }
+.notfound-link { color: var(--purple-3); font-size: 0.95rem; letter-spacing: 0.05em; }
+.notfound-card:hover .notfound-link { color: #fff; }
 
 /* =========================================================
    RESUME PAGE — accordion
@@ -363,28 +391,27 @@ img { display: block; }
   display: block; width: 100%; height: 340px; object-fit: cover;
 }
 .carousel-img.is-fade { animation: fadeIn 0.45s ease; }
+/* Arrows: plain solid discs in the page colour — no glass/blur effects. */
 .carousel-btn {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(15, 15, 20, 0.5); color: #fff;
-  font-size: 1.5rem; line-height: 1; cursor: pointer;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--bg-dark); color: #fff;
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.carousel-btn:hover {
-  background: rgba(139, 92, 246, 0.65); border-color: rgba(192, 132, 252, 0.6);
-}
-.carousel-btn:active { transform: translateY(-50%) scale(0.92); }
+.carousel-btn:hover { background: var(--purple-solid); border-color: var(--purple-solid); }
+.carousel-btn:active { transform: translateY(-50%) scale(0.94); }
 .carousel-prev { left: 0.85rem; }
 .carousel-next { right: 0.85rem; }
+/* Counter: a small solid tab tucked into the corner, numbered like the list (01 / 31). */
 .carousel-counter {
-  position: absolute; bottom: 0.9rem; right: 0.9rem; z-index: 2;
-  font-size: 0.78rem; letter-spacing: 0.04em; color: #fff;
-  padding: 0.28rem 0.65rem; border-radius: 1rem;
-  background: rgba(15, 15, 20, 0.6); border: 1px solid rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  position: absolute; bottom: 0; right: 0; z-index: 2;
+  font-family: monospace; font-size: 0.8rem; color: rgba(255, 255, 255, 0.85);
+  padding: 0.35rem 0.75rem;
+  background: var(--bg-dark);
+  border-top-left-radius: 0.6rem;
 }
 
 
