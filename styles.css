@@ -235,7 +235,7 @@ img { display: block; }
 /* Phones, tablets and touch screens: title always visible in a slim band, image flush below it. */
 @media (hover: none), (max-width: 1024px) {
   .thumb-card .thumb-title { top: 1rem; left: 1rem; }
-  .thumb-card .thumb-image { right: 0; bottom: 0; width: 100%; height: calc(100% - 3rem); border: none; border-radius: 0; }
+  .thumb-card .thumb-image { right: 0; bottom: 0; width: 100%; height: calc(100% - 3rem); border: none; border-top: 3px solid rgba(255, 255, 255, 0.8); border-radius: 0; }
   .thumb-card:hover .thumb-image,
   .thumb-card:focus-visible .thumb-image { transform: none; }
 }
