@@ -187,11 +187,19 @@ img { display: block; }
   border-radius: 1.5rem; overflow: hidden; position: relative;
   background: linear-gradient(135deg, #e8e1f8, #c4b4e8, #a5a5d4);
 }
+/* At rest the image tucks into the card's bottom-right corner: the card's own outline and rounded
+   corner frame those two sides, so the image only draws its top and left edges (no double line, no gap). */
 .thumb-image {
   position: absolute; bottom: 0; right: 0;
-  width: 95%; height: 92%; object-fit: cover; border-radius: 1rem;
-  transition: transform 0.4s ease; z-index: 1;
-  border: 3px solid rgba(255, 255, 255, 0.8);
+  width: 95%; height: 92%; object-fit: cover;
+  border-radius: 1rem 0 0 0;
+  transition: transform 0.4s ease, border-radius 0.4s ease; z-index: 1;
+  border: 3px solid rgba(255, 255, 255, 0.8); border-right: none; border-bottom: none;
+}
+/* Tilted on hover it lifts out of the corner, so it gets its full frame back. */
+@media (hover: hover) and (min-width: 1025px) {
+  .thumb-card:hover .thumb-image,
+  .thumb-card:focus-visible .thumb-image { border-radius: 1rem; border-right: 3px solid rgba(255, 255, 255, 0.8); border-bottom: 3px solid rgba(255, 255, 255, 0.8); }
 }
 /* Slide at least 5.5rem so even short cards (e.g. Branding) fully uncover the title. */
 .thumb-card:hover .thumb-image,
