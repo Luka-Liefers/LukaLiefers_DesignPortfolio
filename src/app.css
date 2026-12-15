@@ -78,13 +78,16 @@ img { display: block; }
   /* Dark at the top and bottom edges, so the text reads on a bright photo; the middle stays clear. */
   background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 32%, transparent 58%, rgba(0,0,0,0.88) 100%);
 }
+/* In a short window the card gets narrow: the name (LIEFERS is ~9x its size in Akony) and the role
+   (GRAPHIC DESIGNER ~10.6x) shrink with the card's width (cqi) so they never run off its edge. */
+.hero-card { container-type: inline-size; }
 .hero-overlay h1 {
-  font-size: 2.5rem; line-height: 1; letter-spacing: 0.05em;
+  font-size: min(2.5rem, (100cqi - 3rem) / 9.3); line-height: 1; letter-spacing: 0.05em;
   color: var(--coral); text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
 }
 .hero-text { color: #fff; }
 .hero-text p { font-size: 1.4rem; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
-.hero-text .highlight { font-size: 2rem; font-weight: 700; }
+.hero-text .highlight { font-size: min(2rem, (100cqi - 3rem) / 10.8); font-weight: 700; }
 
 /* Holographic hero: tilts toward the pointer; a coral foil and a soft glare follow it.
    main.js sets --mx/--my (pointer position) and --rx/--ry (tilt) while the mouse is over it. */
@@ -522,17 +525,17 @@ img { display: block; }
   .hero-card { height: auto; width: min(100%, 26rem); }
   .index { align-self: stretch; }
   .index-model { width: 6.5rem; }
-  .hero-overlay h1 { font-size: 2rem; }
+  .hero-overlay h1 { font-size: min(2rem, (100cqi - 3rem) / 9.3); }
   .hero-text p { font-size: 1.1rem; }
-  .hero-text .highlight { font-size: 1.5rem; }
+  .hero-text .highlight { font-size: min(1.5rem, (100cqi - 3rem) / 10.8); }
 }
 
 @media (max-width: 600px) {
   .card { border-radius: 1rem; }
   .hero-overlay { padding: 1rem; }
-  .hero-overlay h1 { font-size: 1.75rem; }
+  .hero-overlay h1 { font-size: min(1.75rem, (100cqi - 2rem) / 9.3); }
   .hero-text p { font-size: 1rem; }
-  .hero-text .highlight { font-size: 1.25rem; }
+  .hero-text .highlight { font-size: min(1.25rem, (100cqi - 2rem) / 10.8); }
   .card:hover { transform: none; }
   .index-row { gap: 0.75rem; }
   .index-word { font-size: 1.35rem; }
