@@ -250,15 +250,16 @@ img { display: block; }
    the body, then the body's top edge on to the right, ending in its rounded top-right corner. */
 .section-title {
   --line: 2px solid rgba(255,255,255,0.3); --stroke: rgba(255,255,255,0.3);
-  --tab-h: 3rem; --slope: 2.5rem; --radius: 0.75rem;
+  /* a little taller than the Visual Works tab (3rem by 2.5rem), at the same slope, so the title gets air */
+  --tab-h: 4rem; --slope: 3.33rem; --radius: 0.75rem;
   display: flex; align-items: flex-start;
   font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em; color: var(--coral);
 }
 .section-label {
-  position: relative; display: flex; align-items: center; height: var(--tab-h);
+  position: relative; display: flex; align-items: flex-end; height: var(--tab-h); padding-bottom: 0.35rem;
   /* the Visual Works tab width, widened for titles longer than it */
   width: max-content; min-width: calc(min(45%, 18rem) - var(--slope));
-  padding: 0 1rem 0 3rem; white-space: nowrap;
+  padding-left: 3rem; padding-right: 1rem; white-space: nowrap;
 }
 /* The tab's top edge with its rounded corner. */
 .section-label::before {
@@ -554,7 +555,8 @@ img { display: block; }
   .hero-card.about-portrait { width: 6.5rem; }
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
   .section-title { font-size: 0.95rem; }
-  .section-label { padding: 0 0.75rem 0 1rem; }
+  .section-title { --tab-h: 3.4rem; --slope: 2.83rem; }
+  .section-label { padding-left: 1rem; padding-right: 0.75rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
   .item-title { font-size: 0.95rem; }
   .item-details { padding-left: 1rem; padding-right: 1rem; }
