@@ -4,7 +4,7 @@
 	import { holo } from '$lib/holo.js';
 </script>
 
-<Meta title="Luka Liefers | Visual Works" description="Luka Liefers - A collection of visual works." />
+<Meta title="Luka Liefers | Visual Works" description="Luka Liefers - Graphic designer based in Groningen." />
 
 <main class="homepage">
 	<a href="/visual-works/" class="card hero-card" use:holo>
@@ -12,8 +12,8 @@
 		<div class="hero-overlay">
 			<h1 class="font-akony">LUKA <br />LIEFERS</h1>
 			<div class="hero-text">
-				<p>A collection of</p>
-				<p class="highlight">VISUAL WORKS</p>
+				<p class="highlight">GRAPHIC DESIGNER</p>
+				<p class="hero-place">based in Groningen</p>
 			</div>
 		</div>
 	</a>
