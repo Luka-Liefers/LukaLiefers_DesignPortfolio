@@ -25,8 +25,10 @@
 			{#each f.projects as p, i (p.id)}
 				<li>
 					<a href="/visual-works/{f.id}/{p.id}/" class="work-tile">
-						<span class="work-num">{String(i + 1).padStart(2, '0')}</span>
-						<img src={imagesOf(p)[0]} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+						<span class="work-cover">
+							<span class="work-num">{String(i + 1).padStart(2, '0')}</span>
+							<img src={imagesOf(p)[0]} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+						</span>
 						<span class="work-caption"><b>{p.title}</b><br />{p.year} · {p.subtitle}</span>
 					</a>
 				</li>
