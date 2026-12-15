@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { holo } from '$lib/holo.js';
 	import Meta from '$lib/Meta.svelte';
 
 	// Rows of each section; one row per section opens at a time. short: a shorter place name for phones.
@@ -139,7 +140,10 @@
 			<p class="subtitle">Communication &amp; Multimedia Design student at NHL Stenden, with experience in sales, coaching and education.</p>
 			<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
 		</div>
-		<img src="/assets/img/card.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="about-portrait" />
+		<!-- A small copy of the homepage's holo card. -->
+		<div class="card hero-card about-portrait" use:holo>
+			<img src="/assets/img/card.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="hero-bg" />
+		</div>
 	</div>
 
 	{#each sections as s (s.title)}

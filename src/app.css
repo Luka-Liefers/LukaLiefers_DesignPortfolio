@@ -239,7 +239,8 @@ img { display: block; }
 .resume-page .subtitle { margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
 /* About: intro on the left, portrait on the right. */
 .about-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
-.about-portrait { width: clamp(7rem, 14vw, 12rem); aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 1rem; flex: none; }
+/* The homepage's holo card, small: its own width beats the card's height-based size at every screen size. */
+.hero-card.about-portrait { width: clamp(7rem, 14vw, 12rem); height: auto; border-radius: 1rem; }
 .contact-links { margin-top: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
@@ -525,7 +526,7 @@ img { display: block; }
   .resume-page .header { padding: 1.25rem 1rem; }
   .resume-page h1 { font-size: 1.75rem; }
   .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
-  .about-portrait { width: 6.5rem; }
+  .hero-card.about-portrait { width: 6.5rem; }
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
   .section-title { padding: 1rem; font-size: 0.95rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
