@@ -178,10 +178,10 @@ img { display: block; }
   to   { transform: skewX(14deg) translateY(800px); }
 }
 
-/* The index: three rows divided by thin lines; the word on the left, its object on the right. */
+/* The index: three rows divided by thin lines; its object on the left, the word beside it. */
 .index { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .index-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem);
   padding: 0.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14);
   color: #fff; text-decoration: none;
 }
