@@ -148,7 +148,7 @@
 
 	{#each sections as s (s.title)}
 		<section class="section">
-			<h2 class="section-title">{s.title}</h2>
+			<h2 class="section-title"><span class="section-label">{s.title}</span></h2>
 			<div class="item-list">
 				{#each s.items as item, i}
 					<div class="item-bar" class:expanded={open[s.title] === i}>

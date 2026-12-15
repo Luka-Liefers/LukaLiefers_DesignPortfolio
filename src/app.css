@@ -229,7 +229,7 @@ img { display: block; }
   min-height: 100vh; width: 100%;
   background-color: var(--bg-dark); color: #fff;
 }
-.resume-page .header { padding: 2rem 3rem; border-bottom: 2px solid rgba(255,255,255,0.3); }
+.resume-page .header { padding: 2rem 3rem; }
 .resume-page .back-link {
   display: inline-block; margin-bottom: 1rem; color: var(--coral);
   transition: color 0.2s; font-size: 0.9rem;
@@ -245,12 +245,22 @@ img { display: block; }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
 
-.section { border-bottom: 2px solid rgba(255,255,255,0.3); }
-.section:last-child { border-bottom: none; }
+/* The thick line above each section follows a folder's outline across the full width: over the
+   title (the tab), down a slope just after it, then on along the lower edge to the right side. */
 .section-title {
-  padding: 2rem 3rem; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em;
+  --line: 2px solid rgba(255,255,255,0.3); --drop: 1.25rem;
+  display: flex; align-items: flex-start;
+  font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em;
   color: var(--coral); border-bottom: 1px solid rgba(255,255,255,0.1);
 }
+.section-label { position: relative; padding: 2rem 2rem 2rem 3rem; border-top: var(--line); white-space: nowrap; }
+/* The slope: a 45° stroke from the tab's top edge down to the folder's edge. */
+.section-label::after {
+  content: ""; position: absolute; top: -2px; left: 100%; width: var(--drop); height: calc(var(--drop) + 2px);
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255,255,255,0.3) calc(50% - 1px),
+    rgba(255,255,255,0.3) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.section-title::after { content: ""; flex: 1; margin: var(--drop) 0 0 var(--drop); border-top: var(--line); }
 
 .item-list { display: flex; flex-direction: column; }
 .item-bar {
@@ -515,7 +525,7 @@ img { display: block; }
 @media (max-width: 900px) {
   .resume-page .header { padding: 1.5rem 2rem; }
   .resume-page h1 { font-size: 2rem; }
-  .section-title { padding: 1.5rem 2rem; }
+  .section-label { padding: 1.5rem 1.5rem 1.5rem 2rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 2rem; }
   .item-year, .item-meta { display: none; }
   .item-mobile-info { display: block; }
@@ -528,7 +538,8 @@ img { display: block; }
   .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
   .hero-card.about-portrait { width: 6.5rem; }
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
-  .section-title { padding: 1rem; font-size: 0.95rem; }
+  .section-title { font-size: 0.95rem; --drop: 1rem; }
+  .section-label { padding: 1rem 1.25rem 1rem 1rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
   .item-title { font-size: 0.95rem; }
   .item-details { padding-left: 1rem; padding-right: 1rem; }
