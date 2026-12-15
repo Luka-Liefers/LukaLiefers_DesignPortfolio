@@ -60,6 +60,7 @@ function getRenderer() {
 	if (renderer) return renderer;
 	renderer = new WebGLRenderer({ alpha: true, antialias: true });
 	renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+	renderer.setClearColor(0x000000, 0); // fully see-through wherever no model is drawn
 	renderer.setScissorTest(true);
 	const c = renderer.domElement;
 	c.setAttribute('aria-hidden', 'true');
