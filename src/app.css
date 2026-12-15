@@ -427,7 +427,10 @@ img { display: block; }
 }
 .folders .folder {
   position: relative; display: block;
-  filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45));
+  /* 3px outline like the home cards' border: a border would be cut off by the tab's slope, so four
+     solid shadows trace the folder's shape instead (#d1d1d1 = the cards' 80% white on the dark page). */
+  --outline: drop-shadow(3px 0 0 #d1d1d1) drop-shadow(-3px 0 0 #d1d1d1) drop-shadow(0 3px 0 #d1d1d1) drop-shadow(0 -3px 0 #d1d1d1);
+  filter: var(--outline) drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45));
   transition: filter 0.35s ease;
 }
 .folders .folder-body { height: 11rem; }
@@ -455,7 +458,7 @@ img { display: block; }
 .folder-peek img:nth-child(3) { --tilt: 8deg; transition-delay: 0.08s; }
 @media (hover: hover) {
   .folder:hover .folder-peek img, .folder:focus-visible .folder-peek img { transform: translateY(-8.5rem) rotate(var(--tilt)); }
-  .folders:has(.folder:hover) .folder:not(:hover) { filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45)) brightness(0.45) saturate(0.6); }
+  .folders:has(.folder:hover) .folder:not(:hover) { filter: var(--outline) drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45)) brightness(0.45) saturate(0.6); }
 }
 @media (hover: none) { .folder-peek { display: none; } }
 
