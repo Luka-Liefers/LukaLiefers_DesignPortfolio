@@ -238,7 +238,7 @@ img { display: block; }
 .resume-page h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
 .resume-page .subtitle { margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
 /* About: intro on the left, portrait on the right. */
-.about-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+.about-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
 /* The homepage's holo card, small: its own width beats the card's height-based size at every screen size. */
 .hero-card.about-portrait { width: clamp(7rem, 14vw, 12rem); height: auto; border-radius: 1rem; }
 .contact-links { margin-top: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
