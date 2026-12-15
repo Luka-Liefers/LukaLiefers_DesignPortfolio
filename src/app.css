@@ -245,22 +245,37 @@ img { display: block; }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
 
-/* The thick line above each section follows a folder's outline across the full width: over the
-   title (the tab), down a slope just after it, then on along the lower edge to the right side. */
+/* The thick line above each section traces the top of a Visual Works folder across the full width:
+   a tab 3rem tall with a rounded top-left corner (the title sits in it), a slope 2.5rem wide down to
+   the body, then the body's top edge on to the right, ending in its rounded top-right corner. */
 .section-title {
-  --line: 2px solid rgba(255,255,255,0.3); --drop: 1.25rem;
+  --line: 2px solid rgba(255,255,255,0.3); --stroke: rgba(255,255,255,0.3);
+  --tab-h: 3rem; --slope: 2.5rem; --radius: 0.75rem;
   display: flex; align-items: flex-start;
-  font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em;
-  color: var(--coral); border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em; color: var(--coral);
 }
-.section-label { position: relative; padding: 2rem 2rem 2rem 3rem; border-top: var(--line); white-space: nowrap; }
-/* The slope: a 45° stroke from the tab's top edge down to the folder's edge. */
+.section-label {
+  position: relative; display: flex; align-items: center; height: var(--tab-h);
+  /* the Visual Works tab width, widened for titles longer than it */
+  width: max-content; min-width: calc(min(45%, 18rem) - var(--slope));
+  padding: 0 1rem 0 3rem; white-space: nowrap;
+}
+/* The tab's top edge with its rounded corner. */
+.section-label::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: var(--radius);
+  border-top: var(--line); border-left: var(--line); border-top-left-radius: var(--radius);
+}
+/* The slope: a stroke corner to corner from the tab's top edge down to the body's. */
 .section-label::after {
-  content: ""; position: absolute; top: -2px; left: 100%; width: var(--drop); height: calc(var(--drop) + 2px);
-  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255,255,255,0.3) calc(50% - 1px),
-    rgba(255,255,255,0.3) calc(50% + 1px), transparent calc(50% + 1px));
+  content: ""; position: absolute; top: 0; left: 100%; width: var(--slope); height: calc(var(--tab-h) + 2px);
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--stroke) calc(50% - 1px),
+    var(--stroke) calc(50% + 1px), transparent calc(50% + 1px));
 }
-.section-title::after { content: ""; flex: 1; margin: var(--drop) 0 0 var(--drop); border-top: var(--line); }
+/* The body's top edge, ending in its rounded top-right corner. */
+.section-title::after {
+  content: ""; flex: 1; height: var(--radius); margin: var(--tab-h) 0 0 var(--slope);
+  border-top: var(--line); border-right: var(--line); border-top-right-radius: var(--radius);
+}
 
 .item-list { display: flex; flex-direction: column; }
 .item-bar {
@@ -525,7 +540,7 @@ img { display: block; }
 @media (max-width: 900px) {
   .resume-page .header { padding: 1.5rem 2rem; }
   .resume-page h1 { font-size: 2rem; }
-  .section-label { padding: 1.5rem 1.5rem 1.5rem 2rem; }
+  .section-label { padding-left: 2rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 2rem; }
   .item-year, .item-meta { display: none; }
   .item-mobile-info { display: block; }
@@ -538,8 +553,8 @@ img { display: block; }
   .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
   .hero-card.about-portrait { width: 6.5rem; }
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
-  .section-title { font-size: 0.95rem; --drop: 1rem; }
-  .section-label { padding: 1rem 1.25rem 1rem 1rem; }
+  .section-title { font-size: 0.95rem; }
+  .section-label { padding: 0 0.75rem 0 1rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
   .item-title { font-size: 0.95rem; }
   .item-details { padding-left: 1rem; padding-right: 1rem; }
