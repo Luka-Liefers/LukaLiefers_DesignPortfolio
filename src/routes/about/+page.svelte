@@ -139,7 +139,7 @@
 			<p class="subtitle">Communication &amp; Multimedia Design student at NHL Stenden, with experience in sales, coaching and education.</p>
 			<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
 		</div>
-		<img src="/assets/img/hero.webp" alt="Luka Liefers" class="about-portrait" />
+		<img src="/assets/img/card.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="about-portrait" />
 	</div>
 
 	{#each sections as s (s.title)}
