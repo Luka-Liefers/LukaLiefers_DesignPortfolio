@@ -1,10 +1,3 @@
-<script lang="ts">
-	import { onMount } from 'svelte';
-	import { cardGradient } from '$lib/cardGradient.js';
-
-	onMount(cardGradient);
-</script>
-
 <svelte:head>
 	<title>Page not found | Luka Liefers</title>
 	<meta name="robots" content="noindex" />

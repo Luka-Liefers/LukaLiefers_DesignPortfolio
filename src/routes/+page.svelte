@@ -1,19 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import Meta from '$lib/Meta.svelte';
+	import Model3D from '$lib/Model3D.svelte';
 	import { fields } from '$lib/data/projects';
-	import { cardGradient } from '$lib/cardGradient.js';
 	import { holo, nudge } from '$lib/holo.js';
-
-	onMount(cardGradient);
-
-	// The highlight cards keep their own shapes from the stylesheet (thumb-1 … thumb-4).
-	const thumbClass: Record<string, string> = {
-		illustration: 'thumb-1',
-		photography: 'thumb-2',
-		'3d-modeling': 'thumb-4',
-		branding: 'thumb-3'
-	};
 </script>
 
 <Meta title="Luka Liefers | Visual Works" description="Luka Liefers - A collection of visual works." />
@@ -31,33 +20,32 @@
 			</div>
 		</a>
 
+		<!-- A shelf of the four fields, each as its 3D folder object. -->
+		<section class="card works-card" aria-labelledby="works-title">
+			<header class="works-card-head">
+				<h2 id="works-title" class="font-akony">VISUAL WORKS</h2>
+				<a href="/visual-works/" class="works-all">See all works →</a>
+			</header>
+			<ul class="shelf">
+				{#each fields as f (f.id)}
+					<li>
+						<a href="/visual-works/{f.id}/" class="shelf-item">
+							<Model3D src={f.model} class="shelf-model" />
+							<span class="shelf-label">{f.title}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+
 		<a href="mailto:lukaliefers@icloud.com" class="card connect-card">
 			<span class="connect-text font-akony">CONNECT</span>
 			<span class="connect-link">send me an email</span>
 		</a>
 
-		<div class="mobile-divider">
-			<span class="divider-line"></span>
-			<span class="divider-text">HIGHLIGHTS</span>
-			<span class="divider-line"></span>
-		</div>
-
-		{#each fields as p (p.id)}
-			<a href="/visual-works/{p.id}/" class="card thumb-card {thumbClass[p.id]}">
-				<span class="thumb-title font-akony">{p.title.toUpperCase()}</span>
-				<img src={p.thumbnail} alt={p.title} class="thumb-image" loading="lazy" decoding="async" />
-			</a>
-		{/each}
-
-		<div class="mobile-divider">
-			<span class="divider-line"></span>
-			<span class="divider-text">ABOUT ME</span>
-			<span class="divider-line"></span>
-		</div>
-
-		<a href="/resume/" class="card resume-card">
-			<span class="font-akony resume-text">
-				{#each 'RES' as l}<span class="letter" use:nudge>{l}</span>{/each}<br />{#each 'UME' as l}<span class="letter" use:nudge>{l}</span>{/each}
+		<a href="/about/" class="card about-card">
+			<span class="font-akony about-text">
+				{#each 'ABOUT' as l}<span class="letter" use:nudge>{l}</span>{/each}
 			</span>
 		</a>
 	</div>

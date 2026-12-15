@@ -75,7 +75,7 @@ img { display: block; }
 @keyframes cardIn { from { opacity: 0; } }
 
 /* Hero card */
-.hero-card { grid-column: 1 / 6; grid-row: 1 / 8; position: relative; }
+.hero-card { grid-column: 1 / 6; grid-row: 1 / 9; position: relative; }
 .hero-bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -135,17 +135,19 @@ img { display: block; }
 }
 @keyframes holoDrift { from { transform: translate(-12%, -8%); } to { transform: translate(12%, 8%); } }
 
-/* Connect card */
+/* Connect card: the one coral block, so emailing is the brightest thing on the page. */
 .connect-card {
-  grid-column: 1 / 6; grid-row: 8 / 9;
-  background: var(--bg-dark);
+  grid-column: 6 / 9; grid-row: 6 / 9;
+  background: var(--coral); color: var(--bg-dark);
   display: flex; align-items: center; justify-content: center; position: relative;
 }
 .connect-text, .connect-link {
-  font-size: 1.5rem; font-weight: 600; color: var(--text-white); position: absolute;
-  transition: opacity 0.3s ease, transform 0.3s ease; z-index: 1;
+  position: absolute; transition: opacity 0.3s ease, transform 0.3s ease;
 }
-.connect-link { opacity: 0; transform: translateY(10px); font-size: 1.3rem !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
+.connect-card, .about-card { container-type: inline-size; }
+/* Akony is wide (CONNECT is ~10x its font size, ABOUT ~7x), so the words scale with their card. */
+.connect-text { font-size: 8cqi; letter-spacing: 0.04em; }
+.connect-link { opacity: 0; transform: translateY(10px); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
 .connect-card:hover .connect-text,
 .connect-card:focus-visible .connect-text { opacity: 0; transform: translateY(-10px); }
 .connect-card:hover .connect-link,
@@ -203,87 +205,49 @@ img { display: block; }
   to   { transform: skewX(14deg) translateY(800px); }
 }
 
-/* Thumbnail cards */
-.thumb-card {
-  border-radius: 1.5rem; overflow: hidden; position: relative;
-  background: var(--bg-dark);
+/* Visual Works card: a shelf of the four fields, each as its 3D folder object. */
+.works-card {
+  grid-column: 6 / 13; grid-row: 1 / 6;
+  display: flex; flex-direction: column; padding: 1.75rem 2rem 1.25rem;
 }
-/* At rest the image tucks into the card's bottom-right corner. */
-.thumb-image {
-  position: absolute; bottom: 0; right: 0;
-  width: 95%; height: 92%; object-fit: cover;
-  border-radius: 1rem 0 0 0;
-  transition: transform 0.4s ease, border-radius 0.4s ease; z-index: 1;
+.works-card:hover { transform: none; } /* the shelf items react instead */
+.works-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.works-card-head h2 { font-size: clamp(1.3rem, 2.2vw, 2.2rem); letter-spacing: 0.04em; font-weight: 400; }
+.works-all { color: var(--coral); font-size: 0.9rem; white-space: nowrap; transition: color 0.2s; }
+.works-all:hover { color: var(--coral-light); }
+.shelf { list-style: none; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.shelf li { min-height: 0; display: flex; }
+.shelf-item {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 0.5rem; padding-bottom: 0.25rem; border-radius: 1rem; transition: background-color 0.3s ease;
 }
-/* Tilted on hover it lifts out of the corner, so all its corners round. */
-@media (hover: hover) and (min-width: 1025px) {
-  .thumb-card:hover .thumb-image,
-  .thumb-card:focus-visible .thumb-image { border-radius: 1rem; }
-}
-/* Slide at least 5.5rem so even short cards (e.g. Branding) fully uncover the title. */
-.thumb-card:hover .thumb-image,
-.thumb-card:focus-visible .thumb-image { transform: rotate(-10deg) translate(5%, max(30%, 5.5rem)); }
-.thumb-title {
-  position: absolute; top: 2.5rem; left: 2.5rem;
-  font-size: 1.2rem; font-weight: 400; color: #fff; text-align: left; z-index: 0;
-}
-@media (min-width: 1440px) { .thumb-title { top: 3rem; left: 3rem; } }
-/* Phones, tablets and touch screens: title always visible in a slim band, image flush below it. */
-@media (hover: none), (max-width: 1024px) {
-  .thumb-card .thumb-title { top: 1rem; left: 1rem; }
-  .thumb-card .thumb-image { right: 0; bottom: 0; width: 100%; height: calc(100% - 3rem); border-radius: 0; }
-  .thumb-card:hover .thumb-image,
-  .thumb-card:focus-visible .thumb-image { transform: none; }
-}
-
-/* Animated card gradient (ShaderGradient, via main.js): the canvas sits behind the card's content; without it the CSS background shows. */
-.has-shader { isolation: isolate; }
-/* The ShaderGradient scene renders here, invisible; main.js copies each card's slice from it. */
-.gradient-source { position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: -1; }
-.card-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
-.thumb-card.has-shader .thumb-title { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
-.connect-card.has-shader .connect-text,
-.connect-card.has-shader .connect-link { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+.shelf-item:hover, .shelf-item:focus-visible { background: rgba(255, 255, 255, 0.04); }
+.shelf-model { width: 100%; flex: 1; min-height: 0; max-height: 15rem; }
+.shelf-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); transition: color 0.3s ease; }
+.shelf-item:hover .shelf-label, .shelf-item:focus-visible .shelf-label { color: #fff; }
 
 /* One visible keyboard focus ring for every link and button. */
 :focus-visible { outline: 2px solid var(--coral-light); outline-offset: 3px; }
 
-.thumb-1 { grid-column: 6 / 9; grid-row: 1 / 5; }
-.thumb-4 { grid-column: 6 / 9; grid-row: 5 / 9; }
-.thumb-2 { grid-column: 9 / 13; grid-row: 1 / 4; }
-.thumb-3 { grid-column: 9 / 13; grid-row: 4 / 6; }
-
-/* Resume card */
-.resume-card {
+/* About card */
+.about-card {
   grid-column: 9 / 13; grid-row: 6 / 9;
-  background: var(--bg-dark);
+  background: #4f4f4f;
   display: flex; align-items: center; justify-content: center;
   position: relative; overflow: hidden;
 }
-.resume-card .resume-text {
-  font-size: clamp(3rem, min(8vw, 10vh), 6rem); color: #fff; z-index: 2;
-  letter-spacing: 0.05em; line-height: 0.85; text-align: center;
-  transform: scaleY(1.7) translateY(5%);
-  transition: filter 0.45s ease;
+.about-card .about-text {
+  font-size: 11cqi; color: #fff;
+  letter-spacing: 0.05em; line-height: 0.85; white-space: nowrap;
+  transform: scaleY(1.5);
 }
-.resume-card .letter {
-  display: inline-block; cursor: pointer; color: #fff;
-  /* transform (the random nudge) is driven by JS — see main.js */
-  transition: transform 0.3s ease, color 0.35s ease, text-shadow 0.35s ease;
+.about-card .letter {
+  display: inline-block; cursor: pointer;
+  /* transform (the random nudge) is driven by holo.js */
+  transition: transform 0.3s ease, text-shadow 0.35s ease;
 }
-/* Hovering the block gives every letter a soft white glow */
-.resume-card:hover .letter {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
-}
-/* The letter under the cursor stands out a touch more (defined last so it wins) */
-.resume-card .letter:hover {
-  color: #fff;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
-}
-
-/* Mobile dividers */
-.mobile-divider { display: none; }
+.about-card:hover .letter { text-shadow: 0 0 8px rgba(255, 255, 255, 0.25); }
+.about-card .letter:hover { text-shadow: 0 0 12px rgba(255, 255, 255, 0.4); }
 
 /* =========================================================
    404 PAGE — a single card in the homepage style
@@ -294,7 +258,6 @@ img { display: block; }
 }
 .notfound-card {
   position: relative; width: min(34rem, 100%); padding: 3rem 2rem;
-  background: var(--bg-dark);
   display: flex; flex-direction: column; align-items: center; gap: 1rem;
   text-align: center;
 }
@@ -306,7 +269,6 @@ img { display: block; }
 .notfound-text { margin-top: 1rem; color: rgba(255, 255, 255, 0.7); }
 .notfound-link { color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
 .notfound-card:hover .notfound-link { color: #fff; }
-.notfound-card.has-shader > span { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
 
 /* =========================================================
    RESUME PAGE — accordion
@@ -323,6 +285,9 @@ img { display: block; }
 .resume-page .back-link:hover { color: var(--coral-light); }
 .resume-page h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
 .resume-page .subtitle { margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
+/* About: intro on the left, portrait on the right. */
+.about-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+.about-portrait { width: clamp(7rem, 14vw, 12rem); aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 1rem; flex: none; }
 .contact-links { margin-top: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
@@ -571,38 +536,31 @@ img { display: block; }
 @media (max-width: 1024px) {
   .homepage { height: auto; min-height: 100vh; overflow: auto; padding: 1rem; }
   .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 1rem; }
-  .hero-card { grid-column: 1 / -1; grid-row: auto; min-height: 350px; }
-  .connect-card { grid-column: 1 / -1; grid-row: auto; min-height: 80px; }
-  .thumb-1, .thumb-2, .thumb-3, .thumb-4 { grid-column: span 1; grid-row: auto; min-height: 240px; }
-  .resume-card { grid-column: 1 / -1; grid-row: auto; min-height: 140px; }
-  /* One line: Akony is wide (RESUME is about 9.7x the font size), so size it by the window width. */
-  .resume-card .resume-text { font-size: 8vw; white-space: nowrap; }
-  .resume-card .resume-text br { display: none; }
-  .thumb-title { font-size: 1rem; top: 2rem; left: 2rem; }
+  /* The holo card fills the first screen; the rest follows on scroll. */
+  .hero-card { grid-column: 1 / -1; grid-row: auto; min-height: calc(100svh - 2rem); }
+  .works-card { grid-column: 1 / -1; grid-row: auto; padding: 1.5rem; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+  .shelf-model { flex: none; aspect-ratio: 1; max-height: none; }
+  .connect-card { grid-column: 1 / 2; grid-row: auto; min-height: 9rem; }
+  .about-card { grid-column: 2 / 3; grid-row: auto; min-height: 9rem; }
   .hero-overlay h1 { font-size: 2rem; }
   .hero-text p { font-size: 1.1rem; }
   .hero-text .highlight { font-size: 1.5rem; margin-left: 1rem; }
-  .connect-text, .connect-link { font-size: 1.2rem; }
 }
 
 @media (max-width: 600px) {
   .homepage { padding: 0.75rem; }
   .bento-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-  .card { border-radius: 1rem; border-width: 2px; }
-  .hero-card { min-height: 300px; }
-  .connect-card { min-height: 70px; }
-  .thumb-1, .thumb-2, .thumb-3, .thumb-4 { min-height: 240px; }
-  .thumb-title { font-size: 0.9rem; top: 1.5rem; left: 1.5rem; }
-  .resume-card { min-height: 90px; }
+  .card { border-radius: 1rem; }
+  .hero-card { min-height: calc(100svh - 1.5rem); }
+  .works-card { padding: 1.25rem 1rem; }
+  .works-card-head { flex-direction: column; gap: 0.25rem; }
+  .connect-card, .about-card { grid-column: 1 / -1; min-height: 7rem; }
   .hero-overlay { padding: 1rem; }
   .hero-overlay h1 { font-size: 1.75rem; }
   .hero-text p { font-size: 1rem; }
   .hero-text .highlight { font-size: 1.25rem; margin-left: 0.5rem; }
-  .connect-text, .connect-link { font-size: 1rem; }
   .card:hover { transform: none; }
-  .mobile-divider { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 0; grid-column: 1 / -1; }
-  .divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.3); }
-  .divider-text { font-size: 0.8rem; color: rgba(255,255,255,0.6); letter-spacing: 0.15em; white-space: nowrap; }
 }
 
 /* =========================================================
@@ -621,6 +579,8 @@ img { display: block; }
 @media (max-width: 600px) {
   .resume-page .header { padding: 1.25rem 1rem; }
   .resume-page h1 { font-size: 1.75rem; }
+  .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+  .about-portrait { width: 6.5rem; }
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
   .section-title { padding: 1rem; font-size: 0.95rem; }
   .item-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
@@ -640,5 +600,5 @@ img { display: block; }
   .homepage::before {
     animation: none !important;
   }
-  .resume-card .letter:hover { transform: none; }
+  .about-card .letter:hover { transform: none; }
 }

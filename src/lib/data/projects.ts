@@ -1,5 +1,5 @@
 /* Visual Works: each field is a folder holding one or more projects.
-   The home page's highlight cards, the folders overview, the field pages and the project pages all read this.
+   The home page shelf, the folders overview, the field pages and the project pages all read this.
    A project's images live in static/assets/img/<folder>/1.webp … <count>.webp; image 1 is its preview.
    When photos change but keep their numbers, rename the folder: browsers cache images for a week. */
 export type Project = {
@@ -17,10 +17,9 @@ export type Project = {
 export type Field = {
 	id: string;
 	title: string;
-	thumbnail: string; // home page highlight card
 	tone: 'coral' | 'grey' | 'dark'; // folder colour
 	layout: 'list' | 'grid'; // field page: rows with a preview, or a grid of covers
-	model: string; // 3D object in the field and project pages' side column (static/assets/models)
+	model: string; // 3D object on the home page shelf and in the folder pages' side column (static/assets/models)
 	projects: Project[];
 };
 
@@ -28,7 +27,6 @@ export const fields: Field[] = [
 	{
 		id: 'illustration',
 		title: 'Illustration',
-		thumbnail: '/assets/img/illustration.webp',
 		tone: 'coral',
 		layout: 'list',
 		model: '/assets/models/Folder_Coral_Pencil.glb',
@@ -54,7 +52,6 @@ export const fields: Field[] = [
 	{
 		id: 'photography',
 		title: 'Photoworks',
-		thumbnail: '/assets/img/photography.webp',
 		tone: 'grey',
 		layout: 'grid',
 		model: '/assets/models/Folder_Grey_Camera.glb',
@@ -80,7 +77,6 @@ export const fields: Field[] = [
 	{
 		id: '3d-modeling',
 		title: '3D Modeling',
-		thumbnail: '/assets/img/modeling.webp',
 		tone: 'dark',
 		layout: 'list',
 		model: '/assets/models/Folder_Dark_Cube.glb',
@@ -106,7 +102,6 @@ export const fields: Field[] = [
 	{
 		id: 'branding',
 		title: 'Branding',
-		thumbnail: '/assets/img/branding.webp',
 		tone: 'coral',
 		layout: 'list',
 		model: '/assets/models/Folder_Coral_Branding.glb',

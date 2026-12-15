@@ -126,17 +126,20 @@
 </script>
 
 <Meta
-	title="Luka Liefers | Resume"
-	description="Resume of Luka Liefers — professional experience and educational background."
-	path="/resume/"
+	title="Luka Liefers | About"
+	description="About Luka Liefers — Communication & Multimedia Design student; experience and education."
+	path="/about/"
 />
 
 <main class="resume-page">
-	<div class="header">
-		<a href="/" class="back-link">← Back</a>
-		<h1 class="font-akony">RESUME</h1>
-		<p class="subtitle">Communication &amp; Multimedia Design student at NHL Stenden, with experience in sales, coaching and education.</p>
-		<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
+	<div class="header about-head">
+		<div>
+			<a href="/" class="back-link">← Back</a>
+			<h1 class="font-akony">ABOUT</h1>
+			<p class="subtitle">Communication &amp; Multimedia Design student at NHL Stenden, with experience in sales, coaching and education.</p>
+			<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
+		</div>
+		<img src="/assets/img/hero.webp" alt="Luka Liefers" class="about-portrait" />
 	</div>
 
 	{#each sections as s (s.title)}
