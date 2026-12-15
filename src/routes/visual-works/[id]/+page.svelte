@@ -15,9 +15,10 @@
 
 <FolderPage back="/visual-works/" backLabel="See all works" tone={f.tone} tab={yearOf(f)} title={f.title}>
 	{#snippet head()}
-		{#if f.layout === 'list'}
-			<div class="work-labels" aria-hidden="true"><span>Project</span><span>Preview</span></div>
-		{/if}
+		<!-- The grid has no column labels, but keeps the same rule under the title. -->
+		<div class="work-labels" aria-hidden="true">
+			{#if f.layout === 'list'}<span>Project</span><span>Preview</span>{:else}<span>&nbsp;</span>{/if}
+		</div>
 	{/snippet}
 
 	{#if f.layout === 'grid'}
