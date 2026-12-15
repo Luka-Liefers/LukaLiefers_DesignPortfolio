@@ -408,7 +408,7 @@ img { display: block; }
   width: min(45%, 18rem); height: 3rem; margin-bottom: -1px; padding: 0 1.5rem;
   background: var(--folder); border-radius: 0.75rem 0 0 0;
   clip-path: polygon(0 0, calc(100% - 2.5rem) 0, 100% 100%, 0 100%);
-  font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft);
+  font-size: 0.8rem; letter-spacing: 0.15em; color: var(--ink-soft);
 }
 .folder-body {
   position: relative; z-index: 1; display: block;
