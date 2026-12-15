@@ -3,7 +3,7 @@
 
 	// A decorative 3D model that fills this element's box. three.js only loads on pages that use one,
 	// after the page itself has finished loading.
-	let { src, class: cls = '' }: { src: string; class?: string } = $props();
+	let { src, turn = 0, zoom = 1, class: cls = '' }: { src: string; turn?: number; zoom?: number; class?: string } = $props();
 	let el: HTMLDivElement;
 
 	onMount(() => {
@@ -13,7 +13,7 @@
 			// Hidden at this screen size (e.g. phones): don't download anything.
 			el.getClientRects().length &&
 			import('$lib/three/stage').then((m) => {
-				if (!gone) remove = m.addModel(el, src);
+				if (!gone) remove = m.addModel(el, src, turn, zoom);
 			});
 		if (document.readyState === 'complete') start();
 		else addEventListener('load', start, { once: true });

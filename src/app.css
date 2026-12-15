@@ -39,26 +39,14 @@ img { display: block; }
 .font-akony { font-family: "Akony", sans-serif; }
 
 /* =========================================================
-   HOMEPAGE — bento grid (non-scrollable hero)
+   HOMEPAGE — the holo trading card, and a desk of 3D objects
    ========================================================= */
 .homepage {
-  height: 100vh;
-  width: 100%;
-  padding: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 100vh; width: 100%;
+  padding: clamp(2rem, 5vh, 4.5rem) clamp(2rem, 4vw, 5rem);
+  display: flex; align-items: center; gap: clamp(2rem, 4vw, 5rem);
   background-color: var(--bg-dark);
   overflow: hidden;
-}
-
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(8, 1fr);
-  gap: 1.5rem;
-  width: 100%;
-  height: 100%;
 }
 
 .card {
@@ -75,7 +63,8 @@ img { display: block; }
 @keyframes cardIn { from { opacity: 0; } }
 
 /* Hero card */
-.hero-card { grid-column: 1 / 6; grid-row: 1 / 9; position: relative; }
+/* A trading card: fixed 5:7 shape, about three quarters of the window height. */
+.hero-card { position: relative; flex: none; height: min(75vh, 140vw); aspect-ratio: 5 / 7; }
 .hero-bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -135,24 +124,6 @@ img { display: block; }
 }
 @keyframes holoDrift { from { transform: translate(-12%, -8%); } to { transform: translate(12%, 8%); } }
 
-/* Connect card: the one coral block, so emailing is the brightest thing on the page. */
-.connect-card {
-  grid-column: 6 / 9; grid-row: 6 / 9;
-  background: var(--coral); color: var(--bg-dark);
-  display: flex; align-items: center; justify-content: center; position: relative;
-}
-.connect-text, .connect-link {
-  position: absolute; transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.connect-card, .about-card { container-type: inline-size; }
-/* Akony is wide (CONNECT is ~10x its font size, ABOUT ~7x), so the words scale with their card. */
-.connect-text { font-size: 8cqi; letter-spacing: 0.04em; }
-.connect-link { opacity: 0; transform: translateY(10px); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
-.connect-card:hover .connect-text,
-.connect-card:focus-visible .connect-text { opacity: 0; transform: translateY(-10px); }
-.connect-card:hover .connect-link,
-.connect-card:focus-visible .connect-link { opacity: 1; transform: translateY(0); }
-
 /* Falling stars behind the landing page, Visual Works and the 404 page.
    Six star tiles of unrelated sizes overlap, so the pattern never visibly repeats.
    The layer is skewed so a straight fall reads as the old diagonal drift, and it slides
@@ -205,70 +176,46 @@ img { display: block; }
   to   { transform: skewX(14deg) translateY(800px); }
 }
 
-/* Visual Works card: a shelf of the four fields, each as its 3D folder object. */
-.works-card {
-  grid-column: 6 / 13; grid-row: 1 / 6;
-  display: flex; flex-direction: column; padding: 1.75rem 2rem 1.25rem;
+/* The desk: objects placed freely on the right, at different sizes. Each box is a square the model
+   fills; the label sits under it. Positions are shares of the desk, so the scatter scales with it. */
+.desk { position: relative; flex: 1; align-self: stretch; min-width: 0; }
+.prop { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.prop-model { width: 100%; aspect-ratio: 1; }
+.prop-label {
+  margin-top: -1.5rem; font-size: clamp(0.95rem, 1.5vw, 1.6rem); letter-spacing: 0.06em;
+  color: #fff; transition: color 0.25s ease;
 }
-.works-card:hover { transform: none; } /* the shelf items react instead */
-.works-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.works-card-head h2 { font-size: clamp(1.3rem, 2.2vw, 2.2rem); letter-spacing: 0.04em; font-weight: 400; }
-.works-all { color: var(--coral); font-size: 0.9rem; white-space: nowrap; transition: color 0.2s; }
-.works-all:hover { color: var(--coral-light); }
-.shelf { list-style: none; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.shelf li { min-height: 0; display: flex; }
-.shelf-item {
-  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  gap: 0.5rem; padding-bottom: 0.25rem; border-radius: 1rem; transition: background-color 0.3s ease;
-}
-.shelf-item:hover, .shelf-item:focus-visible { background: rgba(255, 255, 255, 0.04); }
-.shelf-model { width: 100%; flex: 1; min-height: 0; max-height: 15rem; }
-.shelf-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); transition: color 0.3s ease; }
-.shelf-item:hover .shelf-label, .shelf-item:focus-visible .shelf-label { color: #fff; }
+.prop-sub { margin-top: 0.3rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+a.prop:hover .prop-label, a.prop:focus-visible .prop-label { color: var(--coral); }
+a.prop:focus-visible { outline: none; }
+.prop-works   { width: 54%; left: 30%; top: -4%; }
+.prop-works .prop-label { margin-top: -3.5rem; }
+.prop-about   { width: 36%; left: 0;   top: 46%; }
+.prop-connect { width: 34%; left: 64%; top: 50%; }
+.prop-extra   { width: 19%; left: 4%;  top: 6%; pointer-events: none; }
 
 /* One visible keyboard focus ring for every link and button. */
 :focus-visible { outline: 2px solid var(--coral-light); outline-offset: 3px; }
 
-/* About card */
-.about-card {
-  grid-column: 9 / 13; grid-row: 6 / 9;
-  background: #4f4f4f;
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
-}
-.about-card .about-text {
-  font-size: 11cqi; color: #fff;
-  letter-spacing: 0.05em; line-height: 0.85; white-space: nowrap;
-  transform: scaleY(1.5);
-}
-.about-card .letter {
-  display: inline-block; cursor: pointer;
-  /* transform (the random nudge) is driven by holo.js */
-  transition: transform 0.3s ease, text-shadow 0.35s ease;
-}
-.about-card:hover .letter { text-shadow: 0 0 8px rgba(255, 255, 255, 0.25); }
-.about-card .letter:hover { text-shadow: 0 0 12px rgba(255, 255, 255, 0.4); }
-
 /* =========================================================
-   404 PAGE — a single card in the homepage style
+   404 PAGE — the 404 folder model on the stars, text under it
    ========================================================= */
 .notfound-page {
-  min-height: 100vh; padding: 1rem;
-  display: flex; align-items: center; justify-content: center;
-}
-.notfound-card {
-  position: relative; width: min(34rem, 100%); padding: 3rem 2rem;
-  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  min-height: 100vh; padding: 2rem 1rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
 }
-.notfound-card > span { position: relative; z-index: 1; }
-.notfound-code {
-  font-size: clamp(4rem, 16vw, 7rem); line-height: 0.85;
-  transform: scaleY(1.4);
+.notfound-model { width: min(44rem, 96vw); height: min(62vh, 72vw); cursor: pointer; }
+.notfound-text { margin-top: 0.5rem; color: rgba(255, 255, 255, 0.7); }
+.notfound-link {
+  margin-top: 1rem; color: var(--coral-light); font-size: 0.85rem;
+  letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
 }
-.notfound-text { margin-top: 1rem; color: rgba(255, 255, 255, 0.7); }
-.notfound-link { color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
-.notfound-card:hover .notfound-link { color: #fff; }
+.notfound-link:hover { color: #fff; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
 
 /* =========================================================
    RESUME PAGE — accordion
@@ -534,28 +481,21 @@ img { display: block; }
    RESPONSIVE — homepage (matches original breakpoints)
    ========================================================= */
 @media (max-width: 1024px) {
-  .homepage { height: auto; min-height: 100vh; overflow: auto; padding: 1rem; }
-  .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 1rem; }
-  /* The holo card fills the first screen; the rest follows on scroll. */
-  .hero-card { grid-column: 1 / -1; grid-row: auto; min-height: calc(100svh - 2rem); }
-  .works-card { grid-column: 1 / -1; grid-row: auto; padding: 1.5rem; }
-  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
-  .shelf-model { flex: none; aspect-ratio: 1; max-height: none; }
-  .connect-card { grid-column: 1 / 2; grid-row: auto; min-height: 9rem; }
-  .about-card { grid-column: 2 / 3; grid-row: auto; min-height: 9rem; }
+  /* Phones and tablets: the card first, then the objects as a list. */
+  .homepage { height: auto; min-height: 100vh; overflow: auto; flex-direction: column; padding: 1.5rem 1.25rem 3rem; gap: 2.5rem; }
+  .hero-card { height: auto; width: min(100%, 26rem); }
+  .desk { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .prop { position: static; width: auto; }
+  .prop-works { grid-column: 1 / -1; width: min(100%, 24rem); justify-self: center; }
+  .prop-extra { display: none; }
+  .prop-label { font-size: 1.1rem; }
   .hero-overlay h1 { font-size: 2rem; }
   .hero-text p { font-size: 1.1rem; }
   .hero-text .highlight { font-size: 1.5rem; margin-left: 1rem; }
 }
 
 @media (max-width: 600px) {
-  .homepage { padding: 0.75rem; }
-  .bento-grid { grid-template-columns: 1fr; gap: 0.75rem; }
   .card { border-radius: 1rem; }
-  .hero-card { min-height: calc(100svh - 1.5rem); }
-  .works-card { padding: 1.25rem 1rem; }
-  .works-card-head { flex-direction: column; gap: 0.25rem; }
-  .connect-card, .about-card { grid-column: 1 / -1; min-height: 7rem; }
   .hero-overlay { padding: 1rem; }
   .hero-overlay h1 { font-size: 1.75rem; }
   .hero-text p { font-size: 1rem; }
@@ -600,5 +540,4 @@ img { display: block; }
   .homepage::before {
     animation: none !important;
   }
-  .about-card .letter:hover { transform: none; }
 }

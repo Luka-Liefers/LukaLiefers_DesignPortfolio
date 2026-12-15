@@ -133,9 +133,9 @@ function pop(v: View) {
 
 // Frame the model: camera a little above centre, far enough that the whole model (plus room for its
 // animations) fits whichever way the box is shaped.
-function frameCamera(root: Object3D, camera: PerspectiveCamera) {
+function frameCamera(root: Object3D, camera: PerspectiveCamera, zoom: number) {
 	const sphere = new Box3().setFromObject(root).getBoundingSphere(new Sphere());
-	const r = sphere.radius * 1.12; // room for hover and open, which lift parts out of the folder
+	const r = (sphere.radius * 1.12) / zoom; // room for hover and open, which lift parts out of the folder
 	const dist = r / Math.sin((camera.fov * Math.PI) / 360);
 	const dir = new Vector3(0.35, 0.3, 1).normalize();
 	camera.position.copy(sphere.center).addScaledVector(dir, dist);
@@ -144,7 +144,9 @@ function frameCamera(root: Object3D, camera: PerspectiveCamera) {
 	camera.lookAt(sphere.center);
 }
 
-export function addModel(el: HTMLElement, src: string): () => void {
+// turn: degrees to rotate the model around its vertical axis, so objects can face different ways.
+// zoom: above 1 frames closer, for models whose loose parts spread far from the main object.
+export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () => void {
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const scene = new Scene();
 	scene.add(new HemisphereLight(0xffffff, 0x3a3a3a, 2.2));
@@ -154,6 +156,8 @@ export function addModel(el: HTMLElement, src: string): () => void {
 	const camera = new PerspectiveCamera(28, 1, 0.1, 100);
 
 	let open = false;
+	// Inside a link, the whole link (object and label) triggers the hover.
+	const target: HTMLElement = el.closest('a') ?? el;
 	const enter = () => play(v, 'hover', { once: true });
 	const leave = () => play(v, 'hover', { once: true, reverse: true });
 	const click = () => play(v, 'open', { once: true, reverse: (open = !open) === false });
@@ -162,9 +166,9 @@ export function addModel(el: HTMLElement, src: string): () => void {
 		el, scene, camera, actions: {}, onScreen: false, popped: false, still,
 		dispose() {
 			io?.unobserve(el);
-			el.removeEventListener('pointerenter', enter);
-			el.removeEventListener('pointerleave', leave);
-			el.removeEventListener('click', click);
+			target.removeEventListener('pointerenter', enter);
+			target.removeEventListener('pointerleave', leave);
+			target.removeEventListener('click', click);
 			v.mixer?.stopAllAction();
 			scene.traverse((o: any) => {
 				o.geometry?.dispose();
@@ -177,15 +181,16 @@ export function addModel(el: HTMLElement, src: string): () => void {
 
 	loader.load(src, (gltf) => {
 		if (!views.has(v)) return; // removed while loading
+		gltf.scene.rotation.y = (turn * Math.PI) / 180;
 		scene.add(gltf.scene);
-		frameCamera(gltf.scene, camera);
+		frameCamera(gltf.scene, camera, zoom);
 		v.mixer = new AnimationMixer(gltf.scene);
 		for (const clip of gltf.animations as AnimationClip[]) v.actions[clip.name] = v.mixer.clipAction(clip);
 		if (still) v.mixer.update(0);
 		if (!still) {
-			el.addEventListener('pointerenter', enter);
-			el.addEventListener('pointerleave', leave);
-			el.addEventListener('click', click);
+			target.addEventListener('pointerenter', enter);
+			target.addEventListener('pointerleave', leave);
+			target.addEventListener('click', click);
 		}
 		io?.observe(el);
 	});
