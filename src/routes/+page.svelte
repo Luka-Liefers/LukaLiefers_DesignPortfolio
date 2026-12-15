@@ -43,7 +43,7 @@
 		</div>
 
 		{#each projects as p (p.id)}
-			<a href="/visual-works/?project={p.id}" class="card thumb-card {thumbClass[p.id]}">
+			<a href="/visual-works/{p.id}/" class="card thumb-card {thumbClass[p.id]}">
 				<span class="thumb-title font-akony">{p.title.toUpperCase()}</span>
 				<img src={p.thumbnail} alt={p.title} class="thumb-image" loading="lazy" decoding="async" />
 			</a>

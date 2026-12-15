@@ -382,119 +382,122 @@ img { display: block; }
 }
 
 /* =========================================================
-   VISUAL WORKS PAGE — two-column project browser
+   VISUAL WORKS — folders (overview) and an open folder per field
    ========================================================= */
-.projects-page {
-  height: 100vh; overflow: hidden; width: 100%;
-  background-color: var(--bg-dark);
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  color: #fff;
+.works-page {
+  min-height: 100vh; display: flex; flex-direction: column;
+  padding: 2rem 3rem 0; overflow-x: clip;
 }
-
-.left-section { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid rgba(255,255,255,0.2); }
-.title-area { padding: 2rem; flex: 0 0 auto; }
-.projects-page .back-link {
+.works-page .back-link, .folder-page .back-link {
   display: inline-block; margin-bottom: 1rem; color: var(--coral);
   transition: color 0.2s; font-size: 0.9rem;
 }
-.projects-page .back-link:hover { color: var(--coral-light); }
-.projects-page h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
-.projects-page .subtitle { margin-top: 1.5rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
+.works-page .back-link:hover, .folder-page .back-link:hover { color: var(--coral-light); }
+.works-head h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
+.works-head .subtitle { margin-top: 1.5rem; max-width: 34rem; font-size: 0.95rem; color: rgba(255,255,255,0.6); }
 
-.image-area { flex: 1; min-height: 0; padding: 0 2rem 2rem; container-type: size; }
-/* The frame hugs each image: as large as the column allows, never any empty bars. */
-.image-area .carousel-img { max-width: calc(100cqw - 4px); max-height: calc(100cqh - 4px - 3rem); }
-@media (min-width: 901px) { .project-carousel { display: none; } }
-@keyframes fadeIn {
-  0%   { opacity: 0; transform: scale(0.98); }
-  100% { opacity: 1; transform: scale(1); }
+/* Each folder sets its own colours; text, rules and tags inside follow them. */
+.folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.6); --rule: rgba(255,255,255,0.14); color: var(--ink); }
+.folder.tone-coral { --folder: var(--coral); --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.7); --rule: rgba(26,26,26,0.2); }
+.folder.tone-dark { --folder: #383838; }
+
+/* The tab: a rounded top-left corner and a sloped right edge, sitting on the body. */
+.folder-tab {
+  position: relative; z-index: 1; display: flex; align-items: center;
+  width: min(45%, 18rem); height: 3rem; margin-bottom: -1px; padding: 0 1.5rem;
+  background: var(--folder); border-radius: 0.75rem 0 0 0;
+  clip-path: polygon(0 0, calc(100% - 2.5rem) 0, 100% 100%, 0 100%);
+  font-size: 0.8rem; letter-spacing: 0.15em; color: var(--ink-soft);
+}
+.folder-body {
+  position: relative; z-index: 1; display: block;
+  background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 1.5rem 1.5rem;
+}
+/* Akony is wide (PHOTOGRAPHY is ~16x its font size), so titles scale with the folder width. */
+.folder-title { display: block; font-size: min(2.6vw, 3rem); letter-spacing: 0.04em; line-height: 1.1; }
+
+/* Overview: two columns of overlapping folders; each lower folder's tab rests on the one above. */
+.folders {
+  --overlap: 3.5rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.75rem;
+  margin: auto -3rem 0; padding-top: 9rem; /* room above for the images that rise out on hover */
+}
+.folders .folder {
+  position: relative; display: block;
+  filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45));
+  transition: filter 0.35s ease;
+}
+.folders .folder-body { height: 11rem; }
+.folders .folder:nth-child(n+3) { margin-top: calc(-1 * var(--overlap)); }
+.folders .folder:nth-child(n+3) .folder-body { height: 13rem; }
+.folders .folder:focus-visible { outline: none; }
+.folders .folder:focus-visible .folder-title { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* Hover: three images rise out of the folder and the other folders dim. */
+.folder-peek {
+  position: absolute; z-index: 0; left: 1.5rem; top: 3.75rem;
+  display: flex; pointer-events: none;
+}
+.folder-peek img {
+  width: 9rem; height: 7rem; object-fit: cover; border-radius: 0.4rem;
+  margin-right: -1.5rem; box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.4);
+  transform: translateY(0) rotate(var(--tilt));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.folder-peek img:nth-child(1) { --tilt: -7deg; }
+.folder-peek img:nth-child(2) { --tilt: 2deg; transition-delay: 0.04s; }
+.folder-peek img:nth-child(3) { --tilt: 8deg; transition-delay: 0.08s; }
+@media (hover: hover) {
+  .folder:hover .folder-peek img, .folder:focus-visible .folder-peek img { transform: translateY(-8.5rem) rotate(var(--tilt)); }
+  .folders:has(.folder:hover) .folder:not(:hover) { filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45)) brightness(0.45) saturate(0.6); }
+}
+@media (hover: none) { .folder-peek { display: none; } }
+
+/* Inside a folder: one open folder holding the text and every image. */
+.folder-page { min-height: 100vh; padding: 2rem 3rem 0; display: flex; flex-direction: column; }
+.folder-page .folder { flex: 1; display: flex; flex-direction: column; margin: 1rem -3rem 0; }
+.folder-page .folder-body { flex: 1; padding: 1rem 3rem 3rem; border-radius: 0 0.75rem 0 0; }
+.folder-page .folder-tab { padding-left: 3rem; }
+.folder-page .folder-title { font-size: min(5vw, 4.5rem); }
+.folder-intro { max-width: 40rem; margin: 1rem 0 2.5rem; }
+.folder-subtitle { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+.folder-hook { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.folder .tag { background: transparent; border-color: var(--rule); color: var(--ink); }
+.folder-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.gallery { columns: 2; column-gap: 1.25rem; }
+.gallery.single { columns: 1; max-width: 60rem; }
+.gallery img {
+  width: 100%; height: auto; margin-bottom: 1.25rem; break-inside: avoid;
+  border-radius: 0.5rem; background: rgba(0,0,0,0.15);
 }
 
-.right-section { display: flex; flex-direction: column; overflow-y: auto; min-height: 0; }
-.project-list { display: flex; flex-direction: column; }
-.project-bar {
-  width: 100%; background: transparent; border: none;
-  border-bottom: 1px solid rgba(255,255,255,0.2); color: #fff;
-  text-align: left; transition: background-color 0.3s ease;
-  padding: 0; font-family: inherit;
-}
-.project-bar:first-child { border-top: 1px solid rgba(255,255,255,0.2); }
-.project-bar:hover { background-color: rgba(255,255,255,0.05); }
-.project-bar.expanded { background-color: rgba(255,94,91,0.1); }
-
-.project-bar-header {
-  width: 100%; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
-  display: grid; grid-template-columns: 1fr auto;
-  align-items: center; padding: 2.5rem 2rem; gap: 2rem;
-}
-.project-title { font-size: 1.2rem; letter-spacing: 0.05em; }
-.project-year { font-size: 0.9rem; color: rgba(255,255,255,0.5); text-align: center; }
-
-.project-details-wrapper {
-  display: grid; grid-template-rows: 0fr; visibility: hidden;
-  /* visibility waits for the collapse to finish, so closed projects aren't read out by screen readers. */
-  transition: grid-template-rows 0.4s ease-out, visibility 0s 0.4s; overflow: hidden;
-}
-.project-details-wrapper.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.4s ease-out, visibility 0s; }
-.project-details {
-  min-height: 0; padding: 0 2rem;
-  opacity: 0; transition: opacity 0.3s ease, padding 0.4s ease;
-  display: flex; gap: 2.5rem; align-items: flex-start;
-}
-.project-details-wrapper.open .project-details { padding-bottom: 2rem; opacity: 1; }
-.project-text { flex: 1 1 0; min-width: 0; }
-.project-subtitle { font-size: 1.1rem; color: var(--coral); margin-bottom: 1rem; }
-.project-description {
-  font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.8);
-  margin-bottom: 1.5rem; max-width: 37.5rem;
-}
-.project-tags-expanded { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 /* Fact strip: label column + value, separated by hairlines like the resume rows. */
-.project-facts { margin: 0 0 1.5rem; max-width: 37.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.project-facts { margin: 0 0 1.5rem; max-width: 37.5rem; border-top: 1px solid var(--rule, rgba(255,255,255,0.1)); }
 .project-facts > div {
   display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
-  padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 0.55rem 0; border-bottom: 1px solid var(--rule, rgba(255,255,255,0.1));
 }
-.project-facts dt { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); align-self: center; }
-.project-facts dd { font-size: 0.95rem; color: #fff; }
+.project-facts dt { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft, rgba(255,255,255,0.6)); align-self: center; }
+.project-facts dd { font-size: 0.95rem; }
 
-/* Carousel sits on the right of the opened section */
-.project-carousel { flex: 0 0 40%; max-width: 40%; align-self: stretch; }
-
-/* ---- Image carousel (cycles all images in a project's folder) ---- */
-.carousel {
-  position: relative; width: fit-content; max-width: 100%; border-radius: 1rem; overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+@media (max-width: 900px) {
+  .works-page, .folder-page { padding: 1.5rem 1.25rem 0; }
+  .folders { grid-template-columns: 1fr; margin: 3rem -1.25rem 0; padding-top: 0; }
+  .folders .folder + .folder { margin-top: calc(-1 * var(--overlap)); }
+  .folders .folder-body, .folders .folder:nth-child(n+3) .folder-body { height: 8.5rem; }
+  .folders .folder:last-child .folder-body { height: 11rem; }
+  .folder-tab { padding: 0 1.25rem; }
+  .folder-body { padding: 0.75rem 1.25rem 1.25rem; }
+  .folder-page .folder { margin: 1rem -1.25rem 0; }
+  .folder-page .folder-body { padding: 0.75rem 1.25rem 2rem; }
+  .gallery { columns: 1; }
+  .folder-title, .folder-page .folder-title { font-size: 5.4vw; }
+  .folder-page .folder-tab { padding-left: 1.25rem; }
 }
-.carousel-img {
-  display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh;
+@media (max-width: 600px) {
+  .works-head h1 { font-size: 2rem; }
+  .works-head .subtitle { font-size: 0.85rem; margin-top: 1rem; }
 }
-.carousel-img.is-fade { animation: fadeIn 0.45s ease; }
-/* Controls: ‹  01 / 31  › in a fixed row above the image (2.25rem + 0.75rem gap = 3rem),
-   so they never move when the frame changes shape. */
-.carousel-controls {
-  display: inline-flex; align-items: stretch; height: 2.25rem; margin-bottom: 0.75rem;
-  background: var(--bg-dark);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0.6rem;
-  overflow: hidden;
-}
-.carousel-btn {
-  border: none; background: transparent; color: #fff;
-  padding: 0.4rem 0.85rem; font: inherit; font-size: 1.1rem; line-height: 1;
-  cursor: pointer; transition: background-color 0.2s ease;
-}
-.carousel-btn { display: flex; align-items: center; justify-content: center; }
-.carousel-btn svg { width: 0.9em; height: 0.9em; display: block; }
-.carousel-btn:hover { background: var(--coral-solid); }
-.carousel-btn:focus-visible { outline: 2px solid var(--coral-light); outline-offset: -2px; }
-.carousel-counter {
-  display: flex; align-items: center; padding: 0 0.7rem;
-  font-family: monospace; font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
-  border-right: 1px solid rgba(255, 255, 255, 0.15);
-}
-
 
 /* =========================================================
    RESPONSIVE — homepage (matches original breakpoints)
@@ -547,22 +550,6 @@ img { display: block; }
   .item-year, .item-meta { display: none; }
   .item-mobile-info { display: block; }
   .item-details { padding-left: 2rem; padding-right: 2rem; }
-
-  /* Visual Works */
-  .projects-page {
-    grid-template-columns: 1fr; grid-template-rows: auto 1fr;
-    height: auto; min-height: 100vh; overflow: visible;
-  }
-  .left-section { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
-  .image-area { display: none; }
-  .project-bar-header { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 2rem; }
-  .project-year { display: none; }
-  .project-details { padding-left: 2rem; padding-right: 2rem; flex-direction: column; }
-  .project-carousel { flex: none; max-width: 100%; width: 100%; }
-  /* Phones and tablets: buttons top right, within thumb reach; a narrower frame lines up under them. */
-  .project-carousel .carousel-controls { display: flex; width: fit-content; margin-left: auto; }
-  .project-carousel .carousel { margin-left: auto; }
-  .carousel-btn { padding: 0.6rem 1.1rem; }
 }
 
 @media (max-width: 600px) {
@@ -575,16 +562,6 @@ img { display: block; }
   .item-details { padding-left: 1rem; padding-right: 1rem; }
   .item-description { font-size: 0.9rem; margin-bottom: 1rem; }
   .tag { padding: 0.3rem 0.75rem; font-size: 0.75rem; }
-
-  /* Visual Works */
-  .title-area { padding: 1.25rem 1rem; }
-  .projects-page h1 { font-size: 2rem; }
-  .projects-page .subtitle { font-size: 0.85rem; margin-top: 1rem; }
-  .project-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
-  .project-title { font-size: 1rem; }
-  .project-details { padding-left: 1rem; padding-right: 1rem; }
-  .project-subtitle { font-size: 0.95rem; }
-  .project-description { font-size: 0.9rem; margin-bottom: 1rem; }
 }
 
 /* =========================================================

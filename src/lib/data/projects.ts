@@ -12,6 +12,7 @@ export type Project = {
 	thumbnail: string;
 	folder: string;
 	count: number;
+	tone: 'coral' | 'grey' | 'dark'; // folder colour on Visual Works
 };
 
 export const projects: Project[] = [
@@ -30,7 +31,8 @@ export const projects: Project[] = [
 		tags: ['Illustration', 'Digital Art'],
 		thumbnail: '/assets/img/illustration.webp',
 		folder: 'illustration',
-		count: 3
+		count: 3,
+		tone: 'coral'
 	},
 	{
 		id: 'photography',
@@ -47,7 +49,8 @@ export const projects: Project[] = [
 		tags: ['Photography', 'Exposition'],
 		thumbnail: '/assets/img/photography.webp',
 		folder: 'photography-selected',
-		count: 9
+		count: 9,
+		tone: 'grey'
 	},
 	{
 		id: '3d-modeling',
@@ -64,7 +67,8 @@ export const projects: Project[] = [
 		tags: ['3D Modeling', 'Environment Art', 'Rendering'],
 		thumbnail: '/assets/img/modeling.webp',
 		folder: '3d-modeling',
-		count: 1
+		count: 1,
+		tone: 'dark'
 	},
 	{
 		id: 'branding',
@@ -79,7 +83,8 @@ export const projects: Project[] = [
 		tags: ['Branding', 'Visual Identity', 'Print Design'],
 		thumbnail: '/assets/img/branding.webp',
 		folder: 'branding',
-		count: 2
+		count: 2,
+		tone: 'coral'
 	}
 ];
 
