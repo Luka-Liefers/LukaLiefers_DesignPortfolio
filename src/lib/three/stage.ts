@@ -1,6 +1,7 @@
-/* One see-through canvas fixed over the page draws every 3D model on it. Each model belongs to a
-   placeholder element (Model3D.svelte); every frame the model is drawn into that element's box, so it
-   scrolls and resizes with the page while the browser only runs a single 3D view.
+/* Each 3D model draws on its own small see-through canvas inside its placeholder element
+   (Model3D.svelte), so it scrolls with the page natively, like an image. (A single canvas fixed over the
+   window lagged and jittered on phones: it had to chase the page's scroll position a frame late.)
+   One shared loop animates every model that is on screen.
    Clips from Blender: pop (plays once on first view), idle (loops), hover (on mouse over, reversed on
    leave), open (click toggles). */
 import {
@@ -24,6 +25,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 type View = {
 	el: HTMLElement;
+	renderer: WebGLRenderer;
 	scene: Scene;
 	camera: PerspectiveCamera;
 	mixer?: AnimationMixer;
@@ -37,7 +39,6 @@ type View = {
 const views = new Set<View>();
 const loader = new GLTFLoader();
 const clock = new Clock();
-let renderer: WebGLRenderer | undefined;
 let raf = 0;
 
 const io =
@@ -56,51 +57,29 @@ const io =
 			)
 		: undefined;
 
-function getRenderer() {
-	if (renderer) return renderer;
-	renderer = new WebGLRenderer({ alpha: true, antialias: true });
-	renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-	renderer.setClearColor(0x000000, 0); // fully see-through wherever no model is drawn
-	renderer.setScissorTest(true);
-	const c = renderer.domElement;
-	c.setAttribute('aria-hidden', 'true');
-	Object.assign(c.style, {
-		position: 'fixed', top: '0', left: '0', pointerEvents: 'none', zIndex: '5'
-	});
-	document.body.appendChild(c);
-	return renderer;
-}
-
 function frame() {
 	raf = 0;
-	const r = renderer!;
-	const w = innerWidth, h = innerHeight;
-	const size = r.getSize(new Vector2());
-	// Size (and style) the canvas from the live window, not 100vh: on phones 100vh is the height with the
-	// address bar hidden, so while the bar shows the drawing would be stretched and the models misplaced.
-	if (size.x !== w || size.y !== h) r.setSize(w, h);
-	r.setScissor(0, 0, w, h);
-	r.clear();
 	const dt = Math.min(clock.getDelta(), 0.1);
 	let any = false;
 	for (const v of views) {
 		if (!v.onScreen) continue;
 		any = true;
 		if (!v.still) v.mixer?.update(dt);
-		const b = v.el.getBoundingClientRect();
-		if (b.width < 1 || b.height < 1 || b.bottom < 0 || b.top > h) continue;
-		v.camera.aspect = b.width / b.height;
-		v.camera.updateProjectionMatrix();
-		const y = h - b.bottom;
-		r.setViewport(b.left, y, b.width, b.height);
-		r.setScissor(b.left, y, b.width, b.height);
-		r.render(v.scene, v.camera);
+		const w = v.el.clientWidth, h = v.el.clientHeight;
+		if (w < 1 || h < 1) continue;
+		const size = v.renderer.getSize(new Vector2());
+		if (size.x !== w || size.y !== h) {
+			v.renderer.setSize(w, h);
+			v.camera.aspect = w / h;
+			v.camera.updateProjectionMatrix();
+		}
+		v.renderer.render(v.scene, v.camera);
 	}
 	if (any) raf = requestAnimationFrame(frame);
 }
 
 function run() {
-	if (!raf && renderer) {
+	if (!raf && views.size) {
 		clock.getDelta(); // don't jump after a pause
 		raf = requestAnimationFrame(frame);
 	}
@@ -156,6 +135,11 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 	sun.position.set(2, 4, 5);
 	scene.add(sun);
 	const camera = new PerspectiveCamera(28, 1, 0.1, 100);
+	const renderer = new WebGLRenderer({ alpha: true, antialias: true });
+	renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+	renderer.setClearColor(0x000000, 0); // see-through around the model
+	Object.assign(renderer.domElement.style, { display: 'block', width: '100%', height: '100%', pointerEvents: 'none' });
+	el.appendChild(renderer.domElement);
 
 	let open = false;
 	// Inside a link, the whole link (object and label) triggers the hover.
@@ -165,7 +149,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 	const click = () => play(v, 'open', { once: true, reverse: (open = !open) === false });
 
 	const v: View = {
-		el, scene, camera, actions: {}, onScreen: false, popped: false, still,
+		el, renderer, scene, camera, actions: {}, onScreen: false, popped: false, still,
 		dispose() {
 			io?.unobserve(el);
 			target.removeEventListener('pointerenter', enter);
@@ -176,10 +160,12 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 				o.geometry?.dispose();
 				o.material?.dispose?.();
 			});
+			renderer.dispose();
+			renderer.forceContextLoss(); // free the browser's WebGL slot right away
+			renderer.domElement.remove();
 		}
 	};
 	views.add(v);
-	getRenderer();
 
 	loader.load(src, (gltf) => {
 		if (!views.has(v)) return; // removed while loading
@@ -203,8 +189,6 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 		if (!views.size) {
 			cancelAnimationFrame(raf);
 			raf = 0;
-			renderer?.setScissor(0, 0, innerWidth, innerHeight);
-			renderer?.clear();
 		}
 	};
 }
