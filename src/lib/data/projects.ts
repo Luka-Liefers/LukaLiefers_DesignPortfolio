@@ -36,7 +36,7 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'photography',
-		title: 'Photography',
+		title: 'Photoworks',
 		year: '2025',
 		subtitle: 'Product and Promotional Photography',
 		hook: 'One day at PAN Amsterdam, shooting a gallery stand in lighting that was rarely on my side.',
