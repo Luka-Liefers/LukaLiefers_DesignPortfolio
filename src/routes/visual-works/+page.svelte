@@ -22,10 +22,8 @@
 				<span class="folder-peek" aria-hidden="true">
 					{#each imagesOf(p).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
-				<span class="folder-shape">
-					<span class="folder-tab">{p.year}</span>
-					<span class="folder-body"><span class="folder-title font-akony">{p.title.toUpperCase()}</span></span>
-				</span>
+				<span class="folder-tab">{p.year}</span>
+				<span class="folder-body"><span class="folder-title font-akony">{p.title.toUpperCase()}</span></span>
 			</a>
 		{/each}
 	</nav>
