@@ -65,6 +65,8 @@ img { display: block; }
 /* Hero card */
 /* A trading card: fixed 5:7 shape, about three quarters of the window height. */
 .hero-card { position: relative; flex: none; height: min(75vh, 140vw); aspect-ratio: 5 / 7; }
+/* The card's white edge, like a printed trading card; background-clip keeps the card colour out from under it. */
+.hero-card { border: 3px solid rgba(255, 255, 255, 0.8); background-clip: padding-box; }
 .hero-bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
