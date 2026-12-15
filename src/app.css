@@ -504,16 +504,16 @@ img { display: block; }
 
 /* Field page, grid layout (Photoworks): numbered covers with a caption. */
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem; padding-top: 1.5rem; }
-.work-tile { display: block; }
-/* The cover clips its image and number tag: on hover the image zooms inside the same frame,
-   and no sliver of image shows past the tag. */
+.work-tile { position: relative; display: block; }
+/* On hover the image zooms inside its unchanged frame. */
 .work-cover { position: relative; display: block; overflow: hidden; border-radius: 0.4rem; }
 .work-cover img {
   display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.work-tile:hover .work-cover img, .work-tile:focus-visible .work-cover img { transform: scale(1.06); }
-.work-num { position: absolute; z-index: 1; top: -1px; left: -1px; padding: 1px 0.45rem 0.15rem calc(0.3rem + 1px); line-height: 1.4; background: var(--folder); border-bottom-right-radius: 0.4rem; }
+.work-tile:hover .work-cover img, .work-tile:focus-visible .work-cover img { transform: scale(1.1); }
+/* The number tag sits over the cover's top-left corner, half outside it, on the folder's colour. */
+.work-num { position: absolute; z-index: 1; top: -0.65rem; left: -0.65rem; padding: 0.35rem 0.55rem; line-height: 1; background: var(--folder); }
 .work-caption { display: block; margin-top: 0.9rem; line-height: 1.7; }
 .work-caption b { font-weight: 400; color: var(--ink); }
 
