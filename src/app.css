@@ -252,6 +252,8 @@ img { display: block; }
   --line: 2px solid rgba(255,255,255,0.3); --stroke: rgba(255,255,255,0.3);
   /* a little taller than the Visual Works tab (3rem by 2.5rem), at the same slope, so the title gets air */
   --tab-h: 4rem; --slope: 3.33rem; --radius: 0.75rem;
+  --side: 3.5rem; /* how far the folder's sides run down below each corner before fading out */
+  --fade: linear-gradient(to bottom, #000 var(--radius), transparent);
   display: flex; align-items: flex-start;
   font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em; color: var(--coral);
 }
@@ -263,8 +265,9 @@ img { display: block; }
 }
 /* The tab's top edge with its rounded corner. */
 .section-label::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: var(--radius);
+  content: ""; position: absolute; inset: 0 0 auto 0; height: var(--side); pointer-events: none;
   border-top: var(--line); border-left: var(--line); border-top-left-radius: var(--radius);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
 }
 /* The slope: a stroke corner to corner from the tab's top edge down to the body's. */
 .section-label::after {
@@ -274,8 +277,9 @@ img { display: block; }
 }
 /* The body's top edge, ending in its rounded top-right corner. */
 .section-title::after {
-  content: ""; flex: 1; height: var(--radius); margin: var(--tab-h) 0 0 var(--slope);
+  content: ""; flex: 1; height: var(--side); margin: var(--tab-h) 0 calc(var(--radius) - var(--side)) var(--slope);
   border-top: var(--line); border-right: var(--line); border-top-right-radius: var(--radius);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade); pointer-events: none;
 }
 
 .item-list { display: flex; flex-direction: column; }
