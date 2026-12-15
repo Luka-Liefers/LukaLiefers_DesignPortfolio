@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Meta from '$lib/Meta.svelte';
-	import { projects, imagesOf } from '$lib/data/projects';
+	import { fields, imagesOf, yearOf } from '$lib/data/projects';
 </script>
 
 <Meta
@@ -17,12 +17,12 @@
 	</header>
 
 	<nav class="folders" aria-label="Fields">
-		{#each projects as p (p.id)}
+		{#each fields as p (p.id)}
 			<a href="/visual-works/{p.id}/" class="folder tone-{p.tone}">
 				<span class="folder-peek" aria-hidden="true">
-					{#each imagesOf(p).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
+					{#each p.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
-				<span class="folder-tab">{p.year}</span>
+				<span class="folder-tab">{yearOf(p)}</span>
 				<span class="folder-body"><span class="folder-title font-akony">{p.title.toUpperCase()}</span></span>
 			</a>
 		{/each}

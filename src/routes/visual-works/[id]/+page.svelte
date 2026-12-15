@@ -1,36 +1,53 @@
 <script lang="ts">
 	import Meta from '$lib/Meta.svelte';
-	import { imagesOf } from '$lib/data/projects';
+	import FolderPage from '$lib/FolderPage.svelte';
+	import { imagesOf, yearOf } from '$lib/data/projects';
 
 	let { data } = $props();
-	const p = $derived(data.project);
-	const images = $derived(imagesOf(p));
+	const f = $derived(data.field);
 </script>
 
-<Meta title="{p.title} | Luka Liefers" description={p.hook} path="/visual-works/{p.id}/" />
+<Meta
+	title="{f.title} | Luka Liefers"
+	description="{f.title} projects by Luka Liefers."
+	path="/visual-works/{f.id}/"
+/>
 
-<main class="folder-page">
-	<a href="/visual-works/" class="back-link">← See all works</a>
+<FolderPage back="/visual-works/" backLabel="See all works" tone={f.tone} tab={yearOf(f)} title={f.title}>
+	{#snippet head()}
+		{#if f.layout === 'list'}
+			<div class="work-labels" aria-hidden="true"><span>Project</span><span>Preview</span></div>
+		{/if}
+	{/snippet}
 
-	<article class="folder tone-{p.tone}">
-		<span class="folder-tab">{p.year}</span>
-		<div class="folder-body">
-			<h1 class="folder-title font-akony">{p.title.toUpperCase()}</h1>
-			<div class="folder-intro">
-				<p class="folder-subtitle">{p.subtitle}</p>
-				<p class="folder-hook">{p.hook}</p>
-				<dl class="project-facts">
-					{#each p.facts as [label, value]}<div><dt>{label}</dt><dd>{value}</dd></div>{/each}
-				</dl>
-				<div class="folder-tags">
-					{#each p.tags as tag}<span class="tag">{tag}</span>{/each}
-				</div>
-			</div>
-			<div class="gallery" class:single={images.length === 1}>
-				{#each images as src, i}
-					<img {src} alt="{p.title}, image {i + 1} of {images.length}" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-				{/each}
-			</div>
-		</div>
-	</article>
-</main>
+	{#if f.layout === 'grid'}
+		<ol class="work-grid">
+			{#each f.projects as p, i (p.id)}
+				<li>
+					<a href="/visual-works/{f.id}/{p.id}/" class="work-tile">
+						<span class="work-num">{String(i + 1).padStart(2, '0')}</span>
+						<img src={imagesOf(p)[0]} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+						<span class="work-caption"><b>{p.title}</b><br />{p.year} · {p.subtitle}</span>
+					</a>
+				</li>
+			{/each}
+		</ol>
+	{:else}
+		<ul class="work-list">
+			{#each f.projects as p, i (p.id)}
+				<li>
+					<a href="/visual-works/{f.id}/{p.id}/" class="work-row">
+						<span class="work-name">{p.title}</span>
+						<span class="work-more">
+							<span class="work-more-inner">
+								<span>{p.year}</span>
+								<span class="work-tags">{#each p.tags as t}<span>{t}</span>{/each}</span>
+							</span>
+						</span>
+						<img class="work-preview" src={imagesOf(p)[0]} alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</FolderPage>

@@ -1,11 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { projects } from '$lib/data/projects';
+import { fields } from '$lib/data/projects';
 
 // One page per field, built ahead of time.
-export const entries = () => projects.map((p) => ({ id: p.id }));
+export const entries = () => fields.map((f) => ({ id: f.id }));
 
 export function load({ params }) {
-	const project = projects.find((p) => p.id === params.id);
-	if (!project) error(404);
-	return { project };
+	const field = fields.find((f) => f.id === params.id);
+	if (!field) error(404);
+	return { field };
 }

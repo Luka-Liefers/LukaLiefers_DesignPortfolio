@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Meta from '$lib/Meta.svelte';
-	import { projects } from '$lib/data/projects';
+	import { fields } from '$lib/data/projects';
 	import { cardGradient } from '$lib/cardGradient.js';
 	import { holo, nudge } from '$lib/holo.js';
 
@@ -42,7 +42,7 @@
 			<span class="divider-line"></span>
 		</div>
 
-		{#each projects as p (p.id)}
+		{#each fields as p (p.id)}
 			<a href="/visual-works/{p.id}/" class="card thumb-card {thumbClass[p.id]}">
 				<span class="thumb-title font-akony">{p.title.toUpperCase()}</span>
 				<img src={p.thumbnail} alt={p.title} class="thumb-image" loading="lazy" decoding="async" />
