@@ -81,7 +81,7 @@ img { display: block; }
   font-size: 2.5rem; line-height: 1; letter-spacing: 0.05em;
   color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
 }
-.hero-text { color: #fff; }
+.hero-text { color: var(--text-gray); } /* muted: the name above stays the one white line */
 .hero-text p { font-size: 1.4rem; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
 .hero-text .highlight { font-size: 2rem; font-weight: 700; }
 
