@@ -65,7 +65,7 @@ function getRenderer() {
 	const c = renderer.domElement;
 	c.setAttribute('aria-hidden', 'true');
 	Object.assign(c.style, {
-		position: 'fixed', inset: '0', width: '100vw', height: '100vh', pointerEvents: 'none', zIndex: '5'
+		position: 'fixed', top: '0', left: '0', pointerEvents: 'none', zIndex: '5'
 	});
 	document.body.appendChild(c);
 	return renderer;
@@ -76,7 +76,9 @@ function frame() {
 	const r = renderer!;
 	const w = innerWidth, h = innerHeight;
 	const size = r.getSize(new Vector2());
-	if (size.x !== w || size.y !== h) r.setSize(w, h, false);
+	// Size (and style) the canvas from the live window, not 100vh: on phones 100vh is the height with the
+	// address bar hidden, so while the bar shows the drawing would be stretched and the models misplaced.
+	if (size.x !== w || size.y !== h) r.setSize(w, h);
 	r.setScissor(0, 0, w, h);
 	r.clear();
 	const dt = Math.min(clock.getDelta(), 0.1);
