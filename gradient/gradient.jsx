@@ -1,5 +1,5 @@
 // The landing-page card gradient: ShaderGradient with the exact settings from shadergradient.co.
-// Build with `npm run build` in this folder; it writes ../assets/js/gradient.js (commit that file).
+// Build with `npm run build` in this folder; it writes ../static/assets/js/gradient.js (commit that file).
 import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { useThree, useFrame } from "@react-three/fiber";
@@ -31,7 +31,8 @@ function OnDemand({ onReady, still }) {
 }
 
 export function mount(el, { still = false, density = 1, onReady = () => {} } = {}) {
-  createRoot(el).render(
+  const root = createRoot(el); // returned so the page can unmount it when you navigate away
+  root.render(
     <ShaderGradientCanvas
       style={{ position: "absolute", inset: 0 }}
       pixelDensity={density}
@@ -87,4 +88,5 @@ export function mount(el, { still = false, density = 1, onReady = () => {} } = {
       />
     </ShaderGradientCanvas>
   );
+  return root;
 }

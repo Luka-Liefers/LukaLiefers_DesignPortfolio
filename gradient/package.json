@@ -2,7 +2,7 @@
   "name": "portfolio-gradient",
   "version": "1.0.0",
   "scripts": {
-    "build": "esbuild gradient.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../assets/js/gradient.js"
+    "build": "esbuild gradient.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../static/assets/js/gradient.js"
   },
   "repository": {
     "type": "git",
