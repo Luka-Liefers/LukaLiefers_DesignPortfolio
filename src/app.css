@@ -65,7 +65,6 @@ img { display: block; }
   border-radius: 1.5rem;
   overflow: hidden;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 3px solid rgba(255, 255, 255, 0.8);
   background: var(--card-bg);
   animation: cardIn 0.4s ease-out backwards;
 }
@@ -74,8 +73,6 @@ img { display: block; }
 }
 
 @keyframes cardIn { from { opacity: 0; } }
-/* Keep each card's colour out from under its see-through outline (beats the per-card background shorthands). */
-.bento-grid > .card, .card.notfound-card { background-clip: padding-box; }
 
 /* Hero card */
 .hero-card { grid-column: 1 / 6; grid-row: 1 / 8; position: relative; }
@@ -211,19 +208,17 @@ img { display: block; }
   border-radius: 1.5rem; overflow: hidden; position: relative;
   background: var(--bg-dark);
 }
-/* At rest the image tucks into the card's bottom-right corner: the card's own outline and rounded
-   corner frame those two sides, so the image only draws its top and left edges (no double line, no gap). */
+/* At rest the image tucks into the card's bottom-right corner. */
 .thumb-image {
   position: absolute; bottom: 0; right: 0;
   width: 95%; height: 92%; object-fit: cover;
   border-radius: 1rem 0 0 0;
   transition: transform 0.4s ease, border-radius 0.4s ease; z-index: 1;
-  border: 3px solid rgba(255, 255, 255, 0.8); border-right: none; border-bottom: none;
 }
-/* Tilted on hover it lifts out of the corner, so it gets its full frame back. */
+/* Tilted on hover it lifts out of the corner, so all its corners round. */
 @media (hover: hover) and (min-width: 1025px) {
   .thumb-card:hover .thumb-image,
-  .thumb-card:focus-visible .thumb-image { border-radius: 1rem; border-right: 3px solid rgba(255, 255, 255, 0.8); border-bottom: 3px solid rgba(255, 255, 255, 0.8); }
+  .thumb-card:focus-visible .thumb-image { border-radius: 1rem; }
 }
 /* Slide at least 5.5rem so even short cards (e.g. Branding) fully uncover the title. */
 .thumb-card:hover .thumb-image,
@@ -236,7 +231,7 @@ img { display: block; }
 /* Phones, tablets and touch screens: title always visible in a slim band, image flush below it. */
 @media (hover: none), (max-width: 1024px) {
   .thumb-card .thumb-title { top: 1rem; left: 1rem; }
-  .thumb-card .thumb-image { right: 0; bottom: 0; width: 100%; height: calc(100% - 3rem); border: none; border-top: 3px solid rgba(255, 255, 255, 0.8); border-radius: 0; }
+  .thumb-card .thumb-image { right: 0; bottom: 0; width: 100%; height: calc(100% - 3rem); border-radius: 0; }
   .thumb-card:hover .thumb-image,
   .thumb-card:focus-visible .thumb-image { transform: none; }
 }
