@@ -22,7 +22,7 @@
 				<span class="folder-peek" aria-hidden="true">
 					{#each p.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
-				<span class="folder-tab">{p.projects.length} {p.projects.length === 1 ? 'project' : 'projects'}</span>
+				<span class="folder-tab">{p.projects.length} {p.projects.length === 1 ? 'entry' : 'entries'}</span>
 				<span class="folder-body"><span class="folder-title font-akony">{p.title.toUpperCase()}</span></span>
 			</a>
 		{/each}
