@@ -100,10 +100,10 @@ img { display: block; }
 }
 .hero-card::before {
   z-index: 1;
-  /* Coral foil: bands of the accent, its light and deep shades, and near-white highlights. */
+  /* Coral foil: mostly the accent and its deep shade, with one thin light glint per band. */
   background: repeating-linear-gradient(110deg,
-    var(--coral) 0%, var(--coral-light) 5%, #ffe1df 10%,
-    var(--coral-light) 15%, var(--coral-solid) 20%, var(--coral) 25%, var(--coral) 30%);
+    var(--coral-solid) 0%, var(--coral) 8%, var(--coral-light) 12%,
+    var(--coral) 16%, var(--coral-solid) 24%, var(--coral-solid) 30%);
   background-size: 300% 300%;
   background-position: var(--mx, 50%) var(--my, 50%);
   mix-blend-mode: screen;
@@ -116,12 +116,12 @@ img { display: block; }
     rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 35%, transparent 70%);
   mix-blend-mode: soft-light;
 }
-.hero-card.is-holo::before { opacity: 0.15; }
+.hero-card.is-holo::before { opacity: 0.32; }
 .hero-card.is-holo::after { opacity: 1; }
 /* Touch screens have no hover: the foil drifts slowly on its own (moved with transform, so no repainting). */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .hero-card::before {
-    inset: -50%; opacity: 0.12; -webkit-mask-image: none; mask-image: none;
+    inset: -50%; opacity: 0.24; -webkit-mask-image: none; mask-image: none;
     animation: holoDrift 8s ease-in-out infinite alternate;
   }
 }
