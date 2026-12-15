@@ -154,12 +154,13 @@ img { display: block; }
 .connect-card:hover .connect-link,
 .connect-card:focus-visible .connect-link { opacity: 1; transform: translateY(0); }
 
-/* Falling stars behind the landing page and the 404 page.
+/* Falling stars behind the landing page, Visual Works and the 404 page.
    Six star tiles of unrelated sizes overlap, so the pattern never visibly repeats.
    The layer is skewed so a straight fall reads as the old diagonal drift, and it slides
    with `transform` (GPU-composited, no repainting). One loop falls 800px, a multiple
    of every tile height, so it restarts seamlessly. */
 .notfound-page::before,
+.works-page::before,
 .homepage::before {
   content: "";
   position: fixed; top: -800px; left: calc(-25vh - 200px); right: 0; bottom: 0; z-index: 0;
@@ -198,8 +199,8 @@ img { display: block; }
   animation: fallingStars 16s linear infinite;
 }
 /* Behind the cards: the page is its own stacking context so the stars sit above its background. */
-.homepage, .notfound-page { position: relative; isolation: isolate; overflow: hidden; }
-.homepage::before, .notfound-page::before { z-index: -1; pointer-events: none; }
+.homepage, .notfound-page, .works-page { position: relative; isolation: isolate; overflow: hidden; }
+.homepage::before, .notfound-page::before, .works-page::before { z-index: -1; pointer-events: none; }
 @keyframes fallingStars {
   from { transform: skewX(14deg) translateY(0); }
   to   { transform: skewX(14deg) translateY(800px); }
@@ -576,6 +577,7 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .card,
   .notfound-page::before,
+  .works-page::before,
   .homepage::before {
     animation: none !important;
   }
