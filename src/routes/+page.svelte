@@ -8,7 +8,7 @@
 
 <main class="homepage">
 	<div class="card hero-card" use:holo>
-		<img src="/assets/img/hero.webp" alt="Luka Liefers - Peace Seeker" class="hero-bg" fetchpriority="high" />
+		<img src="/assets/img/card.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="hero-bg" fetchpriority="high" />
 		<div class="hero-overlay">
 			<h1 class="font-akony">LUKA <br />LIEFERS</h1>
 			<div class="hero-text">
