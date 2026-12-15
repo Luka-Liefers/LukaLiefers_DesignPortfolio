@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Page title, description and link previews (WhatsApp, iMessage, Discord, …).
-	const SITE = 'https://lukaliefers.nl';
+	// Where the site is live. Switch to 'https://lukaliefers.nl' on the day that domain serves this site.
+	const SITE = 'https://luka-liefers-design-portfolio.vercel.app';
 	let { title, description, path = '/' }: { title: string; description: string; path?: string } = $props();
 </script>
 
