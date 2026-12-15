@@ -84,7 +84,6 @@ img { display: block; }
 .hero-text { color: #fff; }
 .hero-text p { font-size: 1.4rem; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
 .hero-text .highlight { font-size: 2rem; font-weight: 700; }
-.hero-text .hero-place { margin-left: 2rem; }
 
 /* Holographic hero: tilts toward the pointer; a coral foil and a soft glare follow it.
    main.js sets --mx/--my (pointer position) and --rx/--ry (tilt) while the mouse is over it. */
@@ -494,7 +493,6 @@ img { display: block; }
   .hero-overlay h1 { font-size: 2rem; }
   .hero-text p { font-size: 1.1rem; }
   .hero-text .highlight { font-size: 1.5rem; }
-  .hero-text .hero-place { margin-left: 1rem; }
 }
 
 @media (max-width: 600px) {
@@ -503,7 +501,6 @@ img { display: block; }
   .hero-overlay h1 { font-size: 1.75rem; }
   .hero-text p { font-size: 1rem; }
   .hero-text .highlight { font-size: 1.25rem; }
-  .hero-text .hero-place { margin-left: 0.5rem; }
   .card:hover { transform: none; }
   .index-row { gap: 0.75rem; }
   .index-word { font-size: 1.35rem; }
