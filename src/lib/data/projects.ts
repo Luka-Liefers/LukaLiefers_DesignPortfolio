@@ -20,6 +20,7 @@ export type Field = {
 	thumbnail: string; // home page highlight card
 	tone: 'coral' | 'grey' | 'dark'; // folder colour
 	layout: 'list' | 'grid'; // field page: rows with a preview, or a grid of covers
+	model: string; // 3D object in the field and project pages' side column (static/assets/models)
 	projects: Project[];
 };
 
@@ -30,6 +31,7 @@ export const fields: Field[] = [
 		thumbnail: '/assets/img/illustration.webp',
 		tone: 'coral',
 		layout: 'list',
+		model: '/assets/models/Folder_Coral_Pencil.glb',
 		projects: [
 			{
 				id: 'playing-cards',
@@ -55,6 +57,7 @@ export const fields: Field[] = [
 		thumbnail: '/assets/img/photography.webp',
 		tone: 'grey',
 		layout: 'grid',
+		model: '/assets/models/Folder_Grey_Camera.glb',
 		projects: [
 			{
 				id: 'pan-amsterdam',
@@ -80,6 +83,7 @@ export const fields: Field[] = [
 		thumbnail: '/assets/img/modeling.webp',
 		tone: 'dark',
 		layout: 'list',
+		model: '/assets/models/Folder_Dark_Cube.glb',
 		projects: [
 			{
 				id: 'monoliths',
@@ -105,6 +109,7 @@ export const fields: Field[] = [
 		thumbnail: '/assets/img/branding.webp',
 		tone: 'coral',
 		layout: 'list',
+		model: '/assets/models/Folder_Coral_Branding.glb',
 		projects: [
 			{
 				id: 'campfire',

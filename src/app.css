@@ -467,6 +467,8 @@ img { display: block; }
 }
 .folder-side { position: sticky; top: 0; padding: 0.9rem 1rem 0 2rem; white-space: nowrap; }
 .folder-page .back-link { margin: 0; }
+/* The field's 3D folder object, under the back link. */
+.side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 1.5rem 0 0 -1.5rem; cursor: pointer; }
 .folder-page .folder { min-height: calc(100vh - 2rem); display: flex; flex-direction: column; }
 /* The pinned head; the page colour fills the gap beside the sloped tab so scrolled content stays hidden. */
 .folder-head { position: sticky; top: 0; z-index: 2; background: var(--bg-dark); }
@@ -537,6 +539,7 @@ img { display: block; }
   .works-page { padding: 1.5rem 1.25rem 0; }
   .folder-page { display: flex; flex-direction: column; align-items: stretch; padding-top: 1.5rem; }
   .folder-side { position: static; padding: 0 1.25rem 1rem; }
+  .side-model { display: none; }
   .folder-page .folder { flex: 1; min-height: 0; }
   .folders { --overlap: 3.5rem; grid-template-columns: 1fr; margin: 3rem -1.25rem 0; padding-top: 0; }
   .folders .folder:nth-child(n) { grid-column: auto; grid-row: auto; }

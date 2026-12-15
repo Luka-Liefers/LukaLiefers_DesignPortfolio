@@ -11,7 +11,7 @@
 
 <Meta title="{p.title} | Luka Liefers" description={p.hook} path="/visual-works/{f.id}/{p.id}/" />
 
-<FolderPage back="/visual-works/{f.id}/" backLabel={f.title} tone={f.tone} tab={p.year} title={p.title} small>
+<FolderPage back="/visual-works/{f.id}/" backLabel={f.title} tone={f.tone} tab={p.year} title={p.title} small model={f.model}>
 	<div class="folder-intro">
 		<p class="folder-subtitle">{p.subtitle}</p>
 		<p class="folder-hook">{p.hook}</p>

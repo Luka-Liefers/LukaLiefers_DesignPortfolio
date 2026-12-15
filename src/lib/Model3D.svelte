@@ -1,0 +1,28 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+
+	// A decorative 3D model that fills this element's box. three.js only loads on pages that use one,
+	// after the page itself has finished loading.
+	let { src, class: cls = '' }: { src: string; class?: string } = $props();
+	let el: HTMLDivElement;
+
+	onMount(() => {
+		let remove: (() => void) | undefined;
+		let gone = false;
+		const start = () =>
+			// Hidden at this screen size (e.g. phones): don't download anything.
+			el.getClientRects().length &&
+			import('$lib/three/stage').then((m) => {
+				if (!gone) remove = m.addModel(el, src);
+			});
+		if (document.readyState === 'complete') start();
+		else addEventListener('load', start, { once: true });
+		return () => {
+			gone = true;
+			removeEventListener('load', start);
+			remove?.();
+		};
+	});
+</script>
+
+<div bind:this={el} class="model3d {cls}" aria-hidden="true"></div>

@@ -13,7 +13,7 @@
 	path="/visual-works/{f.id}/"
 />
 
-<FolderPage back="/visual-works/" backLabel="See all works" tone={f.tone} tab={yearOf(f)} title={f.title}>
+<FolderPage back="/visual-works/" backLabel="See all works" tone={f.tone} tab={yearOf(f)} title={f.title} model={f.model}>
 	{#snippet head()}
 		<!-- The grid has no column labels, but keeps the same rule under the title. -->
 		<div class="work-labels" aria-hidden="true">
