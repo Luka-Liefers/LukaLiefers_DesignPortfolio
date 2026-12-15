@@ -21,10 +21,8 @@ function startCardGradient() {
 	// Phones and tablets draw the scene at half size: it's soft, so it looks the same for a quarter of the work.
 	const small = matchMedia('(max-width: 1024px)').matches;
 	const density = small ? 0.5 : 1;
-	// Phones and tablets also pause the gradient while scrolling, so scrolling gets the whole phone.
-	let scrolledAt = -1e9;
-	const onScroll = () => (scrolledAt = performance.now());
-	if (small) addEventListener('scroll', onScroll, { passive: true });
+	// Frames per second: 60 on phones and tablets (smaller scene), 30 on desktop.
+	const gap = still ? 500 : small ? 15 : 33;
 
 	let redraw = () => {};
 	let root = null;
@@ -72,8 +70,7 @@ function startCardGradient() {
 		let last = 0;
 		(function loop(now) {
 			frame = requestAnimationFrame(loop); // paused by the browser in background tabs
-			if (now - last < (still ? 500 : 33)) return; // ~30 fps copies; a still frame needs few
-			if (now - scrolledAt < 250) return; // mid-scroll on a phone: hold the last frame
+			if (now - last < gap) return; // a still frame needs few
 			last = now;
 			const k = field.width / innerWidth; // canvas pixels per CSS pixel
 			redraw(); // ask for the next frame; copy the one already drawn
@@ -82,7 +79,7 @@ function startCardGradient() {
 				const r = t.card.getBoundingClientRect();
 				if (!small && (r.bottom < 0 || r.top > innerHeight)) return; // desktop slices follow the screen: copied as they scroll in
 				if (small) {
-					// Each card gets its own fixed band of the scene, so nothing jumps when scrolling stops.
+					// Each card gets its own fixed band of the scene, so its gradient does not slide while you scroll.
 					// Bands come from the lower half, which is coral; the top holds the white highlight.
 					const sw = field.width,
 						sh = Math.min(field.height, (sw * r.height) / r.width);
@@ -99,7 +96,6 @@ function startCardGradient() {
 	return function stop() {
 		stopped = true;
 		cancelAnimationFrame(frame);
-		removeEventListener('scroll', onScroll);
 		resizer?.disconnect();
 		added.forEach(({ card, cv }) => {
 			cv.remove();
