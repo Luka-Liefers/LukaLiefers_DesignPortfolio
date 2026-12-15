@@ -7,7 +7,7 @@
 <Meta title="Luka Liefers | Visual Works" description="Luka Liefers - Graphic designer based in Groningen." />
 
 <main class="homepage">
-	<a href="/visual-works/" class="card hero-card" use:holo>
+	<div class="card hero-card" use:holo>
 		<img src="/assets/img/hero.webp" alt="Luka Liefers - Peace Seeker" class="hero-bg" fetchpriority="high" />
 		<div class="hero-overlay">
 			<h1 class="font-akony">LUKA <br />LIEFERS</h1>
@@ -16,7 +16,7 @@
 				<p class="hero-place">based in Groningen</p>
 			</div>
 		</div>
-	</a>
+	</div>
 
 	<!-- An index: one big word per way in, each with its 3D object in front of it. -->
 	<nav class="index" aria-label="Main">
