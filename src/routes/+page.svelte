@@ -18,23 +18,19 @@
 		</div>
 	</a>
 
-	<!-- The desk: 3D objects scattered on the stars; each one is a way in. -->
-	<nav class="desk" aria-label="Main">
-		<a href="/visual-works/" class="prop prop-works">
-			<Model3D src="/assets/models/Folder_Stack_Palette.glb" turn={-20} class="prop-model" />
-			<span class="prop-label font-akony">VISUAL WORKS</span>
+	<!-- An index: one big word per way in, each with its 3D object at the end of the row. -->
+	<nav class="index" aria-label="Main">
+		<a href="/visual-works/" class="index-row">
+			<span class="index-word font-akony">VISUAL WORKS</span>
+			<Model3D src="/assets/models/Folder_Stack_Palette.glb" turn={-20} zoom={1.3} class="index-model" />
 		</a>
-		<a href="/about/" class="prop prop-about">
-			<Model3D src="/assets/models/Folder_Dark_Open.glb" turn={25} class="prop-model" />
-			<span class="prop-label font-akony">ABOUT</span>
+		<a href="/about/" class="index-row">
+			<span class="index-word font-akony">ABOUT</span>
+			<Model3D src="/assets/models/Folder_Dark_Open.glb" turn={-25} zoom={1.3} class="index-model" />
 		</a>
-		<a href="mailto:lukaliefers@icloud.com" class="prop prop-connect">
-			<Model3D src="/assets/models/Folder_Coral_Classic.glb" turn={-30} class="prop-model" />
-			<span class="prop-label font-akony">CONNECT</span>
-			<span class="prop-sub">send me an email</span>
+		<a href="mailto:lukaliefers@icloud.com" class="index-row">
+			<span class="index-word font-akony">CONNECT<span class="index-sub">send me an email</span></span>
+			<Model3D src="/assets/models/Folder_Coral_Classic.glb" turn={-30} zoom={1.3} class="index-model" />
 		</a>
-		<div class="prop prop-extra" aria-hidden="true">
-			<Model3D src="/assets/models/Folder_Grey_Chunky.glb" turn={35} class="prop-model" />
-		</div>
 	</nav>
 </main>

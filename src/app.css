@@ -39,7 +39,7 @@ img { display: block; }
 .font-akony { font-family: "Akony", sans-serif; }
 
 /* =========================================================
-   HOMEPAGE — the holo trading card, and a desk of 3D objects
+   HOMEPAGE — the holo trading card, and an index of three words with 3D objects
    ========================================================= */
 .homepage {
   height: 100vh; width: 100%;
@@ -176,23 +176,25 @@ img { display: block; }
   to   { transform: skewX(14deg) translateY(800px); }
 }
 
-/* The desk: objects placed freely on the right, at different sizes. Each box is a square the model
-   fills; the label sits under it. Positions are shares of the desk, so the scatter scales with it. */
-.desk { position: relative; flex: 1; align-self: stretch; min-width: 0; }
-.prop { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.prop-model { width: 100%; aspect-ratio: 1; }
-.prop-label {
-  margin-top: -1.5rem; font-size: clamp(0.95rem, 1.5vw, 1.6rem); letter-spacing: 0.06em;
-  color: #fff; transition: color 0.25s ease;
+/* The index: three rows divided by thin lines; the word on the left, its object on the right. */
+.index { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.index-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 0.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff; text-decoration: none;
 }
-.prop-sub { margin-top: 0.3rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
-a.prop:hover .prop-label, a.prop:focus-visible .prop-label { color: var(--coral); }
-a.prop:focus-visible { outline: none; }
-.prop-works   { width: 54%; left: 30%; top: -4%; }
-.prop-works .prop-label { margin-top: -3.5rem; }
-.prop-about   { width: 36%; left: 0;   top: 46%; }
-.prop-connect { width: 34%; left: 64%; top: 50%; }
-.prop-extra   { width: 19%; left: 4%;  top: 6%; pointer-events: none; }
+.index-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.index-word {
+  font-size: clamp(1.6rem, 3.6vw, 3.6rem); letter-spacing: 0.04em; line-height: 1;
+  transition: color 0.25s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.index-sub {
+  display: block; margin-top: 0.6rem; font-family: Montserrat, sans-serif; font-size: 0.7rem;
+  letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
+}
+.index-model { flex: none; width: min(11rem, 22vh); aspect-ratio: 1; }
+.index-row:hover .index-word, .index-row:focus-visible .index-word { color: var(--coral); transform: translateX(0.75rem); }
+.index-row:focus-visible { outline: none; }
 
 /* One visible keyboard focus ring for every link and button. */
 :focus-visible { outline: 2px solid var(--coral-light); outline-offset: 3px; }
@@ -484,11 +486,8 @@ a.prop:focus-visible { outline: none; }
   /* Phones and tablets: the card first, then the objects as a list. */
   .homepage { height: auto; min-height: 100vh; overflow: auto; flex-direction: column; padding: 1.5rem 1.25rem 3rem; gap: 2.5rem; }
   .hero-card { height: auto; width: min(100%, 26rem); }
-  .desk { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
-  .prop { position: static; width: auto; }
-  .prop-works { grid-column: 1 / -1; width: min(100%, 24rem); justify-self: center; }
-  .prop-extra { display: none; }
-  .prop-label { font-size: 1.1rem; }
+  .index { align-self: stretch; }
+  .index-model { width: 6.5rem; }
   .hero-overlay h1 { font-size: 2rem; }
   .hero-text p { font-size: 1.1rem; }
   .hero-text .highlight { font-size: 1.5rem; margin-left: 1rem; }
@@ -501,6 +500,9 @@ a.prop:focus-visible { outline: none; }
   .hero-text p { font-size: 1rem; }
   .hero-text .highlight { font-size: 1.25rem; margin-left: 0.5rem; }
   .card:hover { transform: none; }
+  .index-row { gap: 0.75rem; }
+  .index-word { font-size: 1.35rem; }
+  .index-model { width: 5rem; }
 }
 
 /* =========================================================
