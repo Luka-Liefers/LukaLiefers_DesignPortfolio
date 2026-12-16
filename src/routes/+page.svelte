@@ -25,11 +25,11 @@
 			<span class="index-word font-akony">VISUAL WORKS</span>
 		</a>
 		<a href="/about/" class="index-row">
-			<Model3D src="/assets/models/Folder_Coral_Classic.glb" turn={-30} zoom={1.3} class="index-model" />
+			<Model3D src="/assets/models/Folder_Dark_Open.glb" turn={-25} zoom={1.3} class="index-model" />
 			<span class="index-word font-akony">ABOUT</span>
 		</a>
 		<a href="mailto:lukaliefers@icloud.com" class="index-row">
-			<Model3D src="/assets/models/Folder_Dark_Open.glb" turn={-25} zoom={1.3} class="index-model" />
+			<Model3D src="/assets/models/Folder_Coral_Classic.glb" turn={-30} zoom={1.3} class="index-model" />
 			<span class="index-word font-akony">CONNECT<span class="index-sub">send me an email</span></span>
 		</a>
 	</nav>
