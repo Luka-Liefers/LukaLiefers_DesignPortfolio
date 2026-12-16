@@ -4,6 +4,8 @@ import adapter from '@sveltejs/adapter-static';
 export default {
 	kit: {
 		// 404.html: shown for unknown addresses (Vercel and most servers pick it up automatically).
-		adapter: adapter({ fallback: '404.html' })
+		adapter: adapter({ fallback: '404.html' }),
+		// Check for a new deploy every 5 minutes (see +layout.svelte).
+		version: { pollInterval: 300000 }
 	}
 };
