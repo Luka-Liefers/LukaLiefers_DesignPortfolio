@@ -421,6 +421,8 @@ img { display: block; }
 /* The field's 3D folder object, under the back link. */
 .side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 1.5rem 0 0 -1.5rem; cursor: pointer; }
 .folder-page .folder { min-height: calc(100vh - 2rem); display: flex; flex-direction: column; }
+/* Coral fields open into a muted light grey to read on for long; the overview keeps the coral. */
+.folder-page .folder.tone-coral { --folder: #cfcfcc; --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.65); --rule: rgba(26,26,26,0.16); }
 /* The pinned head; the page colour fills the gap beside the sloped tab so scrolled content stays hidden. */
 .folder-head { position: sticky; top: 0; z-index: 2; background: var(--bg-dark); }
 .folder-page .folder-tab { padding-left: 3rem; }
