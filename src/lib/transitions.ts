@@ -1,7 +1,7 @@
 /* Page changes, on top of the browser's own View Transitions; browsers without it just switch pages.
      open  a folder's page slides up out of its folder, as one sheet; the other folders sink away
      back  the open page slides down, the folders come up again
-     swap  a short fade; on Visual Works the rows glide in and the folders rise
+     swap  a short fade, also for a link to one project further down a folder's page; on Visual Works the rows glide in and the folders rise
    Everything moves by transform and opacity only, and the 3D models wait until it is done (settled):
    building one takes the browser ~0.1 s, in which other animations would freeze.
    The styles are in app.css under "PAGE CHANGES". */
@@ -33,7 +33,7 @@ export function travel(nav: OnNavigate): Promise<void> | void {
 	if (nav.from?.url.pathname === nav.to?.url.pathname) return;
 
 	const html = document.documentElement;
-	const move = nav.to?.route.id === FIELD ? 'open' : nav.from?.route.id === FIELD ? 'back' : 'swap';
+	const move = nav.to?.route.id === FIELD && !nav.to.url.hash ? 'open' : nav.from?.route.id === FIELD ? 'back' : 'swap';
 	unname();
 
 	// Opening: the folder that leads there, its title, and the slide that was clicked, with their places on screen.

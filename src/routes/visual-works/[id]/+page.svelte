@@ -51,7 +51,13 @@
 		if (e.key === 'ArrowRight') leaf(1);
 		else if (e.key === 'ArrowLeft') leaf(-1);
 	};
-	beforeNavigate(() => dialog.close());
+	// The browser's Back button closes the large image first.
+	beforeNavigate(({ type, cancel }) => {
+		if (dialog.open && type === 'popstate') {
+			cancel();
+			shrink();
+		} else dialog.close();
+	});
 </script>
 
 <Meta
@@ -113,10 +119,10 @@
 			</span>
 		</span>
 	</a>
-	<!-- A click anywhere closes it; the arrow keys and buttons leaf through the project. -->
+	<!-- A click anywhere but on the bar with the arrows closes it; the arrow keys and buttons leaf through the project. -->
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 	<dialog
-		class="lightbox" bind:this={dialog} aria-label="Enlarged image" onclick={shrink} onkeydown={keys}
+		class="lightbox" bind:this={dialog} aria-label="Enlarged image" onclick={(e) => (e.target as Element).closest('.lightbox-leaf') || shrink()} onkeydown={keys}
 		oncancel={(e) => { e.preventDefault(); shrink(); }} onclose={() => (large = undefined)}
 	>
 		<button type="button" class="lightbox-close">Close</button>
@@ -125,9 +131,9 @@
 		/>
 		{#if large && count > 1}
 			<div class="lightbox-leaf">
-				<button type="button" aria-label="Previous image" onclick={(e) => { e.stopPropagation(); leaf(-1); }}>←</button>
+				<button type="button" aria-label="Previous image" onclick={() => leaf(-1)}>←</button>
 				<span aria-live="polite">{large.i + 1} / {count}</span>
-				<button type="button" aria-label="Next image" onclick={(e) => { e.stopPropagation(); leaf(1); }}>→</button>
+				<button type="button" aria-label="Next image" onclick={() => leaf(1)}>→</button>
 			</div>
 		{/if}
 	</dialog>

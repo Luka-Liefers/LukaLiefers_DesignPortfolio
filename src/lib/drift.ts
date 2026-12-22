@@ -40,6 +40,7 @@ export function drift(node: HTMLElement) {
 			speed = 0;
 		};
 		const drag = (e: PointerEvent) => {
+			if (!e.buttons) held = false; // the mouse was let go outside the row
 			if (!held) return;
 			if (!moved) {
 				if (Math.abs(e.clientX - startX) < 6) return;

@@ -18,8 +18,8 @@
 		const start = async () => {
 			await settled(); // building a model would make a running page change stutter
 			if (gone) return;
-			// Hidden at this screen size (e.g. phones): don't download anything.
-			el.getClientRects().length &&
+			// Hidden at this screen size (e.g. phones): don't download anything, unless the window changes size.
+			if (!el.getClientRects().length) return addEventListener('resize', start, { once: true });
 			import('$lib/three/stage')
 				.then((m) => {
 					if (!gone) model = m.addModel(el, src, turn, zoom, shown);
@@ -32,6 +32,7 @@
 		return () => {
 			gone = true;
 			removeEventListener('load', start);
+			removeEventListener('resize', start);
 			if (model) settled().then(model.remove);
 		};
 	});
