@@ -14,6 +14,10 @@
 
 	// The field being pointed at, by its folder or by one of its images.
 	let active: string | null = $state(null);
+	// Mouse only: a finger scrolling past would make the images flicker.
+	const point = (id: string | null) => (e: PointerEvent) => {
+		if (e.pointerType === 'mouse') active = id;
+	};
 </script>
 
 <Meta
@@ -35,7 +39,7 @@
 				{#each slides as s, i}
 					<a
 						href={s.href} tabindex="-1" class="slide" class:dim={active && active !== s.field} style:aspect-ratio={s.ratio}
-						onpointerenter={() => (active = s.field)} onpointerleave={() => (active = null)}
+						onpointerenter={point(s.field)} onpointerleave={point(null)}
 					>
 						<img src={s.src} alt="" loading={copy === 0 && i < 5 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
 					</a>
@@ -48,7 +52,7 @@
 		{#each fields as f (f.id)}
 			<a
 				href="/visual-works/{f.id}/" class="folder tone-{f.tone}" class:lifted={active === f.id}
-				onpointerenter={() => (active = f.id)} onpointerleave={() => (active = null)}
+				onpointerenter={point(f.id)} onpointerleave={point(null)}
 			>
 				<span class="folder-peek" aria-hidden="true">
 					{#each f.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}

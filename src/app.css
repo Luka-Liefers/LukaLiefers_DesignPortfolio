@@ -211,9 +211,10 @@ img { display: block; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   background: var(--bg-dark);
 }
+.site-nav a { display: flex; align-items: center; height: var(--nav-h); }
 .site-name { font-size: 0.95rem; letter-spacing: 0.05em; white-space: nowrap; color: var(--coral); }
 .site-nav nav { display: flex; gap: 2rem; }
-.site-nav nav a { padding: 0.5rem 0; font-size: 0.9rem; white-space: nowrap; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+.site-nav nav a { font-size: 0.9rem; white-space: nowrap; color: rgba(255,255,255,0.7); transition: color 0.2s; }
 .site-nav a:hover, .site-nav nav a.current { color: #fff; }
 .site-nav nav a.current { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
 
@@ -340,14 +341,14 @@ img { display: block; }
    ========================================================= */
 .works-page {
   min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column;
-  padding: 0.5rem 3rem 0; overflow-x: clip;
+  padding: 1.25rem 3rem 0; overflow-x: clip;
 }
 .works-head h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
 .works-head .subtitle { margin-top: 0.25rem; font-size: 0.95rem; color: rgba(255,255,255,0.6); }
 
 /* Each folder sets its own colours; text, rules and tags inside follow them. */
-.folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.6); --rule: rgba(255,255,255,0.14); color: var(--ink); }
-.folder.tone-coral { --folder: var(--coral); --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.7); --rule: rgba(26,26,26,0.2); }
+.folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.7); --rule: rgba(255,255,255,0.14); color: var(--ink); }
+.folder.tone-coral { --folder: var(--coral); --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.85); --rule: rgba(26,26,26,0.2); }
 .folder.tone-dark { --folder: #383838; }
 
 /* The tab: a rounded top-left corner and a sloped right edge, sitting on the body. */
@@ -363,7 +364,7 @@ img { display: block; }
   background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 1.5rem 1.5rem;
 }
 /* Akony is wide (PHOTOGRAPHY is ~16x its font size), so titles scale with the folder width. */
-.folder-title { display: block; font-size: min(2.3vw, 2.75rem); letter-spacing: 0.04em; line-height: 1.1; }
+.folder-title { display: block; letter-spacing: 0.04em; line-height: 1.1; }
 .folder-projects { display: block; margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink-soft); }
 
 /* Overview: the work drifts past in the middle, the four folders stand side by side at the bottom. */
@@ -373,7 +374,8 @@ img { display: block; }
   position: absolute; inset: 0 auto 0 0; display: flex; width: max-content;
   animation: drift 200s linear infinite;
 }
-.carousel:hover .carousel-track { animation-play-state: paused; }
+/* Pauses under the mouse, and while a keyboard user is on one of the folders. */
+.carousel:hover .carousel-track, .works-page:has(.folder:focus-visible) .carousel-track { animation-play-state: paused; }
 @keyframes drift { to { transform: translateX(-50%); } }
 /* The gap is a margin on every slide, so half the track is exactly one round. */
 .slide {
@@ -425,7 +427,7 @@ img { display: block; }
 .side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin-left: -1.5rem; cursor: pointer; }
 .folder-page .folder { min-height: calc(100vh - var(--nav-h) - 0.5rem); display: flex; flex-direction: column; }
 /* Coral fields open into a muted light grey to read on for long; the overview keeps the coral. */
-.folder-page .folder.tone-coral { --folder: #cfcfcc; --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.65); --rule: rgba(26,26,26,0.16); }
+.folder-page .folder.tone-coral { --folder: #cfcfcc; --ink-soft: rgba(26,26,26,0.72); --rule: rgba(26,26,26,0.16); }
 .folder-page .folder-tab { padding-left: 3rem; }
 .folder-band { background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 3rem 0; border-bottom: 1px solid var(--rule); }
 .folder-page .folder-title { font-size: min(5vw, 4.5rem); padding-bottom: 1rem; }
@@ -464,7 +466,7 @@ img { display: block; }
   .site-nav nav { gap: 1.1rem; }
   .site-name { font-size: 0.7rem; }
   .site-nav nav a { font-size: 0.85rem; }
-  .works-page { padding: 0.5rem 1.25rem 0; }
+  .works-page { padding: 1rem 1.25rem 0; }
   .folder-page { display: flex; flex-direction: column; align-items: stretch; }
   .folder-side { display: none; }
   .folder-page .folder { flex: 1; min-height: 0; }
@@ -479,7 +481,7 @@ img { display: block; }
   .folder-band { padding: 0.75rem 1.25rem 0; }
   .folder-page .folder-body { padding: 0 1.25rem 2.5rem; }
   .gallery { columns: 1; }
-  .folder-title, .folder-page .folder-title { font-size: 5.4vw; }
+  .folder-page .folder-title { font-size: 5.4vw; }
   .folder-page .folder-tab { padding-left: 1.25rem; }
   .project-intro { grid-template-columns: 1fr; }
 }
