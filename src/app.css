@@ -226,6 +226,10 @@ img { display: block; }
 .index-main:hover .index-peek img, .index-main:focus-visible .index-peek img { transform: translateY(calc(var(--drop) - 1rem)) rotate(var(--tilt)); }
 .index-main .index-word { flex: 1; min-width: 0; font-size: 7.5cqi; }
 .index-main .index-model { width: min(28cqi, 45vh); }
+/* PC: the small object stands centred under the large one, so both words start on the same line. */
+@media (min-width: 1025px) {
+  .index-row:not(.index-main) .index-model { margin: 0 calc((min(28cqi, 45vh) - min(7rem, 14vh)) / 2); }
+}
 .index-row:hover .index-word, .index-row:focus-visible .index-word { color: var(--coral); transform: translateX(0.75rem); }
 .index-row:focus-visible { outline-offset: -2px; }
 
