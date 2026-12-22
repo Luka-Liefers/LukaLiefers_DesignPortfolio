@@ -17,7 +17,8 @@ export type Project = {
 export type Field = {
 	id: string;
 	title: string;
-	tone: 'coral' | 'grey' | 'dark'; // folder colour
+	tone: 'coral' | 'grey' | 'dark'; // folder colour on the overview
+	pageTone: 'light' | 'grey' | 'dark'; // colour of the open folder on the field's own page
 	model: string; // 3D object in the folder page's side column (static/assets/models)
 	projects: Project[];
 };
@@ -27,6 +28,7 @@ export const fields: Field[] = [
 		id: 'illustration',
 		title: 'Illustration',
 		tone: 'coral',
+		pageTone: 'light',
 		model: '/assets/models/Folder_Coral_Pencil.glb',
 		projects: [
 			{
@@ -50,7 +52,8 @@ export const fields: Field[] = [
 	{
 		id: 'photography',
 		title: 'Photoworks',
-		tone: 'grey',
+		tone: 'dark',
+		pageTone: 'grey',
 		model: '/assets/models/Folder_Grey_Camera.glb',
 		projects: [
 			{
@@ -74,7 +77,8 @@ export const fields: Field[] = [
 	{
 		id: '3d-modeling',
 		title: '3D Modeling',
-		tone: 'dark',
+		tone: 'coral',
+		pageTone: 'dark',
 		model: '/assets/models/Folder_Dark_Cube.glb',
 		projects: [
 			{
@@ -98,7 +102,8 @@ export const fields: Field[] = [
 	{
 		id: 'branding',
 		title: 'Branding',
-		tone: 'coral',
+		tone: 'grey',
+		pageTone: 'light',
 		model: '/assets/models/Folder_Coral_Branding.glb',
 		projects: [
 			{

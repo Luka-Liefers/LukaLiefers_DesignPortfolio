@@ -19,7 +19,7 @@
 		<a href="/visual-works/" class="back-link">← All works</a>
 		<Model3D src={f.model} class="side-model" />
 	</div>
-	<article class="folder tone-{f.tone}">
+	<article class="folder tone-{f.pageTone}">
 		<header>
 			<span class="folder-tab">{yearOf(f)}</span>
 			<div class="folder-band"><h1 class="folder-title font-akony">{f.title.toUpperCase()}</h1></div>

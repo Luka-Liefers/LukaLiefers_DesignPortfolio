@@ -350,6 +350,8 @@ img { display: block; }
 .folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.7); --rule: rgba(255,255,255,0.14); color: var(--ink); }
 .folder.tone-coral { --folder: var(--coral); --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.85); --rule: rgba(26,26,26,0.2); }
 .folder.tone-dark { --folder: #383838; }
+/* Only for open folders: a muted light grey, easier on the eye than coral to read on for long. */
+.folder.tone-light { --folder: #cfcfcc; --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.72); --rule: rgba(26,26,26,0.16); }
 
 /* The tab: a rounded top-left corner and a sloped right edge, sitting on the body. */
 .folder-tab {
@@ -441,8 +443,6 @@ img { display: block; }
 .back-link:hover { color: var(--coral-light); }
 .side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 0.75rem 0 0 -1rem; cursor: pointer; }
 .folder-page .folder { min-height: calc(100vh - var(--nav-h) - 0.5rem); display: flex; flex-direction: column; }
-/* Coral fields open into a muted light grey to read on for long; the overview keeps the coral. */
-.folder-page .folder.tone-coral { --folder: #cfcfcc; --ink-soft: rgba(26,26,26,0.72); --rule: rgba(26,26,26,0.16); }
 .folder-page .folder-tab { padding-left: 3rem; }
 .folder-band { background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 3rem 0; border-bottom: 1px solid var(--rule); }
 .folder-page .folder-title { font-size: min(5vw, 4.5rem); padding-bottom: 1rem; }
