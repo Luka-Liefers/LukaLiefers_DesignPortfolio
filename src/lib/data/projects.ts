@@ -1,6 +1,6 @@
 /* Visual Works: each field is a folder holding one or more projects.
    The folders overview and the field pages read this.
-   A project's images live in static/assets/img/<folder>/1.webp … <count>.webp; image 1 is its preview.
+   A project's images live in static/assets/img/<folder>/1.webp, 2.webp, …; image 1 is its preview.
    When photos change but keep their numbers, rename the folder: browsers cache images for a week. */
 export type Project = {
 	id: string; // jumps to the project on its field's page: /visual-works/<field>/#<id>
@@ -11,7 +11,7 @@ export type Project = {
 	facts: [label: string, value: string][];
 	tags: string[];
 	folder: string;
-	count: number;
+	ratios: number[]; // width / height of each image, in order; one entry per image
 };
 
 export type Field = {
@@ -43,7 +43,7 @@ export const fields: Field[] = [
 				],
 				tags: ['Illustration', 'Digital Art'],
 				folder: 'illustration',
-				count: 3
+				ratios: [5 / 3, 1, 1]
 			}
 		]
 	},
@@ -67,7 +67,7 @@ export const fields: Field[] = [
 				],
 				tags: ['Photography', 'Exposition'],
 				folder: 'photography-selected',
-				count: 9
+				ratios: Array(9).fill(3 / 2)
 			}
 		]
 	},
@@ -91,7 +91,7 @@ export const fields: Field[] = [
 				],
 				tags: ['3D Modeling', 'Environment Art', 'Rendering'],
 				folder: '3d-modeling',
-				count: 1
+				ratios: [4 / 5]
 			}
 		]
 	},
@@ -113,14 +113,14 @@ export const fields: Field[] = [
 				],
 				tags: ['Branding', 'Visual Identity', 'Print Design'],
 				folder: 'branding',
-				count: 2
+				ratios: [4 / 3, 4 / 3]
 			}
 		]
 	}
 ];
 
 export const imagesOf = (p: Project) =>
-	Array.from({ length: p.count }, (_, i) => `/assets/img/${p.folder}/${i + 1}.webp`);
+	p.ratios.map((_, i) => `/assets/img/${p.folder}/${i + 1}.webp`);
 
 // A field's tab shows its newest project's year.
 export const yearOf = (f: Field) => f.projects.map((p) => p.year).sort().at(-1);

@@ -131,13 +131,12 @@ img { display: block; }
 }
 @keyframes holoDrift { from { transform: translate(-12%, -8%); } to { transform: translate(12%, 8%); } }
 
-/* Falling stars behind the landing page, Visual Works and the 404 page.
+/* Falling stars behind the landing page and the 404 page.
    Six star tiles of unrelated sizes overlap, so the pattern never visibly repeats.
    The layer is skewed so a straight fall reads as the old diagonal drift, and it slides
    with `transform` (GPU-composited, no repainting). One loop falls 800px, a multiple
    of every tile height, so it restarts seamlessly. */
 .notfound-page::before,
-.works-page::before,
 .homepage::before {
   content: "";
   position: fixed; top: -800px; left: calc(-25vh - 200px); right: 0; bottom: 0; z-index: 0;
@@ -177,7 +176,7 @@ img { display: block; }
 }
 /* Behind the cards: the page is its own stacking context so the stars sit above its background. */
 .homepage, .notfound-page, .works-page { position: relative; isolation: isolate; overflow: hidden; }
-.homepage::before, .notfound-page::before, .works-page::before { z-index: -1; pointer-events: none; }
+.homepage::before, .notfound-page::before { z-index: -1; pointer-events: none; }
 @keyframes fallingStars {
   from { transform: skewX(14deg) translateY(0); }
   to   { transform: skewX(14deg) translateY(800px); }
@@ -367,48 +366,54 @@ img { display: block; }
 .folder-title { display: block; font-size: min(2.3vw, 2.75rem); letter-spacing: 0.04em; line-height: 1.1; }
 .folder-projects { display: block; margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink-soft); }
 
-/* Overview: open folders with their work standing up out of them. The lower two stand in front of the
-   upper two, whose bodies run on behind the lower images. The top two split the width; the
-   bottom-right one starts at 40% and covers the end of the bottom-left one. */
+/* Overview: the work drifts past in the middle, the four folders stand side by side at the bottom. */
+/* Its height follows the width, so three to four images show, unless the window is too short for that. */
+.carousel { position: relative; flex: none; height: clamp(12rem, 25vw, 100vh - 25rem); margin: auto -3rem; }
+.carousel-track {
+  position: absolute; inset: 0 auto 0 0; display: flex; width: max-content;
+  animation: drift 200s linear infinite;
+}
+.carousel:hover .carousel-track { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+/* The gap is a margin on every slide, so half the track is exactly one round. */
+.slide {
+  flex: none; height: 100%; margin-right: 1.25rem; overflow: hidden; border-radius: 0.5rem; background: var(--card-bg);
+  transition: opacity 0.35s ease;
+}
+.slide.dim { opacity: 0.2; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
 .folders {
-  --peek: clamp(9rem, 21vh, 22rem); /* how far the images rise above the tab */
-  --front: 6.5rem; /* how much of a folder's body shows */
-  --behind: calc(var(--peek) + 3rem); /* how far it runs on behind the next folder's images and tab */
-  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 10fr) minmax(0, 50fr);
-  margin: auto -3rem 0; padding-top: 1.5rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* the bottom runs past the page edge, so a lifted folder never shows a gap below it */
+  margin: 0 -3rem -2rem;
 }
 .folders .folder {
-  position: relative; isolation: isolate; display: block; padding-top: var(--peek);
-  transition: filter 0.35s ease;
+  position: relative; isolation: isolate; display: block;
+  filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.folders .folder-body { height: calc(var(--front) + var(--behind)); }
-.folders .folder:nth-child(odd) { grid-column: 1 / 3; }
-.folders .folder:nth-child(2) { grid-column: 3; }
-.folders .folder:nth-child(4) { grid-column: 2 / 4; }
-.folders .folder:nth-child(n+3) { grid-row: 2; margin-top: calc(-1 * var(--behind)); }
-.folders .folder:nth-child(n+3) .folder-body { height: var(--front); }
+.folders .folder-body { height: 9.5rem; container-type: inline-size; }
+/* ILLUSTRATION, the widest title, is ~15x its font size in Akony. */
+.folders .folder-title { font-size: min(100cqi / 15.2, 2rem); }
 .folders .folder:focus-visible { outline: none; }
 .folders .folder:focus-visible .folder-title { text-decoration: underline; text-underline-offset: 0.3em; }
 
-/* The work: up to three images side by side, their lower part tucked into the folder. */
-.folder-peek {
-  position: absolute; z-index: 0; inset: 0 1.5rem auto; height: calc(var(--peek) + 4rem);
-  display: flex; pointer-events: none;
-}
+/* Hover: the folder lifts and up to three of its images rise out of it, in front of the carousel. */
+.folder-peek { position: absolute; z-index: 0; inset: 3.5rem 1.25rem auto; display: flex; pointer-events: none; }
 .folder-peek img {
-  flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 0.4rem;
-  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.4); transform: rotate(var(--tilt, 0deg));
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: 40%; aspect-ratio: 1; object-fit: cover; border-radius: 0.4rem; margin-right: -10%;
+  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.4); transform: rotate(var(--tilt)); opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s;
 }
-.folder-peek img + img { margin-left: -0.75rem; }
-.folder-peek img:nth-child(1):not(:only-child) { --tilt: -2deg; }
-.folder-peek img:nth-child(2) { --tilt: 1deg; }
-.folder-peek img:nth-child(3) { --tilt: 2.5deg; }
+.folder-peek img:nth-child(1) { --tilt: -6deg; }
+.folder-peek img:nth-child(2) { --tilt: 2deg; transition-delay: 0.04s; }
+.folder-peek img:nth-child(3) { --tilt: 7deg; transition-delay: 0.08s; }
 @media (hover: hover) {
-  /* The hovered folder's work rises further and the others dim a little. */
-  .folder:hover .folder-peek img, .folder:focus-visible .folder-peek img { transform: translateY(-1rem) rotate(var(--tilt, 0deg)); }
-  .folders:has(.folder:hover) .folder:not(:hover) { filter: brightness(0.6); }
+  .folder.lifted, .folders .folder:focus-visible { transform: translateY(-0.75rem); }
+  .folders .folder:hover .folder-peek img, .folders .folder:focus-visible .folder-peek img { opacity: 1; transform: translateY(-85%) rotate(var(--tilt)); }
 }
+@media (hover: none) { .folder-peek { display: none; } }
 
 /* Inside a folder: a narrow column on the left with its 3D object, then the open folder to the right edge. */
 .folder-page {
@@ -463,13 +468,12 @@ img { display: block; }
   .folder-page { display: flex; flex-direction: column; align-items: stretch; }
   .folder-side { display: none; }
   .folder-page .folder { flex: 1; min-height: 0; }
-  /* One folder per row, each standing in front of the one before it. */
-  .folders { --peek: 42vw; --front: 6rem; grid-template-columns: 1fr; margin: 0 -1.25rem; }
-  .folders .folder:nth-child(n) { grid-column: auto; grid-row: auto; }
-  .folders .folder + .folder { margin-top: calc(-1 * var(--behind)); }
-  .folders .folder:nth-child(n) .folder-body { height: calc(var(--front) + var(--behind)); }
-  .folders .folder:last-child .folder-body { height: var(--front); }
-  .folder-peek { left: 1.25rem; right: 1.25rem; }
+  /* The carousel becomes a strip; the folders stack, each tab resting on the folder above. */
+  .carousel { height: min(52vw, 20rem); margin: 1.5rem -1.25rem 2rem; }
+  .slide { margin-right: 0.75rem; }
+  .folders { --overlap: 3.5rem; grid-template-columns: 1fr; margin: auto -1.25rem 0; }
+  .folders .folder + .folder { margin-top: calc(-1 * var(--overlap)); }
+  .folders .folder-body { height: 9rem; }
   .folder-tab { padding: 0 1.25rem; }
   .folder-body { padding: 0.75rem 1.25rem 1.25rem; }
   .folder-band { padding: 0.75rem 1.25rem 0; }
@@ -481,7 +485,7 @@ img { display: block; }
 }
 @media (max-width: 600px) {
   .works-head h1 { font-size: 2rem; }
-  .works-head .subtitle { font-size: 0.85rem; margin-top: 1rem; }
+  .works-head .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
 }
 
 /* =========================================================
@@ -545,8 +549,9 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .card,
   .notfound-page::before,
-  .works-page::before,
-  .homepage::before {
+  .homepage::before,
+  .carousel-track {
     animation: none !important;
   }
+  .carousel { overflow-x: auto; } /* scroll by hand instead */
 }
