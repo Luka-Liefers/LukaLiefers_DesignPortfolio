@@ -462,10 +462,9 @@ img { display: block; }
 .carousel + .carousel .carousel-track { animation-direction: reverse; }
 .carousel-track {
   position: absolute; inset: 0 auto 0 0; display: flex; width: max-content;
-  animation: drift 50s linear infinite; /* the page sets the exact time per row */
+  will-change: transform;
+  animation: drift 50s linear infinite; /* the page sets the exact time per row; drift.ts takes over */
 }
-/* Stands still while a keyboard user is on one of the folders; the mouse slows it down (see the page). */
-.works-page:has(.folder:focus-visible) .carousel-track { animation-play-state: paused; }
 @keyframes drift { to { transform: translateX(-25%); } }
 /* The gap is a margin on every slide, so a quarter of the track is exactly one round. */
 .slide {
