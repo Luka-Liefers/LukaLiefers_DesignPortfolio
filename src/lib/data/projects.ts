@@ -28,7 +28,7 @@ export const fields: Field[] = [
 		id: 'illustration',
 		title: 'Illustration',
 		tone: 'coral',
-		pageTone: 'light',
+		pageTone: 'grey',
 		model: '/assets/models/Folder_Coral_Pencil.glb',
 		projects: [
 			{
@@ -53,7 +53,7 @@ export const fields: Field[] = [
 		id: 'photography',
 		title: 'Photoworks',
 		tone: 'dark',
-		pageTone: 'grey',
+		pageTone: 'light',
 		model: '/assets/models/Folder_Grey_Camera.glb',
 		projects: [
 			{
