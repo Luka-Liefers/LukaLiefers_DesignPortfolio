@@ -341,6 +341,14 @@ img { display: block; }
   align-items: center; padding: 2rem 3rem; gap: 2rem;
   padding-right: max(3rem, 100% - 87rem); /* lines run full width; the text stops at 90rem on very wide screens */
 }
+/* A plus that turns into a minus while the row is open. On PC it hangs in the margin, right before the
+   title; at the far right it stood too far from it. Phones have it at the end of the row. */
+.item-bar-header { position: relative; }
+.item-bar-header::after {
+  content: ""; position: absolute; left: 1.1rem; top: 50%; translate: 0 -50%; width: 0.9rem; height: 0.9rem; transition: background-size 0.3s ease;
+  background: linear-gradient(var(--coral), var(--coral)) center / 100% 2px no-repeat, linear-gradient(var(--coral), var(--coral)) center / 2px 100% no-repeat;
+}
+.item-bar.expanded .item-bar-header::after { background-size: 100% 2px, 2px 0; }
 .item-title-wrapper { display: flex; flex-direction: column; gap: 0.25rem; }
 .item-title { font-size: 1.2rem; }
 .item-mobile-info { display: none; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
@@ -632,7 +640,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .resume-page .header { padding: 1.5rem 2rem; }
   .resume-page h1 { font-size: 2rem; }
   .section-label { padding-left: 2rem; }
-  .item-bar-header { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 2rem; }
+  .item-bar-header { grid-template-columns: 1fr 1rem; gap: 1rem; padding: 1.5rem 2rem; }
+  .item-bar-header::after { position: static; translate: none; width: 1rem; height: 1rem; }
   .item-year, .item-meta { display: none; }
   .item-mobile-info { display: block; }
   .item-details { padding-left: 2rem; padding-right: 2rem; }
