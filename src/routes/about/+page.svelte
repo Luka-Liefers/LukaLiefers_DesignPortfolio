@@ -128,7 +128,7 @@
 
 <Meta
 	title="Luka Liefers | About & contact"
-	description="About Luka Liefers — Communication & Multimedia Design student; experience and education."
+	description="Luka Liefers studies Communication & Multimedia Design and wants to focus on graphic work and 3D modeling. Experience, education and contact."
 	path="/about/"
 />
 
@@ -136,7 +136,7 @@
 	<div class="header about-head">
 		<div>
 			<h1 class="font-akony">ABOUT</h1>
-			<p class="subtitle">Communication &amp; Multimedia Design student at NHL Stenden, with experience in sales, coaching and education.</p>
+			<p class="subtitle">I study Communication &amp; Multimedia Design at NHL Stenden. In the future I want to focus on graphic work and 3D modeling.</p>
 			<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
 		</div>
 		<!-- A small copy of the homepage's holo card. -->
@@ -152,10 +152,10 @@
 				{#each s.items as item, i}
 					<div class="item-bar" class:expanded={open[s.title] === i}>
 						<button class="item-bar-header" type="button" aria-expanded={open[s.title] === i} onclick={() => toggle(s.title, i)}>
-							<div class="item-title-wrapper">
+							<span class="item-title-wrapper">
 								<span class="item-title">{item.title}</span>
 								<span class="item-mobile-info">{item.short ?? item.place} · {item.year}</span>
-							</div>
+							</span>
 							<span class="item-year">{item.year}</span>
 							<span class="item-meta">{item.place}</span>
 						</button>

@@ -321,10 +321,16 @@ img { display: block; }
 
 .item-bar-header {
   width: 100%; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
-  display: grid; grid-template-columns: 1fr 150px 1fr;
+  display: grid; grid-template-columns: 1fr 150px 1fr 1rem;
   align-items: center; padding: 2rem 3rem; gap: 2rem;
   padding-right: max(3rem, 100% - 87rem); /* lines run full width; the text stops at 90rem on very wide screens */
 }
+/* A plus that turns into a minus while the row is open. */
+.item-bar-header::after {
+  content: ""; width: 1rem; height: 1rem; transition: background-size 0.3s ease;
+  background: linear-gradient(var(--coral), var(--coral)) center / 100% 2px no-repeat, linear-gradient(var(--coral), var(--coral)) center / 2px 100% no-repeat;
+}
+.item-bar.expanded .item-bar-header::after { background-size: 100% 2px, 2px 0; }
 .item-title-wrapper { display: flex; flex-direction: column; gap: 0.25rem; }
 .item-title { font-size: 1.2rem; }
 .item-mobile-info { display: none; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
@@ -589,7 +595,7 @@ img { display: block; }
   .resume-page .header { padding: 1.5rem 2rem; }
   .resume-page h1 { font-size: 2rem; }
   .section-label { padding-left: 2rem; }
-  .item-bar-header { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 2rem; }
+  .item-bar-header { grid-template-columns: 1fr 1rem; gap: 1rem; padding: 1.5rem 2rem; }
   .item-year, .item-meta { display: none; }
   .item-mobile-info { display: block; }
   .item-details { padding-left: 2rem; padding-right: 2rem; }
@@ -604,7 +610,7 @@ img { display: block; }
   .section-title { font-size: 0.95rem; }
   .section-title { --tab-h: 3.4rem; --slope: 2.83rem; }
   .section-label { padding-left: 1rem; padding-right: 0.75rem; }
-  .item-bar-header { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
+  .item-bar-header { gap: 0.75rem; padding: 1rem; }
   .item-title { font-size: 0.95rem; }
   .item-details { padding-left: 1rem; padding-right: 1rem; }
   .item-description { font-size: 0.9rem; margin-bottom: 1rem; }
