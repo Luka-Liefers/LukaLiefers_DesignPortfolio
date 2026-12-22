@@ -2,15 +2,17 @@
 	import Meta from '$lib/Meta.svelte';
 	import { fields, imagesOf, yearOf } from '$lib/data/projects';
 
-	// One slide per project: its main image (1.webp) in the upper row, its second one, if it has one, in the lower.
-	const slidesOf = (image: number) =>
+	// One slide per project: its main image (1.webp) in the upper row, its second one in the lower.
+	// Projects with a single image are in the upper row only.
+	const slidesOf = (i: number) =>
 		fields.flatMap((f) =>
-			f.projects.map((p, n) => {
-				const i = Math.min(image, p.ratios.length - 1);
-				return { src: imagesOf(p)[i], ratio: p.ratios[i], field: f.id, href: `/visual-works/${f.id}/${n ? '#' + p.id : ''}` };
-			})
+			f.projects
+				.map((p, n) => ({ src: imagesOf(p)[i], ratio: p.ratios[i], field: f.id, href: `/visual-works/${f.id}/${n ? '#' + p.id : ''}` }))
+				.filter((s) => s.src)
 		);
 	const rows = [slidesOf(0), slidesOf(1).reverse()];
+	// One round takes longer the wider its images are, so both rows drift at the same speed.
+	const roundOf = (slides: { ratio: number }[]) => slides.reduce((sum, s) => sum + s.ratio, 0) * 9.5;
 
 	// The field being pointed at, by its folder or by one of its images.
 	let active: string | null = $state(null);
@@ -43,7 +45,7 @@
 	<div class="carousels" aria-hidden="true" onpointerenter={speed(0.2)} onpointerleave={speed(1)}>
 		{#each rows as slides}
 			<div class="carousel" tabindex="-1">
-				<div class="carousel-track">
+				<div class="carousel-track" style:animation-duration="{roundOf(slides)}s">
 					{#each { length: 4 }}
 						{#each slides as s}
 							<a
