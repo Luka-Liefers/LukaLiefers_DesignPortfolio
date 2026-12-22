@@ -437,6 +437,7 @@ img { display: block; }
 /* Inside a folder: a narrow column on the left with the way back and its 3D object, then the open folder to the right edge. */
 .folder-page {
   --side: clamp(9.5rem, 13vw, 15rem);
+  --peek: clamp(7rem, 14vw, 15rem); /* how much of the next folder's images shows at the end */
   min-height: calc(100vh - var(--nav-h)); padding-top: 0.5rem;
   display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-items: start;
 }
@@ -445,7 +446,7 @@ img { display: block; }
 .back-link:hover { color: var(--coral-light); }
 .side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 0.75rem 0 0 -1rem; cursor: pointer; }
 /* leaves room for the next folder, so its title shows even when the work is short */
-.folder-page article { min-height: calc(100vh - var(--nav-h) - 1.75rem - 1.1 * min(3.4vw, 3rem)); display: flex; flex-direction: column; }
+.folder-page article { min-height: calc(100vh - var(--nav-h) - 1.5rem - 1.1 * min(3.4vw, 3rem) - var(--peek)); display: flex; flex-direction: column; }
 .folder-page .folder-tab { padding-left: 3rem; }
 .folder-band { background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 3rem 0; border-bottom: 1px solid var(--rule); }
 .folder-page .folder-title { font-size: min(5vw, 4.5rem); padding-bottom: 1rem; }
@@ -458,9 +459,12 @@ img { display: block; }
   grid-column: 2; position: relative; z-index: 1; display: block; margin-top: -4rem; text-decoration: none;
   filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.3));
 }
-.folder-page .next-folder .folder-body { border-radius: 0 0.75rem 0 0; padding-top: 0.75rem; padding-bottom: 1.5rem; }
+.folder-page .next-folder .folder-body { border-radius: 0 0.75rem 0 0; padding-top: 0.75rem; padding-bottom: 0; }
 .folder-page .next-folder .folder-title { font-size: min(3.4vw, 3rem); padding: 0; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .next-folder:hover .folder-title, .next-folder:focus-visible .folder-title { transform: translateX(0.75rem); }
+/* The tops of its first images; the page ends before they do. */
+.next-peek { display: flex; gap: 1.25rem; height: var(--peek); margin-top: 1.25rem; }
+.next-peek img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0.5rem 0.5rem 0 0; }
 .next-folder:focus-visible { outline: none; }
 .next-folder:focus-visible .folder-title { text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -517,6 +521,7 @@ img { display: block; }
   .folder-page .folder-title { font-size: 5.4vw; }
   .folder-page .folder-tab { padding-left: 1.25rem; }
   .folder-page .next-folder .folder-title { font-size: 5.4vw; }
+  .next-peek { gap: 0.75rem; }
   /* One column: the first image comes right after the text, before the tags and facts. */
   .project { display: flex; flex-direction: column; }
   .project-intro, .project-intro > div, .gallery { display: contents; }

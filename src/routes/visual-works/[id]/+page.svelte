@@ -58,6 +58,11 @@
 	</article>
 	<a href="/visual-works/{next.id}/" class="folder next-folder tone-{next.tone}">
 		<span class="folder-tab">Next folder</span>
-		<span class="folder-body"><span class="folder-title font-akony">{next.title.toUpperCase()}</span></span>
+		<span class="folder-body">
+			<span class="folder-title font-akony">{next.title.toUpperCase()}</span>
+			<span class="next-peek">
+				{#each next.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
+			</span>
+		</span>
 	</a>
 </main>
