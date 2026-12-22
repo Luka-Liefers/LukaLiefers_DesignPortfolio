@@ -33,7 +33,7 @@
 
 <main class="works-page">
 	<header class="works-head">
-		<h1 class="font-akony"><span class="go-visual">VISUAL</span> <span class="go-works">WORKS</span></h1>
+		<h1 class="font-akony">VISUAL WORKS</h1>
 		<p class="subtitle">Selected work from my Communication &amp; Multimedia Design studies and beyond.</p>
 	</header>
 
@@ -43,11 +43,11 @@
 		{#each rows as slides}
 			<div class="carousel" tabindex="-1">
 				<div class="carousel-track" style:animation-duration="{roundOf(slides)}s">
-					{#each { length: 4 }, round}
+					{#each { length: 4 }}
 						{#each slides as s}
 							<a
-								href={s.href} tabindex="-1" class="slide" class:first={!round} class:dim={active && active !== s.field}
-								style:aspect-ratio={s.ratio} style:--go={s.print} draggable="false" onclick={pick}
+								href={s.href} tabindex="-1" class="slide" class:dim={active && active !== s.field}
+								style:aspect-ratio={s.ratio} data-print={s.print} draggable="false" onclick={pick}
 								onpointerenter={point(s.field)} onpointerleave={point(null)}
 							>
 								<!-- A slide is at most a quarter of the window high (see .carousel), on phones just under half its width. -->
@@ -66,14 +66,14 @@
 	<nav class="folders" aria-label="Fields">
 		{#each fields as f (f.id)}
 			<a
-				href="/visual-works/{f.id}/" class="folder tone-{f.tone}" class:lifted={active === f.id} style:--go="folder-{f.id}"
+				href="/visual-works/{f.id}/" class="folder tone-{f.tone}" class:lifted={active === f.id}
 				onpointerenter={point(f.id)} onpointerleave={point(null)}
 			>
 				<span class="folder-peek" aria-hidden="true">
-					{#each peekOf(f) as p}<img src={smallOf(p.src)} style:--go={p.print} alt="" loading="lazy" decoding="async" />{/each}
+					{#each peekOf(f) as src}<img src={smallOf(src)} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
 				<span class="folder-tab">{yearOf(f)}</span>
-				<span class="folder-body"><span class="folder-title font-akony"><span style:--go="title-{f.id}">{f.title.toUpperCase()}</span></span></span>
+				<span class="folder-body"><span class="folder-title font-akony"><span>{f.title.toUpperCase()}</span></span></span>
 			</a>
 		{/each}
 	</nav>

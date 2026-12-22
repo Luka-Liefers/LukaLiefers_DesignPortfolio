@@ -10,7 +10,7 @@
 </script>
 
 <header class="site-nav">
-	<a href="/" class="site-name font-akony"><span><span class="go-luka">LUKA</span> <span class="go-liefers">LIEFERS</span></span></a>
+	<a href="/" class="site-name font-akony">LUKA LIEFERS</a>
 	<nav aria-label="Main">
 		{#each links as l (l.href)}
 			<a href={l.href} class:current={path.startsWith(l.href)} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>

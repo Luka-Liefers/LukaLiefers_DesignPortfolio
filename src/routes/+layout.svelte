@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
-	import { beforeNavigate, onNavigate } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import { beforeNavigate, onNavigate, preloadCode } from '$app/navigation';
 	import { page, updated } from '$app/state';
 	import Nav from '$lib/Nav.svelte';
 	import { travel } from '$lib/transitions';
@@ -11,6 +12,9 @@
 	});
 
 	onNavigate(travel);
+
+	// The code of the other pages is there before the first click, so that click is answered at once.
+	onMount(() => ['/', '/about/', '/visual-works/', '/visual-works/branding/'].forEach((p) => preloadCode(p)));
 
 	let { children } = $props();
 </script>

@@ -720,69 +720,51 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 /* =========================================================
-   PAGE CHANGES — words, folders and prints travel from page to page. transitions.ts marks <html> with
-   the kind of move and its phase; --go is the name a folder or print keeps on both pages.
+   PAGE CHANGES — transitions.ts names the elements and moves the sheet; <html> has the kind of move.
    ========================================================= */
-[class*="go-"], .folder-title > span { display: inline-block; }
-html[data-phase] .site-nav { view-transition-name: site-nav; }
-html[data-phase] .go-luka { view-transition-name: luka; }
-html[data-phase] .go-liefers { view-transition-name: liefers; }
-html[data-move="swap"] .go-visual { view-transition-name: visual; }
-html[data-move="swap"] .go-works { view-transition-name: works; }
-html[data-move="swap"] .go-about { view-transition-name: about; }
-html[data-phase] [class*="go-"] { view-transition-class: word; }
+.folder-title > span { display: inline-block; }
+html[data-move] .site-nav { view-transition-name: site-nav; }
+/* Only the part on screen moves: a whole page of images is too much for a phone. */
+.folder-page article.arriving { height: calc(100vh - var(--nav-h)); min-height: 0; overflow: clip; }
 
-/* Homepage and overview: the prints behind Visual Works become the first round of the upper carousel. */
-html[data-move="swap"] .index-peek img,
-html[data-move="swap"] .carousel:first-child .slide.first,
-/* Opening a folder: the prints sticking out of it, or the slide that was clicked, land in the gallery. */
-html[data-move="open"][data-phase="old"] :is(.folder:focus-visible .folder-peek img, .slide.picked, .next-peek img),
-html[data-move="open"][data-phase="new"] .gallery .print.carried { view-transition-name: var(--go); view-transition-class: print; }
-@media (hover: hover) {
-  html[data-move="open"][data-phase="old"] .folder:hover .folder-peek img { view-transition-name: var(--go); view-transition-class: print; }
-}
-html[data-move="open"][data-phase="old"] :is(.folders .folder, .next-folder),
-html[data-move="open"][data-phase="new"] article.folder,
-html[data-move="back"][data-phase="new"] .folders .folder { view-transition-name: var(--go); view-transition-class: folder; }
-html[data-move="open"][data-phase="old"] :is(.folders, .next-folder) .folder-title > span,
-html[data-move="open"][data-phase="new"] article .folder-title > span { view-transition-name: var(--go); view-transition-class: title; }
-/* Only the part on screen is animated: a whole page of images is too much for a phone. */
-html[data-move="open"][data-phase="new"] .folder-page article.folder { height: calc(100vh - var(--nav-h)); min-height: 0; overflow: clip; }
+/* Safari flattens the card for a page change and would show its far side, mirrored. */
+html[data-move] .flip:not(.turned) .card-back, html[data-move] .flip.turned .hero-card:not(.card-back) { visibility: hidden; }
 
-::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-::view-transition-old(root) { animation-duration: 0.2s; }
-::view-transition-new(root) { animation-duration: 0.35s; }
-/* Words without a place on the next page are gone at once. */
-::view-transition-old(*.word):only-child, ::view-transition-old(*.title):only-child { animation-duration: 0.12s; }
-::view-transition-group(*.folder) { z-index: 1; }
-::view-transition-group(*.print) { z-index: 2; }
-::view-transition-group(*.title) { z-index: 3; }
-::view-transition-group(site-nav) { z-index: 4; }
-::view-transition-group(*.word) { z-index: 5; }
-/* A folder grows like paper being pulled out: the page inside keeps its size and comes into view. */
-::view-transition-old(*.folder), ::view-transition-new(*.folder) {
-  width: 100%; height: 100%; object-fit: none; object-position: 0 0; mix-blend-mode: normal;
-}
-::view-transition-old(*.folder) { animation: none; }
-::view-transition-new(*.folder) { animation: vtShow 0.1s both; }
-/* The folders that stay shut sink away; on the way back they all come up again. */
-::view-transition-old(*.folder):only-child { animation: vtSink 0.35s cubic-bezier(0.5, 0, 0.8, 0.4) both; }
-::view-transition-new(*.folder):only-child { animation: vtSink 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) reverse both; }
-::view-transition-old(*.print), ::view-transition-new(*.print), ::view-transition-old(zoom), ::view-transition-new(zoom) {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem; mix-blend-mode: normal;
-}
-::view-transition-old(*.print), ::view-transition-old(zoom) { animation: none; }
-::view-transition-new(*.print), ::view-transition-new(zoom) { animation: vtShow 0.25s 0.3s both; }
-::view-transition-old(*.print):only-child { animation: vtShow 0.2s reverse both; }
-::view-transition-new(*.print):only-child { animation-delay: 0.15s; }
-/* Going back: the open page drops off the screen, with the overview already lying behind it. */
-html[data-move="back"]::view-transition-old(root) { z-index: 1; animation: vtDrop 0.45s cubic-bezier(0.5, 0, 0.8, 0.4) both; mix-blend-mode: normal; }
-html[data-move="back"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html[data-move="back"]::view-transition-new(*.folder):only-child { animation-delay: 0.2s; }
+::view-transition { background: var(--bg-dark); }
+/* The old page fades out, then the new one in; not through each other. */
+::view-transition-old(root) { animation: vtShow 0.15s reverse both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: vtShow 0.25s 0.1s both; mix-blend-mode: normal; }
+
+/* Opening a folder. From the bottom up: the page, folders before it, the sheet, folders after it, the menu. */
+::view-transition-group(*.under) { z-index: 1; }
+::view-transition-group(sheet) { z-index: 2; }
+::view-transition-group(sheet-title) { z-index: 3; }
+::view-transition-group(sheet-image) { z-index: 4; }
+::view-transition-group(*.over) { z-index: 5; }
+::view-transition-group(site-nav) { z-index: 6; }
+::view-transition-group(sheet), ::view-transition-group(sheet-title), ::view-transition-group(sheet-image) { animation: none; transform-origin: 0 0; }
+::view-transition-new(sheet), ::view-transition-new(sheet-title), ::view-transition-new(sheet-image) { animation: none; mix-blend-mode: normal; }
+/* The old folder lies on its page: the page appears around it first, then the folder itself fades away. */
+::view-transition-new(sheet) { animation: vtShow 0.12s both; }
+::view-transition-old(sheet), ::view-transition-old(sheet-title), ::view-transition-old(sheet-image) { z-index: 1; animation: vtShow 0.14s 0.08s reverse both; mix-blend-mode: normal; }
+::view-transition-old(sheet) { width: auto; height: auto; }
+::view-transition-old(sheet-title), ::view-transition-old(sheet-image) { width: 100%; height: 100%; }
+::view-transition-new(sheet-title) { animation: vtShow 0.14s 0.08s both; }
+::view-transition-old(*.under), ::view-transition-old(*.over) { animation: vtSink 0.4s cubic-bezier(0.4, 0, 0.7, 0.2) both; }
+
+/* Going back: the open page slides off the screen, with the overview already lying behind it. */
+html[data-move="back"]::view-transition-old(root) { z-index: 1; animation: vtDrop 0.45s cubic-bezier(0.4, 0, 0.8, 0.4) both; }
+html[data-move="back"]::view-transition-new(root) { animation: none; }
 @keyframes vtShow { from { opacity: 0; } }
-@keyframes vtSink { to { translate: 0 110%; } }
-@keyframes vtDrop { to { translate: 0 100vh; } }
+@keyframes vtSink { to { transform: translateY(115%); } }
+@keyframes vtDrop { to { transform: translateY(100vh); } }
+
+/* An image in a project growing to its large version. */
 .zoomed { view-transition-name: zoom; }
+::view-transition-group(zoom) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-old(zoom), ::view-transition-new(zoom) { width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem; mix-blend-mode: normal; }
+::view-transition-old(zoom) { animation: none; }
+::view-transition-new(zoom) { animation: vtShow 0.2s 0.2s both; }
 
 /* =========================================================
    Accessibility — honour reduced-motion preferences

@@ -67,10 +67,10 @@
 		<a href="/visual-works/" class="back-link">← All works</a>
 		<Model3D src={f.model} class="side-model" />
 	</div>
-	<article class="folder tone-{f.pageTone}" style:--go="folder-{f.id}">
+	<article class="folder tone-{f.pageTone}">
 		<header>
 			<span class="folder-tab">{yearOf(f)}</span>
-			<div class="folder-band"><h1 class="folder-title font-akony"><span style:--go="title-{f.id}">{f.title.toUpperCase()}</span></h1></div>
+			<div class="folder-band"><h1 class="folder-title font-akony"><span>{f.title.toUpperCase()}</span></h1></div>
 		</header>
 		<div class="folder-body">
 			{#each f.projects as p, n (p.id)}
@@ -92,11 +92,11 @@
 					<div class="gallery" class:single={images.length === 1}>
 						{#each images as src, i}
 							<button type="button" aria-label="Enlarge: {p.alts[i]}" onclick={() => enlarge(p, i)}>
-								<!-- The first ones travel here from the last page: its small copy is there while the sharp one loads. -->
+								<!-- The first ones are on screen at once: the small copy is there while the sharp one loads. -->
 								<img
 									{src} alt={p.alts[i]} style:aspect-ratio={p.ratios[i]}
-									class:print={n === 0 && i < 3} style:--go={printOf(p, i)} style:background-image={n === 0 && i < 3 ? `url(${smallOf(src)})` : undefined}
-								 loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+									data-print={printOf(p, i)} style:background-image={n === 0 && i < 3 ? `url(${smallOf(src)})` : undefined}
+									loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
 							</button>
 						{/each}
 					</div>
@@ -105,12 +105,12 @@
 			<p class="folder-contact">Questions about this work? <a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a></p>
 		</div>
 	</article>
-	<a href="/visual-works/{next.id}/" class="folder next-folder tone-{next.tone}" style:--go="folder-{next.id}">
+	<a href="/visual-works/{next.id}/" class="folder next-folder tone-{next.tone}">
 		<span class="folder-tab">Next folder</span>
 		<span class="folder-body">
-			<span class="folder-title font-akony"><span style:--go="title-{next.id}">{next.title.toUpperCase()}</span></span>
+			<span class="folder-title font-akony"><span>{next.title.toUpperCase()}</span></span>
 			<span class="next-peek">
-				{#each peek as { src, print }}<img {src} style:--go={print} srcset={srcsetOf(src)} sizes="{Math.round(100 / peek.length)}vw" alt="" loading="lazy" decoding="async" />{/each}
+				{#each peek as src}<img {src} srcset={srcsetOf(src)} sizes="{Math.round(100 / peek.length)}vw" alt="" loading="lazy" decoding="async" />{/each}
 			</span>
 		</span>
 	</a>
