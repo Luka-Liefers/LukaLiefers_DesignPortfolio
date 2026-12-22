@@ -60,7 +60,8 @@ img { display: block; }
 }
 
 .card {
-  border-radius: 1.5rem;
+  --r: 1.5rem;
+  border-radius: var(--r);
   overflow: hidden;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--card-bg);
@@ -77,6 +78,9 @@ img { display: block; }
 .hero-card { position: relative; flex: none; height: min(75vh, 140vw); aspect-ratio: 5 / 7; }
 /* The card's white edge, like a printed trading card; background-clip keeps the card colour out from under it. */
 .hero-card { border: 3px solid rgba(255, 255, 255, 0.8); background-clip: padding-box; }
+/* Every layer rounds its own corners, 3px inside the edge. Safari on iPhone sometimes forgets to clip
+   them to the card while the foil moves. */
+.hero-bg, .hero-overlay, .hero-card::after { border-radius: calc(var(--r) - 3px); }
 .hero-bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -135,6 +139,7 @@ img { display: block; }
 .hero-card.is-holo::after { opacity: 1; }
 /* Touch screens have no hover: the foil drifts slowly on its own (moved with transform, so no repainting). */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .hero-card { clip-path: inset(0 round var(--r)); } /* the foil is larger than the card; see .hero-bg */
   .hero-card::before {
     inset: -50%; opacity: 0.24; -webkit-mask-image: none; mask-image: none;
     animation: holoDrift 8s ease-in-out infinite alternate;
@@ -283,7 +288,7 @@ img { display: block; }
 /* About: intro on the left, portrait on the right. */
 .about-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
 /* The homepage's holo card, small: its own width beats the card's height-based size at every screen size. */
-.hero-card.about-portrait { width: clamp(7rem, 14vw, 12rem); height: auto; border-radius: 1rem; }
+.hero-card.about-portrait { width: clamp(7rem, 14vw, 12rem); height: auto; --r: 1rem; }
 .contact-links { margin-top: 1.25rem; font-size: 1.15rem; color: rgba(255,255,255,0.6); }
 /* A taller area to tap, without moving anything. */
 .contact-links a, .folder-contact a { display: inline-block; max-width: 100%; padding: 0.6rem 0; margin: -0.6rem 0; overflow-wrap: anywhere; }
@@ -623,7 +628,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  .card { border-radius: 1rem; }
+  .card { --r: 1rem; }
   .hero-overlay { padding: 1rem; }
   .hero-overlay h1 { font-size: min(1.75rem, (100cqi - 2rem) / 9.3); }
   .hero-text p { font-size: 1rem; }
