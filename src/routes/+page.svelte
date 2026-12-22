@@ -2,6 +2,7 @@
 	import Meta from '$lib/Meta.svelte';
 	import Model3D from '$lib/Model3D.svelte';
 	import { holo } from '$lib/holo.js';
+	import { fields, imagesOf } from '$lib/data/projects';
 </script>
 
 <Meta title="Luka Liefers | Visual Works" description="Luka Liefers - Graphic designer based in Groningen." />
@@ -21,6 +22,10 @@
 	<!-- An index: the work large, About small under it, each with its 3D object in front of it. -->
 	<nav class="index" aria-label="Main">
 		<a href="/visual-works/" class="index-row index-main">
+			<!-- One print per field, rising from behind the row. The next page uses the same files. -->
+			<span class="index-peek">
+				{#each fields as f}<img src={imagesOf(f.projects[0])[0]} alt="" decoding="async" fetchpriority="low" />{/each}
+			</span>
 			<Model3D src="/assets/models/Folder_Stack_Palette.glb" turn={-20} zoom={1.3} class="index-model" />
 			<span class="index-word font-akony">VISUAL WORKS</span>
 		</a>

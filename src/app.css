@@ -198,8 +198,22 @@ img { display: block; }
 }
 .index-model { flex: none; width: min(7rem, 14vh); aspect-ratio: 1; }
 /* The work leads: a much larger row than About, sized to the index's own width (cqi) so it always fits. */
-.index-main { padding: 1.5rem 0; }
-.index-main .index-word { font-size: 7.5cqi; }
+.index-main { flex-wrap: wrap; padding: 0 0 1.25rem; border-top: 0; row-gap: 1.25rem; }
+/* Prints of the work stand behind the row: cut off by its top line, free to stick out above. */
+.index-peek {
+  flex: 0 0 100%; min-width: 0; display: flex; gap: 3%; height: clamp(5.5rem, 19vh, 14rem); padding: 0 2%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14); clip-path: inset(-3rem -1rem 0);
+}
+.index-peek img {
+  flex: 1; min-width: 0; height: 125%; object-fit: cover; object-position: 50% 30%; border-radius: 0.5rem;
+  transform: translateY(var(--drop)) rotate(var(--tilt)); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.index-peek img:nth-child(4n + 1) { --tilt: -4deg; --drop: 1.25rem; }
+.index-peek img:nth-child(4n + 2) { --tilt: 2deg; --drop: 0.25rem; }
+.index-peek img:nth-child(4n + 3) { --tilt: -2deg; --drop: 1rem; }
+.index-peek img:nth-child(4n) { --tilt: 4deg; --drop: 0.5rem; }
+.index-main:hover .index-peek img, .index-main:focus-visible .index-peek img { transform: translateY(calc(var(--drop) - 1rem)) rotate(var(--tilt)); }
+.index-main .index-word { flex: 1; min-width: 0; font-size: 7.5cqi; }
 .index-main .index-model { width: min(28cqi, 45vh); }
 .index-row:hover .index-word, .index-row:focus-visible .index-word { color: var(--coral); transform: translateX(0.75rem); }
 .index-row:focus-visible { outline: none; }
