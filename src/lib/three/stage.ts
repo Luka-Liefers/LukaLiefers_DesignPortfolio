@@ -89,6 +89,7 @@ function frame() {
 			v.camera.updateProjectionMatrix();
 		}
 		v.renderer.render(v.scene, v.camera);
+		v.el.classList.add('drawn');
 	}
 	if (any) raf = requestAnimationFrame(frame);
 }
@@ -146,7 +147,7 @@ function frameCamera(root: Object3D, camera: PerspectiveCamera, zoom: number) {
 // turn: degrees to rotate the model around its vertical axis, so objects can face different ways.
 // zoom: above 1 frames closer, for models whose loose parts spread far from the main object.
 // shown: only for a model on something that turns over; tells whether its side is up (see show).
-export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown?: boolean) {
+export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown?: boolean, coral?: boolean) {
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const scene = new Scene();
 	scene.add(new HemisphereLight(0xffffff, 0x3a3a3a, 2.2));
@@ -190,6 +191,12 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown
 		if (!views.has(v)) return; // removed while loading
 		gltf.scene.rotation.y = v.turn;
 		v.model = gltf.scene;
+		// The fronts are painted about 4% bright, in slightly different shades: this turns them coral and keeps the shades.
+		if (coral) gltf.scene.traverse((o: any) => {
+			if (!o.name.endsWith('_front')) return;
+			o.material = o.material.clone();
+			o.material.color.set('#ff5e5b').multiplyScalar(22);
+		});
 		scene.add(gltf.scene);
 		frameCamera(gltf.scene, camera, zoom);
 		v.mixer = new AnimationMixer(gltf.scene);

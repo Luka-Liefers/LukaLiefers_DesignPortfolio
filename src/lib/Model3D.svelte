@@ -4,8 +4,9 @@
 
 	// A decorative 3D model that fills this element's box. three.js only loads on pages that use one,
 	// after the page itself has finished loading.
+	// coral: colours the dark front of the logo, for on a dark background.
 	// shown: for a model on a side that can be turned away; true while that side is up.
-	let { src, turn = 0, zoom = 1, shown, class: cls = '' }: { src: string; turn?: number; zoom?: number; shown?: boolean; class?: string } = $props();
+	let { src, turn = 0, zoom = 1, shown, coral, class: cls = '' }: { src: string; turn?: number; zoom?: number; shown?: boolean; coral?: boolean; class?: string } = $props();
 	let el: HTMLDivElement;
 
 	let model: ReturnType<typeof import('$lib/three/stage').addModel> | undefined;
@@ -22,7 +23,7 @@
 			if (!el.getClientRects().length) return addEventListener('resize', start, { once: true });
 			import('$lib/three/stage')
 				.then((m) => {
-					if (!gone) model = m.addModel(el, src, turn, zoom, shown);
+					if (!gone) model = m.addModel(el, src, turn, zoom, shown, coral);
 				})
 				// No 3D on this device, or the code didn't load: the page works without the model.
 				.catch(() => el.classList.add('failed'));

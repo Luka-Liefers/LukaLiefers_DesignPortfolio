@@ -277,7 +277,17 @@ img { display: block; }
   background: var(--bg-dark);
 }
 .site-nav a { display: flex; align-items: center; height: var(--nav-h); }
-.site-name { font-size: 0.95rem; letter-spacing: 0.05em; white-space: nowrap; color: var(--coral); }
+.nav-logo { --w: min(5.25rem, 21vw); }
+/* Wider than the logo, for the two L's before they fold together; the margin puts the logo on the page's left edge.
+   A still image of those L's stands in until the model is drawn, and stays where there is no 3D. */
+.nav-logo .model3d {
+  width: var(--w); aspect-ratio: 3 / 2; margin-left: calc(-0.21 * var(--w)); transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: url("/assets/img/logo-ll.webp") center / contain no-repeat;
+}
+.nav-logo .model3d.drawn { background: none; }
+.nav-logo .model3d.failed { display: block; }
+.nav-logo:hover .model3d { scale: 1.1; }
+.nav-logo:focus-visible { outline-offset: -3px; } /* the bar touches the top of the window */
 .site-nav nav { display: flex; gap: 2rem; }
 .site-nav nav a { font-size: 0.9rem; white-space: nowrap; color: rgba(255,255,255,0.7); transition: color 0.2s; }
 .site-nav a:hover, .site-nav nav a.current { color: #fff; }
@@ -642,11 +652,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* In em, so it also applies on wider screens when people set larger text. The vw sizes keep the bar and
    the title inside the screen then; at normal text size the rem ones are smaller and win. */
 @media (max-width: 37.5em) {
-  /* The name on two lines, like on the card, so both links fit beside it. */
   .site-nav { padding: 0 min(1.25rem, 5.2vw); gap: min(1rem, 4vw); }
   .site-nav nav { gap: min(1.1rem, 4.6vw); }
   .site-nav nav a { font-size: min(0.85rem, 3.6vw); }
-  .site-nav .site-name { width: min-content; white-space: normal; font-size: min(0.75rem, 3.1vw); line-height: 1.25; }
   .works-head h1 { font-size: min(2rem, 10.4vw); }
   .works-head .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
 }
@@ -654,7 +662,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .site-nav { padding: 0 min(1rem, 4.5vw); gap: min(0.5rem, 2.3vw); }
   .site-nav nav { gap: min(0.7rem, 3.2vw); }
   .site-nav nav a { font-size: min(0.72rem, 3.3vw); }
-  .site-nav .site-name { font-size: min(0.65rem, 3vw); }
 }
 
 /* =========================================================
