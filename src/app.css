@@ -366,15 +366,24 @@ img { display: block; }
 /* Akony is wide (PHOTOGRAPHY is ~16x its font size), so titles scale with the folder width. */
 .folder-title { display: block; letter-spacing: 0.04em; line-height: 1.1; }
 
-/* Overview: the work drifts past in the middle, the four folders stand side by side at the bottom. */
-/* Its height follows the width, so three to four images show, unless the window is too short for that. */
-.carousel { position: relative; flex: none; height: clamp(12rem, 25vw, 100vh - 23.5rem); margin: auto -3rem; }
+/* Overview: two rows of work drift past in opposite directions; the lower one runs on behind the four
+   folders, which stand side by side at the bottom. */
+.carousels {
+  --room: max(18rem, 100vh - 19.75rem); /* the height left between the title and the folders */
+  /* min-height 0: the rows are taller than this and run on under the folders instead of pushing them down */
+  flex: 1 0 var(--room); min-height: 0; margin: 1.5rem -3rem 0;
+}
+/* A row is a quarter of the window wide in height, but always low enough to show some of the lower
+   row above the folders, and high enough for that row to reach behind the folders. */
+.carousel { position: relative; height: clamp((var(--room) + 4rem) / 2, 25vw, var(--room) - 7rem); }
+.carousel + .carousel { margin-top: 1.25rem; }
+.carousel + .carousel .carousel-track { animation-direction: reverse; }
 .carousel-track {
   position: absolute; inset: 0 auto 0 0; display: flex; width: max-content;
   animation: drift 50s linear infinite;
 }
 /* Pauses under the mouse, and while a keyboard user is on one of the folders. */
-.carousel:hover .carousel-track, .works-page:has(.folder:focus-visible) .carousel-track { animation-play-state: paused; }
+.carousels:hover .carousel-track, .works-page:has(.folder:focus-visible) .carousel-track { animation-play-state: paused; }
 @keyframes drift { to { transform: translateX(-25%); } }
 /* The gap is a margin on every slide, so a quarter of the track is exactly one round. */
 .slide {
@@ -473,10 +482,11 @@ img { display: block; }
   .back-link { padding: 0.6rem 0; }
   .side-model { display: none; }
   .folder-page .folder { flex: 1; min-height: 0; }
-  /* The carousel becomes a strip; the folders stack, each tab resting on the folder above. */
-  .carousel { height: min(52vw, 20rem); margin: 1.5rem -1.25rem 2rem; }
+  /* The folders stack, each tab resting on the folder above. */
+  .carousels { --room: 74vw; margin: 1.25rem -1.25rem 0; }
+  .carousel + .carousel { margin-top: 0.75rem; }
   .slide { margin-right: 0.75rem; }
-  .folders { --overlap: 3.5rem; grid-template-columns: 1fr; margin: auto -1.25rem 0; }
+  .folders { --overlap: 3.5rem; grid-template-columns: 1fr; margin: 0 -1.25rem; }
   .folders .folder + .folder { margin-top: calc(-1 * var(--overlap)); }
   .folders .folder-body { height: 8rem; }
   .folder-tab { padding: 0 1.25rem; }
