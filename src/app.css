@@ -278,15 +278,14 @@ img { display: block; }
 }
 .site-nav a { display: flex; align-items: center; height: var(--nav-h); }
 .nav-logo { --w: min(5.25rem, 21vw); }
-/* Wider than the logo, for the two L's before they fold together; the margin puts the logo on the page's left edge.
-   A still image of those L's stands in until the model is drawn, and stays where there is no 3D. */
+/* The margin puts the first L on the page's left edge. A still image of the L's stands in until the model
+   is drawn, and stays where there is no 3D. */
 .nav-logo .model3d {
-  width: var(--w); aspect-ratio: 3 / 2; margin-left: calc(-0.21 * var(--w)); transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: var(--w); aspect-ratio: 3 / 2; margin-left: calc(-0.05 * var(--w));
   background: url("/assets/img/logo-ll.webp") center / contain no-repeat;
 }
 .nav-logo .model3d.drawn { background: none; }
 .nav-logo .model3d.failed { display: block; }
-.nav-logo:hover .model3d { scale: 1.1; }
 .nav-logo:focus-visible { outline-offset: -3px; } /* the bar touches the top of the window */
 .site-nav nav { display: flex; gap: 2rem; }
 .site-nav nav a { font-size: 0.9rem; white-space: nowrap; color: rgba(255,255,255,0.7); transition: color 0.2s; }

@@ -11,9 +11,9 @@
 </script>
 
 <header class="site-nav">
-	<!-- The logo is the way home; on each new visit to these pages it folds together. -->
+	<!-- The logo is the way home: two L's that fold together under the mouse. -->
 	<a href="/" class="nav-logo" aria-label="Luka Liefers, home">
-		<Model3D src="/assets/models/LogoLL.glb" shown={true} turn={14} zoom={1.7} coral />
+		<Model3D src="/assets/models/LogoLL.glb" turn={14} zoom={1.7} menu />
 	</a>
 	<nav aria-label="Main">
 		{#each links as l (l.href)}

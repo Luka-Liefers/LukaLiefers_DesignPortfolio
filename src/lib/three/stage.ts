@@ -3,7 +3,8 @@
    window lagged and jittered on phones: it had to chase the page's scroll position a frame late.)
    One shared loop animates every model that is on screen.
    Clips from Blender: pop (plays once on first view), idle (loops), hover (on mouse over, reversed on
-   leave), open (click toggles; on a side that can be turned away, it plays each time that side comes up). */
+   leave), open (click toggles; on a side that can be turned away, it plays each time that side comes up;
+   in the menu bar it plays on mouse over, and nothing else moves). */
 import {
 	AnimationMixer,
 	Box3,
@@ -35,6 +36,7 @@ type View = {
 	popped: boolean;
 	still: boolean;
 	asleep: boolean; // on a side that is turned away: not drawn
+	menu?: boolean;
 	dispose: () => void;
 };
 
@@ -78,7 +80,7 @@ function frame() {
 		if (!v.still) {
 			any = true;
 			v.mixer?.update(dt);
-			look(v, dt);
+			if (!v.menu) look(v, dt);
 		}
 		const w = v.el.clientWidth, h = v.el.clientHeight;
 		if (w < 1 || h < 1) continue;
@@ -147,7 +149,8 @@ function frameCamera(root: Object3D, camera: PerspectiveCamera, zoom: number) {
 // turn: degrees to rotate the model around its vertical axis, so objects can face different ways.
 // zoom: above 1 frames closer, for models whose loose parts spread far from the main object.
 // shown: only for a model on something that turns over; tells whether its side is up (see show).
-export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown?: boolean, coral?: boolean) {
+// menu: the logo as a button on the dark menu bar: in coral, and still until the mouse is over it.
+export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown?: boolean, menu?: boolean) {
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const scene = new Scene();
 	scene.add(new HemisphereLight(0xffffff, 0x3a3a3a, 2.2));
@@ -164,12 +167,18 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown
 	let open = false;
 	// Inside a link, the whole link (object and label) triggers the hover.
 	const target: HTMLElement = el.closest('a') ?? el;
-	const enter = () => play(v, 'hover', { once: true });
-	const leave = () => play(v, 'hover', { once: true, reverse: true });
+	const hover = (reverse: boolean) => {
+		play(v, menu ? 'open' : 'hover', { once: true, reverse });
+		if (!menu) return;
+		v.still = false; // until the clip has finished
+		run();
+	};
+	const enter = () => hover(false);
+	const leave = () => hover(true);
 	const click = () => play(v, 'open', { once: true, reverse: (open = !open) === false });
 
 	const v: View = {
-		el, renderer, scene, camera, turn: (turn * Math.PI) / 180, actions: {}, onScreen: false, popped: false, still, asleep: shown === false,
+		el, renderer, scene, camera, turn: (turn * Math.PI) / 180, actions: {}, onScreen: false, popped: !!menu, still: still || !!menu, asleep: shown === false, menu,
 		dispose() {
 			io.unobserve(el);
 			target.removeEventListener('pointerenter', enter);
@@ -192,7 +201,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown
 		gltf.scene.rotation.y = v.turn;
 		v.model = gltf.scene;
 		// The fronts are painted about 4% bright, in slightly different shades: this turns them coral and keeps the shades.
-		if (coral) gltf.scene.traverse((o: any) => {
+		if (menu) gltf.scene.traverse((o: any) => {
 			if (!o.name.endsWith('_front')) return;
 			o.material = o.material.clone();
 			o.material.color.set('#ff5e5b').multiplyScalar(22);
@@ -208,7 +217,11 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown
 		if (!still && shown === undefined) {
 			target.addEventListener('pointerenter', enter);
 			target.addEventListener('pointerleave', leave);
-			target.addEventListener('click', click);
+			if (!menu) target.addEventListener('click', click);
+			else {
+				v.mixer.addEventListener('finished', () => (v.still = true));
+				if (target.matches(':hover')) enter(); // the mouse was there before the model
+			}
 		}
 		io.observe(el);
 	}, undefined, () => el.classList.add('failed'));
