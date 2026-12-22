@@ -40,7 +40,7 @@
 				</div>
 			</div>
 			<div class="card hero-card card-back">
-				<span class="back-mark font-akony" aria-hidden="true">LL</span>
+				<Model3D src="/assets/models/LogoLL.glb" shown={turned} turn={14} zoom={1.25} class="back-logo" />
 				<dl>
 					{#each facts as [label, value]}<div><dt>{label}</dt><dd>{value}</dd></div>{/each}
 				</dl>

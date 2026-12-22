@@ -3,7 +3,7 @@
    window lagged and jittered on phones: it had to chase the page's scroll position a frame late.)
    One shared loop animates every model that is on screen.
    Clips from Blender: pop (plays once on first view), idle (loops), hover (on mouse over, reversed on
-   leave), open (click toggles). */
+   leave), open (click toggles; on a side that can be turned away, it plays each time that side comes up). */
 import {
 	AnimationMixer,
 	Box3,
@@ -35,6 +35,7 @@ type View = {
 	onScreen: boolean;
 	popped: boolean;
 	still: boolean;
+	asleep: boolean; // on a side that is turned away: not drawn
 	dispose: () => void;
 };
 
@@ -77,7 +78,7 @@ function frame() {
 	const dt = Math.min(clock.getDelta(), 0.1);
 	let any = false;
 	for (const v of views) {
-		if (!v.onScreen) continue;
+		if (!v.onScreen || v.asleep) continue;
 		if (!v.still) {
 			any = true;
 			v.mixer?.update(dt);
@@ -148,7 +149,8 @@ function frameCamera(root: Object3D, camera: PerspectiveCamera, zoom: number) {
 
 // turn: degrees to rotate the model around its vertical axis, so objects can face different ways.
 // zoom: above 1 frames closer, for models whose loose parts spread far from the main object.
-export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () => void {
+// shown: only for a model on something that turns over; tells whether its side is up (see show).
+export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown?: boolean) {
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const scene = new Scene();
 	scene.add(new HemisphereLight(0xffffff, 0x3a3a3a, 2.2));
@@ -170,7 +172,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 	const click = () => play(v, 'open', { once: true, reverse: (open = !open) === false });
 
 	const v: View = {
-		el, renderer, scene, camera, turn: (turn * Math.PI) / 180, actions: {}, onScreen: false, popped: false, still,
+		el, renderer, scene, camera, turn: (turn * Math.PI) / 180, actions: {}, onScreen: false, popped: false, still, asleep: shown === false,
 		dispose() {
 			io?.unobserve(el);
 			target.removeEventListener('pointerenter', enter);
@@ -196,8 +198,11 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 		frameCamera(gltf.scene, camera, zoom);
 		v.mixer = new AnimationMixer(gltf.scene);
 		for (const clip of gltf.animations as AnimationClip[]) v.actions[clip.name] = v.mixer.clipAction(clip);
+		if (still && shown !== undefined && v.actions.open) v.actions.open.play().time = v.actions.open.getClip().duration;
 		if (still) v.mixer.update(0);
-		if (!still) {
+		if (shown) show(true);
+		// On the card the mouse is always over the model: it would never come to rest.
+		if (!still && shown === undefined) {
 			target.addEventListener('pointerenter', enter);
 			target.addEventListener('pointerleave', leave);
 			target.addEventListener('click', click);
@@ -205,7 +210,24 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 		io?.observe(el);
 	}, undefined, () => el.classList.add('failed'));
 
-	return () => {
+	// Its side comes up: play the open clip once it faces the visitor. Turned away: start over, unseen.
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	function show(on: boolean) {
+		shown = on;
+		clearTimeout(timer);
+		if (on) {
+			v.asleep = false;
+			run();
+		}
+		timer = setTimeout(() => {
+			if (on) return still || play(v, 'open', { once: true });
+			v.asleep = true;
+			if (!still) v.actions.open?.stop();
+		}, 500);
+	}
+
+	const remove = () => {
+		clearTimeout(timer);
 		views.delete(v);
 		v.dispose();
 		if (!views.size) {
@@ -213,4 +235,5 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 			raf = 0;
 		}
 	};
+	return { remove, show };
 }

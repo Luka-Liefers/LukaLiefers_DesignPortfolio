@@ -4,11 +4,16 @@
 
 	// A decorative 3D model that fills this element's box. three.js only loads on pages that use one,
 	// after the page itself has finished loading.
-	let { src, turn = 0, zoom = 1, class: cls = '' }: { src: string; turn?: number; zoom?: number; class?: string } = $props();
+	// shown: for a model on a side that can be turned away; true while that side is up.
+	let { src, turn = 0, zoom = 1, shown, class: cls = '' }: { src: string; turn?: number; zoom?: number; shown?: boolean; class?: string } = $props();
 	let el: HTMLDivElement;
 
+	let model: ReturnType<typeof import('$lib/three/stage').addModel> | undefined;
+	$effect(() => {
+		if (shown !== undefined) model?.show(shown);
+	});
+
 	onMount(() => {
-		let remove: (() => void) | undefined;
 		let gone = false;
 		const start = async () => {
 			await settled(); // building a model would make a running page change stutter
@@ -17,7 +22,7 @@
 			el.getClientRects().length &&
 			import('$lib/three/stage')
 				.then((m) => {
-					if (!gone) remove = m.addModel(el, src, turn, zoom);
+					if (!gone) model = m.addModel(el, src, turn, zoom, shown);
 				})
 				// No 3D on this device, or the code didn't load: the page works without the model.
 				.catch(() => el.classList.add('failed'));
@@ -27,7 +32,7 @@
 		return () => {
 			gone = true;
 			removeEventListener('load', start);
-			if (remove) settled().then(remove);
+			if (model) settled().then(model.remove);
 		};
 	});
 </script>
