@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Meta from '$lib/Meta.svelte';
 	import { drift } from '$lib/drift';
-	import { fields, imagesOf, peekOf, printOf, smallOf, srcsetOf, yearOf } from '$lib/data/projects';
+	import { fields, imagesOf, peekOf, printOf, smallOf, srcsetOf } from '$lib/data/projects';
 
 	// One slide per project: its main image (1.webp) in the upper row, its second one in the lower.
 	// Projects with a single image are in the upper row only.
@@ -64,7 +64,7 @@
 	</div>
 
 	<nav class="folders" aria-label="Fields">
-		{#each fields as f (f.id)}
+		{#each fields as f, i (f.id)}
 			<a
 				href="/visual-works/{f.id}/" class="folder tone-{f.tone}" class:lifted={active === f.id}
 				onpointerenter={point(f.id)} onpointerleave={point(null)}
@@ -72,7 +72,7 @@
 				<span class="folder-peek" aria-hidden="true">
 					{#each peekOf(f) as src}<img src={smallOf(src)} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
-				<span class="folder-tab">{yearOf(f)}</span>
+				<span class="folder-tab">0{i + 1}</span>
 				<span class="folder-body"><span class="folder-title font-akony"><span>{f.title.toUpperCase()}</span></span></span>
 			</a>
 		{/each}

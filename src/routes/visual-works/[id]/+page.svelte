@@ -3,7 +3,7 @@
 	import { beforeNavigate } from '$app/navigation';
 	import Meta from '$lib/Meta.svelte';
 	import Model3D from '$lib/Model3D.svelte';
-	import { fields, imagesOf, peekOf, printOf, smallOf, srcsetOf, yearOf, type Project } from '$lib/data/projects';
+	import { fields, imagesOf, peekOf, printOf, smallOf, srcsetOf, type Project } from '$lib/data/projects';
 
 	let { data } = $props();
 	const f = $derived(data.field);
@@ -60,16 +60,15 @@
 	path="/visual-works/{f.id}/"
 />
 
-<!-- An open folder: the way back and its 3D object in a narrow side column, then every project in full, one below the other.
+<!-- An open folder: its 3D object in a narrow side column, the way back on its tab, then every project in full, one below the other.
      It ends with an email address and the next folder. -->
 <main class="folder-page">
 	<div class="folder-side">
-		<a href="/visual-works/" class="back-link">← All works</a>
 		<Model3D src={f.model} class="side-model" />
 	</div>
 	<article class="folder tone-{f.pageTone}">
 		<header>
-			<span class="folder-tab">{yearOf(f)}</span>
+			<a href="/visual-works/" class="folder-tab back-link"><span>← All works</span></a>
 			<div class="folder-band"><h1 class="folder-title font-akony"><span>{f.title.toUpperCase()}</span></h1></div>
 		</header>
 		<div class="folder-body">

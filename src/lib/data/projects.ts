@@ -163,5 +163,3 @@ export const printOf = (p: Project, i: number) => `print-${p.id}-${i}`;
 export const peekOf = (f: Field) =>
 	f.projects.flatMap(imagesOf).slice(0, 3);
 
-// A field's tab shows its newest project's year.
-export const yearOf = (f: Field) => f.projects.map((p) => p.year).sort().at(-1);

@@ -521,7 +521,7 @@ img { display: block; }
 }
 @media (hover: none) { .folder-peek { display: none; } }
 
-/* Inside a folder: a narrow column on the left with the way back and its 3D object, then the open folder to the right edge. */
+/* Inside a folder: a narrow column on the left with its 3D object, then the open folder to the right edge. */
 .folder-page {
   --side: clamp(9.5rem, 13vw, 15rem);
   --peek: clamp(7rem, 14vw, 15rem); /* how much of the next folder's images shows at the end */
@@ -529,8 +529,12 @@ img { display: block; }
   display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-items: start;
 }
 .folder-side { position: sticky; top: var(--nav-h); padding: 0.5rem 1rem 0 3rem; }
-.back-link { display: inline-block; padding: 0.4rem 0; font-size: 0.9rem; white-space: nowrap; color: var(--coral); transition: color 0.2s; }
-.back-link:hover { color: var(--coral-light); }
+/* The way back: the whole tab of the open folder. */
+.back-link { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; color: var(--ink); }
+.back-link:hover span, .back-link:focus-visible span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+/* The tab's cut-off corner would cut through a ring around it. */
+.back-link:focus-visible { outline: none; }
+.back-link:focus-visible span { outline: 2px solid var(--ink); outline-offset: 0.4rem; border-radius: 2px; }
 .side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 0.75rem 0 0 -1rem; }
 /* leaves room for the next folder, so its title shows even when the work is short */
 .folder-page article { min-height: calc(100vh - var(--nav-h) - 1.5rem - 1.1 * min(3.4vw, 3rem) - var(--peek)); display: flex; flex-direction: column; }
@@ -616,9 +620,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .site-nav nav a { font-size: 0.85rem; }
   .works-page { padding: 1rem 1.25rem 0; }
   .folder-page { display: flex; flex-direction: column; align-items: stretch; }
-  .folder-side { position: static; padding: 0 1.25rem 0.5rem; }
-  .back-link { padding: 0.6rem 0; }
-  .side-model { display: none; }
+  .folder-side { display: none; }
   .folder-page article { flex: 1; min-height: 0; }
   /* The folders stack, each tab resting on the folder above. */
   .carousels { --room: 74vw; margin: 1.25rem -1.25rem 0; }
