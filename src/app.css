@@ -348,7 +348,7 @@ img { display: block; }
 
 /* Each folder sets its own colours; text, rules and tags inside follow them. */
 .folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.7); --rule: rgba(255,255,255,0.14); color: var(--ink); }
-.folder.tone-coral { --folder: var(--coral); --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.85); --rule: rgba(26,26,26,0.2); }
+.folder.tone-coral { --folder: var(--coral); --ink-soft: #fff; }
 .folder.tone-dark { --folder: #383838; }
 /* Only for open folders: a muted light grey, easier on the eye than coral to read on for long. */
 .folder.tone-light { --folder: #cfcfcc; --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.72); --rule: rgba(26,26,26,0.16); }
