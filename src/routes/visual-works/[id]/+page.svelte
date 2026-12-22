@@ -1,10 +1,11 @@
 <script lang="ts">
 	import Meta from '$lib/Meta.svelte';
 	import Model3D from '$lib/Model3D.svelte';
-	import { imagesOf, yearOf } from '$lib/data/projects';
+	import { fields, imagesOf, yearOf } from '$lib/data/projects';
 
 	let { data } = $props();
 	const f = $derived(data.field);
+	const next = $derived(fields[(fields.indexOf(f) + 1) % fields.length]);
 </script>
 
 <Meta
@@ -13,7 +14,8 @@
 	path="/visual-works/{f.id}/"
 />
 
-<!-- An open folder: the way back and its 3D object in a narrow side column, then every project in full, one below the other. -->
+<!-- An open folder: the way back and its 3D object in a narrow side column, then every project in full, one below the other.
+     It ends with an email address and the next folder. -->
 <main class="folder-page">
 	<div class="folder-side">
 		<a href="/visual-works/" class="back-link">← All works</a>
@@ -51,6 +53,11 @@
 					</div>
 				</section>
 			{/each}
+			<p class="folder-contact">Questions about this work? <a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a></p>
 		</div>
 	</article>
+	<a href="/visual-works/{next.id}/" class="folder next-folder tone-{next.tone}">
+		<span class="folder-tab">Next folder</span>
+		<span class="folder-body"><span class="folder-title font-akony">{next.title.toUpperCase()}</span></span>
+	</a>
 </main>

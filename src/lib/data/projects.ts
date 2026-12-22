@@ -33,10 +33,10 @@ export const fields: Field[] = [
 		projects: [
 			{
 				id: 'playing-cards',
-				title: 'Custom Playing Cards',
+				title: 'Playing Card Artwork',
 				year: '2025',
-				subtitle: 'A collection of custom playing cards',
-				hook: 'Part of a 20-card deck, drawn in two days for a university assignment.',
+				subtitle: 'Three artworks from a 20-card deck',
+				hook: 'Drawn in two days for a university assignment: design a deck of playing cards.',
 				facts: [
 					['Role', 'Illustrator'],
 					['Tools', 'Clip Studio Paint, Procreate'],
@@ -110,11 +110,12 @@ export const fields: Field[] = [
 				id: 'campfire',
 				title: 'Campfire',
 				year: '2026',
-				subtitle: 'A cohesive brand identity for a creative workshop',
-				hook: 'Campfire: a logo that crosses the Dutch fire service emblem with a classic campfire.',
+				subtitle: 'Brand identity for a fire-safety workshop for people over 60',
+				hook: 'The logo crosses the Dutch fire service emblem with a classic campfire. The safety advice is drawn as old Dutch tiles, with lines like “Close the Damn Door!”.',
 				facts: [
 					['Role', 'Brand designer'],
-					['For', 'Concept identity for a workshop']
+					['For', 'Concept for a fire-safety workshop'],
+					['Made', 'Logo, flyer, workshop guide, certificate, licence, tiles']
 				],
 				tags: ['Branding', 'Visual Identity', 'Print Design'],
 				folder: 'branding',

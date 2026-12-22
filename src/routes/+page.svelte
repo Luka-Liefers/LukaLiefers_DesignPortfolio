@@ -26,7 +26,7 @@
 		</a>
 		<a href="/about/" class="index-row">
 			<Model3D src="/assets/models/Folder_Dark_Open.glb" turn={-25} zoom={1.3} class="index-model" />
-			<span class="index-word font-akony">ABOUT</span>
+			<span class="index-word font-akony">ABOUT &amp; CONTACT</span>
 		</a>
 	</nav>
 </main>

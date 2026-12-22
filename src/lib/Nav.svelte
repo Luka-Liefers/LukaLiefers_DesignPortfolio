@@ -4,7 +4,7 @@
 	// The bar at the top of every page behind the homepage.
 	const links = [
 		{ href: '/visual-works/', label: 'Visual Works' },
-		{ href: '/about/', label: 'About' }
+		{ href: '/about/', label: 'About & contact' }
 	];
 	const path = $derived(page.url.pathname);
 </script>

@@ -127,7 +127,7 @@
 </script>
 
 <Meta
-	title="Luka Liefers | About"
+	title="Luka Liefers | About & contact"
 	description="About Luka Liefers — Communication & Multimedia Design student; experience and education."
 	path="/about/"
 />
