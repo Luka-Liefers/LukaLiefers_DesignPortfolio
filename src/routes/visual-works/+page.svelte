@@ -2,15 +2,10 @@
 	import Meta from '$lib/Meta.svelte';
 	import { fields, imagesOf, yearOf } from '$lib/data/projects';
 
-	// Every image of every project, the fields mixed evenly so nine photos don't pass in a row.
-	const slides = fields
-		.flatMap((f) => {
-			const all = f.projects.flatMap((p, n) =>
-				imagesOf(p).map((src, i) => ({ src, ratio: p.ratios[i], field: f.id, href: `/visual-works/${f.id}/${n ? '#' + p.id : ''}` }))
-			);
-			return all.map((s, i) => ({ ...s, at: (i + 0.5) / all.length }));
-		})
-		.sort((a, b) => a.at - b.at);
+	// One slide per project: its main image (1.webp).
+	const slides = fields.flatMap((f) =>
+		f.projects.map((p, n) => ({ src: imagesOf(p)[0], ratio: p.ratios[0], field: f.id, href: `/visual-works/${f.id}/${n ? '#' + p.id : ''}` }))
+	);
 
 	// The field being pointed at, by its folder or by one of its images.
 	let active: string | null = $state(null);
@@ -32,16 +27,16 @@
 		<p class="subtitle">Selected work from my Communication &amp; Multimedia Design studies and beyond.</p>
 	</header>
 
-	<!-- The work drifts past, twice in a row so the loop has no seam. Screen readers and keyboards use the folders. -->
+	<!-- The work drifts past; four rounds in a row, so the loop has no seam and fills wide screens. Screen readers and keyboards use the folders. -->
 	<div class="carousel" aria-hidden="true">
 		<div class="carousel-track">
-			{#each [0, 1] as copy}
-				{#each slides as s, i}
+			{#each { length: 4 }}
+				{#each slides as s}
 					<a
 						href={s.href} tabindex="-1" class="slide" class:dim={active && active !== s.field} style:aspect-ratio={s.ratio}
 						onpointerenter={point(s.field)} onpointerleave={point(null)}
 					>
-						<img src={s.src} alt="" loading={copy === 0 && i < 5 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+						<img src={s.src} alt="" decoding="async" draggable="false" />
 					</a>
 				{/each}
 			{/each}
