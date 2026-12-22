@@ -53,10 +53,7 @@
 					{#each f.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
 				<span class="folder-tab">{yearOf(f)}</span>
-				<span class="folder-body">
-					<span class="folder-title font-akony">{f.title.toUpperCase()}</span>
-					<span class="folder-projects">{f.projects.map((p) => p.title).join(', ')}</span>
-				</span>
+				<span class="folder-body"><span class="folder-title font-akony">{f.title.toUpperCase()}</span></span>
 			</a>
 		{/each}
 	</nav>

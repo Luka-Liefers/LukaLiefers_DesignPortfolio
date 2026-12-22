@@ -365,11 +365,10 @@ img { display: block; }
 }
 /* Akony is wide (PHOTOGRAPHY is ~16x its font size), so titles scale with the folder width. */
 .folder-title { display: block; letter-spacing: 0.04em; line-height: 1.1; }
-.folder-projects { display: block; margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink-soft); }
 
 /* Overview: the work drifts past in the middle, the four folders stand side by side at the bottom. */
 /* Its height follows the width, so three to four images show, unless the window is too short for that. */
-.carousel { position: relative; flex: none; height: clamp(12rem, 25vw, 100vh - 25rem); margin: auto -3rem; }
+.carousel { position: relative; flex: none; height: clamp(12rem, 25vw, 100vh - 23.5rem); margin: auto -3rem; }
 .carousel-track {
   position: absolute; inset: 0 auto 0 0; display: flex; width: max-content;
   animation: drift 50s linear infinite;
@@ -395,7 +394,7 @@ img { display: block; }
   filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45));
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.folders .folder-body { height: 9.5rem; container-type: inline-size; }
+.folders .folder-body { height: 8rem; container-type: inline-size; }
 /* ILLUSTRATION, the widest title, is ~15x its font size in Akony. */
 .folders .folder-title { font-size: min(100cqi / 15.2, 2rem); }
 .folders .folder:focus-visible { outline: none; }
@@ -475,7 +474,7 @@ img { display: block; }
   .slide { margin-right: 0.75rem; }
   .folders { --overlap: 3.5rem; grid-template-columns: 1fr; margin: auto -1.25rem 0; }
   .folders .folder + .folder { margin-top: calc(-1 * var(--overlap)); }
-  .folders .folder-body { height: 9rem; }
+  .folders .folder-body { height: 8rem; }
   .folder-tab { padding: 0 1.25rem; }
   .folder-body { padding: 0.75rem 1.25rem 1.25rem; }
   .folder-band { padding: 0.75rem 1.25rem 0; }
