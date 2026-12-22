@@ -396,7 +396,12 @@ img { display: block; }
 .folders {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   /* the bottom runs past the page edge, so a lifted folder never shows a gap below it */
-  margin: 0 -3rem -2rem;
+  margin: 0 -3rem -2rem; position: relative;
+}
+/* The lower row darkens to the page colour toward the folders, so their tabs stand out from any image. */
+.folders::before {
+  content: ""; position: absolute; inset: -5.5rem 0 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(26,26,26,0.3) 2.5rem, rgba(26,26,26,0.75) 5.5rem, var(--bg-dark) 8.5rem);
 }
 .folders .folder {
   position: relative; isolation: isolate; display: block;
