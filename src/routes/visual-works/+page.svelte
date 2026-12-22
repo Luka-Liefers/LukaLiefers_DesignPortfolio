@@ -29,8 +29,8 @@
 </script>
 
 <Meta
-	title="Luka Liefers | Visual Works"
-	description="Selected work from my Communication & Multimedia Design studies and beyond."
+	title="Visual Works | Luka Liefers"
+	description="Selected work by Luka Liefers: illustration, photography, 3D modeling and branding, from Communication & Multimedia Design studies and beyond."
 	path="/visual-works/"
 />
 

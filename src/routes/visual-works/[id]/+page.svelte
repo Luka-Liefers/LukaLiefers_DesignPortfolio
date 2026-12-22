@@ -20,7 +20,7 @@
 
 <Meta
 	title="{f.title} | Luka Liefers"
-	description="{f.title} projects by Luka Liefers."
+	description="{f.title} by Luka Liefers. {f.projects.map((p) => `${p.title}: ${p.subtitle}`).join('. ')}."
 	path="/visual-works/{f.id}/"
 />
 

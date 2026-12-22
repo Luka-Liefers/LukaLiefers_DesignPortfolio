@@ -1,13 +1,14 @@
 <script lang="ts">
 	// Page title, description and link previews (WhatsApp, iMessage, Discord, …).
-	// Where the site is live. Switch to 'https://lukaliefers.nl' on the day that domain serves this site.
-	const SITE = 'https://luka-liefers-design-portfolio.vercel.app';
+	import { SITE } from '$lib/site';
+
 	let { title, description, path = '/' }: { title: string; description: string; path?: string } = $props();
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	<link rel="canonical" href={SITE + path} />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Luka Liefers" />
 	<meta property="og:title" content={title} />

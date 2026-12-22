@@ -5,7 +5,10 @@
 	import { fields, imagesOf } from '$lib/data/projects';
 </script>
 
-<Meta title="Luka Liefers | Visual Works" description="Luka Liefers - Graphic designer based in Groningen." />
+<Meta
+	title="Luka Liefers | Graphic designer in Groningen"
+	description="Portfolio of Luka Liefers, a graphic designer based in Groningen: illustration, photography, 3D modeling and branding."
+/>
 
 <main class="homepage">
 	<div class="card hero-card" use:holo>
