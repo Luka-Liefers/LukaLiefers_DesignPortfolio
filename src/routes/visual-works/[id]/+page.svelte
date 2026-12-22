@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { beforeNavigate } from '$app/navigation';
 	import Meta from '$lib/Meta.svelte';
 	import Model3D from '$lib/Model3D.svelte';
 	import { fields, imagesOf, yearOf } from '$lib/data/projects';
@@ -6,6 +7,15 @@
 	let { data } = $props();
 	const f = $derived(data.field);
 	const next = $derived(fields[(fields.indexOf(f) + 1) % fields.length]);
+
+	// The image shown large. The browser's own dialog handles Escape and keyboard focus.
+	let dialog: HTMLDialogElement;
+	let large = $state({ src: '', alt: '' });
+	const enlarge = (src: string, alt: string) => {
+		large = { src, alt };
+		dialog.showModal();
+	};
+	beforeNavigate(() => dialog.close());
 </script>
 
 <Meta
@@ -29,7 +39,7 @@
 		<div class="folder-body">
 			{#each f.projects as p, n (p.id)}
 				{@const images = imagesOf(p)}
-				<section class="project" id={p.id}>
+				<section class="project" class:beside={images.length === 1 && p.ratios[0] < 1} id={p.id}>
 					<div class="project-intro">
 						<div>
 							<h2>{p.title}</h2>
@@ -45,10 +55,9 @@
 					</div>
 					<div class="gallery" class:single={images.length === 1}>
 						{#each images as src, i}
-							<img
-								{src} alt="{p.title}, image {i + 1} of {images.length}" style:aspect-ratio={p.ratios[i]}
-								loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async"
-							/>
+							<button type="button" aria-label="Enlarge: {p.alts[i]}" onclick={() => enlarge(src, p.alts[i])}>
+								<img {src} alt={p.alts[i]} style:aspect-ratio={p.ratios[i]} loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+							</button>
 						{/each}
 					</div>
 				</section>
@@ -65,4 +74,11 @@
 			</span>
 		</span>
 	</a>
+	<!-- A click anywhere closes it. -->
+	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+	<dialog class="lightbox" bind:this={dialog} onclick={() => dialog.close()} onclose={() => (large = { src: '', alt: '' })} aria-label="Enlarged image">
+		<button type="button" class="lightbox-close">Close</button>
+		<!-- On phones it is wider than the screen: start in the middle. -->
+		<img src={large.src || undefined} alt={large.alt} onload={() => (dialog.scrollLeft = (dialog.scrollWidth - dialog.clientWidth) / 2)} />
+	</dialog>
 </main>

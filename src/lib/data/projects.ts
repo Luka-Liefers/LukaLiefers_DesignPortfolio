@@ -12,6 +12,7 @@ export type Project = {
 	tags: string[];
 	folder: string;
 	ratios: number[]; // width / height of each image, in order; one entry per image
+	alts: string[]; // what each image shows, in the same order, for people who can't see it
 };
 
 export type Field = {
@@ -45,7 +46,12 @@ export const fields: Field[] = [
 				],
 				tags: ['Illustration', 'Digital Art'],
 				folder: 'illustration',
-				ratios: [5 / 3, 1, 1]
+				ratios: [5 / 3, 1, 1],
+				alts: [
+					'Character with pink hair and red horns, her green eyes framed in a horizontal strip across the image',
+					'Skull with red, clawed legs crawling over a field of skulls',
+					'Pale horned demon with torn blue wings above a river of lava'
+				]
 			}
 		]
 	},
@@ -70,7 +76,18 @@ export const fields: Field[] = [
 				],
 				tags: ['Photography', 'Exposition'],
 				folder: 'photography-selected',
-				ratios: Array(9).fill(3 / 2)
+				ratios: Array(9).fill(3 / 2),
+				alts: [
+					'Two icons in a display case: a metal one with coloured enamel, and a painted Mother and Child in orange and gold',
+					'Glass display case with painted and metal icons on two shelves',
+					'Visitor in a beige coat holding an icon next to an open book',
+					'Man in a suit showing visitors an icon with a carved metal frame',
+					'The same man pointing out a detail at the top of the icon while visitors watch',
+					'Two old, cracked icons on a grey wall, each lit by a spotlight',
+					'Hands holding a gold icon of a bearded saint in a dark robe',
+					'Row of icons in pools of light along a dark wall',
+					'Two visitors looking at an icon of the Mother and Child'
+				]
 			}
 		]
 	},
@@ -95,7 +112,10 @@ export const fields: Field[] = [
 				],
 				tags: ['3D Modeling', 'Environment Art', 'Rendering'],
 				folder: '3d-modeling',
-				ratios: [4 / 5]
+				ratios: [4 / 5],
+				alts: [
+					'Small figure standing in shallow water between towering stone monoliths, with a glowing red black hole in the misty sky'
+				]
 			}
 		]
 	},
@@ -119,7 +139,11 @@ export const fields: Field[] = [
 				],
 				tags: ['Branding', 'Visual Identity', 'Print Design'],
 				folder: 'branding',
-				ratios: [4 / 3, 4 / 3]
+				ratios: [4 / 3, 4 / 3],
+				alts: [
+					'Campfire in blue: workshop guide, posters, business cards, tape, and a tile and keychain with fire symbols',
+					'Campfire in orange: flyer, fire safety certificate and licence, mug, envelope, business cards and a “Close the Damn Door!” tile'
+				]
 			}
 		]
 	}
