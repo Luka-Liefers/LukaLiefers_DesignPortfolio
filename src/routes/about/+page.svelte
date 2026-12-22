@@ -138,9 +138,9 @@
 			<p class="subtitle">I study Communication &amp; Multimedia Design at NHL Stenden. In the future I want to focus on graphic work and 3D modeling.</p>
 			<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
 		</div>
-		<!-- A small copy of the homepage's holo card. -->
+		<!-- A small copy of the homepage's holo card; hidden on phones, where lazy also saves the download. -->
 		<div class="card hero-card about-portrait" use:holo>
-			<img src="/assets/img/card-small.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="hero-bg" />
+			<img src="/assets/img/card-small.webp" loading="lazy" alt="Luka Liefers looking through binoculars in a pine forest" class="hero-bg" />
 		</div>
 	</div>
 

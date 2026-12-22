@@ -658,8 +658,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .resume-page .header { padding: 1.25rem 1rem; }
   .resume-page h1 { font-size: 1.75rem; }
-  .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
-  .hero-card.about-portrait { width: 6.5rem; }
+  .hero-card.about-portrait { display: none; } /* phones have the large card on the homepage */
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
   .section-title { font-size: min(0.95rem, 4.75vw); }
   .section-title { --tab-h: 3.4rem; --slope: 2.83rem; }
