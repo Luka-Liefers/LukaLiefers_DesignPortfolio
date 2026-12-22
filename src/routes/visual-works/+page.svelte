@@ -14,6 +14,7 @@
 
 	// The field being pointed at, by its folder or by one of its images.
 	let active: string | null = $state(null);
+	let paused = $state(false);
 	// Mouse only: a finger scrolling past would make the images flicker.
 	const point = (id: string | null) => (e: PointerEvent) => {
 		if (e.pointerType === 'mouse') active = id;
@@ -30,13 +31,17 @@
 	<header class="works-head">
 		<h1 class="font-akony">VISUAL WORKS</h1>
 		<p class="subtitle">Selected work from my Communication &amp; Multimedia Design studies and beyond.</p>
+		<button type="button" class="pause" aria-label="{paused ? 'Play' : 'Pause'} the moving images" onclick={() => (paused = !paused)}>
+			<svg viewBox="0 0 12 12" aria-hidden="true"><path d={paused ? 'M2 0v12l9-6z' : 'M1 0h3.5v12H1zM7.5 0H11v12H7.5z'} /></svg>
+			{paused ? 'Play' : 'Pause'}
+		</button>
 	</header>
 
 	<!-- The work drifts past in two rows; four rounds each, so the loops have no seam and fill wide screens.
 	     Screen readers and keyboards use the folders. -->
-	<div class="carousels" aria-hidden="true">
+	<div class="carousels" class:paused aria-hidden="true">
 		{#each rows as slides}
-			<div class="carousel">
+			<div class="carousel" tabindex="-1">
 				<div class="carousel-track">
 					{#each { length: 4 }}
 						{#each slides as s}

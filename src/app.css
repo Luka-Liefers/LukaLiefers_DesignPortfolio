@@ -17,6 +17,7 @@
   --border-color: #4a4a4a;
   --coral-solid: #e8423f;
   --coral: #ff5e5b;
+  --coral-deep: #d63a37; /* behind white text: 4.6:1, where --coral gives 3:1 */
   --coral-light: #ff9896;
   --text-white: #ffffff;
   --text-gray: #a0a0a0;
@@ -216,7 +217,7 @@ img { display: block; }
 .index-main .index-word { flex: 1; min-width: 0; font-size: 7.5cqi; }
 .index-main .index-model { width: min(28cqi, 45vh); }
 .index-row:hover .index-word, .index-row:focus-visible .index-word { color: var(--coral); transform: translateX(0.75rem); }
-.index-row:focus-visible { outline: none; }
+.index-row:focus-visible { outline-offset: -2px; }
 
 /* One visible keyboard focus ring for every link and button. */
 :focus-visible { outline: 2px solid var(--coral-light); outline-offset: 3px; }
@@ -365,12 +366,21 @@ img { display: block; }
   min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column;
   padding: 1.25rem 3rem 0;
 }
+.works-head { position: relative; }
+.pause {
+  position: absolute; right: 0; bottom: -0.6rem; display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem;
+  border: 0; background: none; color: var(--coral); font: inherit; font-size: 0.9rem; cursor: pointer; transition: color 0.2s;
+}
+/* Room at the end of the subtitle, so its last line never runs into the button. */
+.works-head .subtitle::after { content: ""; display: inline-block; width: 6rem; }
+.pause:hover { color: var(--coral-light); }
+.pause svg { width: 0.75rem; fill: currentColor; }
 .works-head h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
 .works-head .subtitle { margin-top: 0.25rem; font-size: 0.95rem; color: rgba(255,255,255,0.6); }
 
 /* Each folder sets its own colours; text, rules and tags inside follow them. */
 .folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.7); --rule: rgba(255,255,255,0.14); color: var(--ink); }
-.folder.tone-coral { --folder: var(--coral); --ink-soft: #fff; }
+.folder.tone-coral { --folder: var(--coral-deep); --ink-soft: #fff; }
 .folder.tone-dark { --folder: #383838; }
 /* Only for open folders: a muted light grey, easier on the eye than coral to read on for long. */
 .folder.tone-light { --folder: #cfcfcc; --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.72); --rule: rgba(26,26,26,0.16); }
@@ -407,7 +417,7 @@ img { display: block; }
   animation: drift 50s linear infinite;
 }
 /* Pauses under the mouse, and while a keyboard user is on one of the folders. */
-.carousels:hover .carousel-track, .works-page:has(.folder:focus-visible) .carousel-track { animation-play-state: paused; }
+.carousels.paused .carousel-track, .carousels:hover .carousel-track, .works-page:has(.folder:focus-visible) .carousel-track { animation-play-state: paused; }
 @keyframes drift { to { transform: translateX(-25%); } }
 /* The gap is a margin on every slide, so a quarter of the track is exactly one round. */
 .slide {
@@ -435,7 +445,9 @@ img { display: block; }
 .folders .folder-body { height: 8rem; container-type: inline-size; }
 /* ILLUSTRATION, the widest title, is ~15x its font size in Akony. */
 .folders .folder-title { font-size: min(100cqi / 15.2, 2rem); }
-.folders .folder:focus-visible { outline: none; }
+/* The ring runs inside the folder: outside it would cross the tab's cut-off corner. */
+.folders .folder:focus-visible, .next-folder:focus-visible { outline: none; }
+.folder:focus-visible .folder-body { box-shadow: inset 0 0 0 3px #fff; }
 .folders .folder:focus-visible .folder-title { text-decoration: underline; text-underline-offset: 0.3em; }
 
 /* Hover: the folder lifts and up to three of its images rise out of it, in front of the carousel. */
@@ -485,7 +497,6 @@ img { display: block; }
 /* The tops of its first images; the page ends before they do. */
 .next-peek { display: flex; gap: 1.25rem; height: var(--peek); margin-top: 1.25rem; }
 .next-peek img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0.5rem 0.5rem 0 0; }
-.next-folder:focus-visible { outline: none; }
 .next-folder:focus-visible .folder-title { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* A project: what it is on the left, the facts on the right, then the images at full width. */
@@ -648,4 +659,5 @@ html:has(.lightbox[open]) { overflow: hidden; }
     animation: none !important;
   }
   .carousel { overflow-x: auto; } /* scroll by hand instead */
+  .pause { display: none; }
 }
