@@ -308,9 +308,9 @@ img { display: block; }
   text-align: center;
 }
 .notfound-model { width: min(44rem, 96vw); height: min(62vh, 72vw); cursor: pointer; }
-.notfound-text { margin-top: 0.5rem; color: rgba(255, 255, 255, 0.7); }
+.notfound-text { margin-top: 0.5rem; font-size: clamp(1.2rem, 2.2vw, 1.75rem); font-weight: 700; text-wrap: balance; }
 .notfound-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; }
-.notfound-links a { padding: 0.75rem 0; color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.notfound-links a { padding: 0.75rem 0; color: var(--coral-light); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .notfound-links a:hover { color: #fff; }
 /* The height of the last drawing must not hold the box open when the window changes size. */
 .model3d { min-height: 0; }
@@ -554,8 +554,11 @@ img { display: block; }
 .folder-page .folder-title { font-size: min(5vw, 4.5rem, (100vw - var(--side) - 6rem) / 15.2); padding-bottom: 1rem; }
 .folder-page .folder-body { flex: 1; border-radius: 0; padding: 0 3rem 3rem; }
 
-/* The end of an open folder: an email address, then the next folder standing in front of it. */
-.folder-contact { margin: 2rem 0 5.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+/* The end of an open folder: an invitation to get in touch, then the next folder standing in front of it. */
+.folder-contact { margin: 2rem 0 6.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+.folder-contact h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.1; text-wrap: balance; }
+.folder-contact p { margin-top: 0.75rem; font-size: 1.1rem; line-height: 1.5; }
+.folder-contact .folder-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; font-size: 1.25rem; }
 .folder-contact a { font-weight: 700; color: inherit; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .next-folder {
   grid-column: 2; position: relative; z-index: 1; display: block; margin-top: -4rem; text-decoration: none;

@@ -23,6 +23,7 @@ export type Field = {
 	tone: 'coral' | 'grey' | 'dark'; // folder colour on the overview
 	pageTone: 'light' | 'grey' | 'dark'; // colour of the open folder on the field's own page
 	model: string; // 3D object in the folder page's side column (static/assets/models)
+	invite: string; // the line above the email address at the end of the page
 	projects: Project[];
 };
 
@@ -33,6 +34,7 @@ export const fields: Field[] = [
 		tone: 'coral',
 		pageTone: 'grey',
 		model: '/assets/models/Folder_Coral_Pencil.glb',
+		invite: "Let’s draw something together.",
 		projects: [
 			{
 				id: 'playing-cards',
@@ -63,6 +65,7 @@ export const fields: Field[] = [
 		tone: 'dark',
 		pageTone: 'light',
 		model: '/assets/models/Folder_Grey_Camera.glb',
+		invite: "Let’s photograph something together.",
 		projects: [
 			{
 				id: 'pan-amsterdam',
@@ -98,6 +101,7 @@ export const fields: Field[] = [
 		tone: 'coral',
 		pageTone: 'dark',
 		model: '/assets/models/Folder_Dark_Cube.glb',
+		invite: "Let’s build a world together.",
 		projects: [
 			{
 				id: 'monoliths',
@@ -126,6 +130,7 @@ export const fields: Field[] = [
 		tone: 'grey',
 		pageTone: 'light',
 		model: '/assets/models/Folder_Coral_Branding.glb',
+		invite: "Let’s give your idea a face.",
 		projects: [
 			{
 				id: 'campfire',

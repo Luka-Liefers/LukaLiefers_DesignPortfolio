@@ -67,7 +67,7 @@
 />
 
 <!-- An open folder: its 3D object in a narrow side column, the way back on its tab, then every project in full, one below the other.
-     It ends with an email address and the next folder. -->
+     It ends with an invitation to get in touch and the next folder. -->
 <main class="folder-page">
 	<div class="folder-side">
 		<Model3D src={f.model} class="side-model" />
@@ -111,7 +111,11 @@
 					</div>
 				</section>
 			{/each}
-			<p class="folder-contact">Questions about this work? <a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a></p>
+			<div class="folder-contact">
+				<h2>{f.invite}</h2>
+				<p>Send me your idea, however rough, or just come say hi.</p>
+				<p class="folder-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
+			</div>
 		</div>
 	</article>
 	<a href="/visual-works/{next.id}/" class="folder next-folder tone-{next.tone}">
