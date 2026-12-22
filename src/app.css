@@ -22,12 +22,10 @@
 :root {
   --bg-dark: #1a1a1a;
   --card-bg: #2a2a2a;
-  --border-color: #4a4a4a;
   --coral-solid: #e8423f;
   --coral: #ff5e5b;
   --coral-light: #ff9896;
   --text-white: #ffffff;
-  --text-gray: #a0a0a0;
   --nav-h: 3.5rem;
 }
 
@@ -63,12 +61,8 @@ img { display: block; }
   --r: 1.5rem;
   border-radius: var(--r);
   overflow: hidden;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--card-bg);
   animation: cardIn 0.4s ease-out backwards;
-}
-.card:hover {
-  transform: translateY(-6px) scale(1.012);
 }
 
 @keyframes cardIn { from { opacity: 0; } }
@@ -683,7 +677,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .hero-overlay h1 { font-size: min(1.75rem, (100cqi - 2rem) / 9.3); }
   .hero-text p { font-size: 1rem; }
   .hero-text .highlight { font-size: min(1.25rem, (100cqi - 2rem) / 10.8); }
-  .card:hover { transform: none; }
   .index-row { gap: 0.75rem; }
   .index-word { font-size: 1rem; }
   .index { --object: 4rem; }

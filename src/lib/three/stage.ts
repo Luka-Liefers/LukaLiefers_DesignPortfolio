@@ -7,7 +7,6 @@
 import {
 	AnimationMixer,
 	Box3,
-	Clock,
 	DirectionalLight,
 	HemisphereLight,
 	LoopOnce,
@@ -41,8 +40,7 @@ type View = {
 
 const views = new Set<View>();
 const loader = new GLTFLoader();
-const clock = new Clock();
-let raf = 0;
+let raf = 0, last = 0;
 
 // The mouse, which the models turn toward a little. Touch leaves them facing their own way.
 let mouse: { x: number; y: number } | undefined;
@@ -57,25 +55,23 @@ function look(v: View, dt: number) {
 	v.model.rotation.x += (y * 0.35 - v.model.rotation.x) * k;
 }
 
-const io =
-	typeof IntersectionObserver !== 'undefined'
-		? new IntersectionObserver(
-				(entries) => {
-					for (const e of entries) {
-						const v = [...views].find((v) => v.el === e.target);
-						if (!v) continue;
-						v.onScreen = e.isIntersecting;
-						if (v.onScreen && !v.popped) pop(v);
-					}
-					run();
-				},
-				{ rootMargin: '100px' }
-			)
-		: undefined;
+const io = new IntersectionObserver(
+	(entries) => {
+		for (const e of entries) {
+			const v = [...views].find((v) => v.el === e.target);
+			if (!v) continue;
+			v.onScreen = e.isIntersecting;
+			if (v.onScreen && !v.popped) pop(v);
+		}
+		run();
+	},
+	{ rootMargin: '100px' }
+);
 
 function frame() {
 	raf = 0;
-	const dt = Math.min(clock.getDelta(), 0.1);
+	const now = performance.now(), dt = Math.min((now - last) / 1000, 0.1);
+	last = now;
 	let any = false;
 	for (const v of views) {
 		if (!v.onScreen || v.asleep) continue;
@@ -100,7 +96,7 @@ function frame() {
 // Models that stand still are drawn once here, each time they come into view or the window changes size.
 function run() {
 	if (!raf && views.size) {
-		clock.getDelta(); // don't jump after a pause
+		last = performance.now(); // don't jump after a pause
 		raf = requestAnimationFrame(frame);
 	}
 }
@@ -174,7 +170,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown
 	const v: View = {
 		el, renderer, scene, camera, turn: (turn * Math.PI) / 180, actions: {}, onScreen: false, popped: false, still, asleep: shown === false,
 		dispose() {
-			io?.unobserve(el);
+			io.unobserve(el);
 			target.removeEventListener('pointerenter', enter);
 			target.removeEventListener('pointerleave', leave);
 			target.removeEventListener('click', click);
@@ -207,7 +203,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1, shown
 			target.addEventListener('pointerleave', leave);
 			target.addEventListener('click', click);
 		}
-		io?.observe(el);
+		io.observe(el);
 	}, undefined, () => el.classList.add('failed'));
 
 	// Its side comes up: play the open clip once it faces the visitor. Turned away: start over, unseen.
