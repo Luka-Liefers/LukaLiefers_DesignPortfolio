@@ -37,21 +37,3 @@ export function holo(card) {
 		}
 	};
 }
-
-/* RESUME block letters (use:nudge): each letter nudges to a small random offset on hover. */
-export function nudge(letter) {
-	const enter = () => {
-		const x = (Math.random() - 0.5) * 20;
-		const y = (Math.random() - 0.5) * 20;
-		letter.style.transform = `translate(${x}px, ${y}px)`;
-	};
-	const leave = () => (letter.style.transform = 'translate(0, 0)');
-	letter.addEventListener('mouseenter', enter);
-	letter.addEventListener('mouseleave', leave);
-	return {
-		destroy() {
-			letter.removeEventListener('mouseenter', enter);
-			letter.removeEventListener('mouseleave', leave);
-		}
-	};
-}
