@@ -1,6 +1,8 @@
 /* Visual Works: each field is a folder holding one or more projects.
    The folders overview and the field pages read this.
    A project's images live in static/assets/img/<folder>/1.webp, 2.webp, …; image 1 is its preview.
+   Each also needs a 900px wide copy for the carousels and previews (the build stops if one is missing):
+   cwebp -q 80 -resize 900 0 1.webp -o 1-small.webp
    When photos change but keep their numbers, rename the folder: browsers cache images for a week. */
 export type Project = {
 	id: string; // jumps to the project on its field's page: /visual-works/<field>/#<id>
@@ -150,6 +152,10 @@ export const fields: Field[] = [
 
 export const imagesOf = (p: Project) =>
 	p.ratios.map((_, i) => `/assets/img/${p.folder}/${i + 1}.webp`);
+
+export const smallOf = (src: string) => src.replace('.webp', '-small.webp');
+// For an <img>: the browser takes the small copy when it is sharp enough for the screen.
+export const srcsetOf = (src: string) => `${smallOf(src)} 900w, ${src} 1500w`;
 
 // A field's tab shows its newest project's year.
 export const yearOf = (f: Field) => f.projects.map((p) => p.year).sort().at(-1);

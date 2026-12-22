@@ -104,8 +104,7 @@
 					"place": "Cambridge English",
 					"description": "Achieved C2 proficiency level, demonstrating native-speaker equivalent command of written and spoken English.",
 					"tags": [
-						"C2 proficiency",
-						"Native Speaker"
+						"C2 proficiency"
 					]
 				},
 				{
@@ -141,7 +140,7 @@
 		</div>
 		<!-- A small copy of the homepage's holo card. -->
 		<div class="card hero-card about-portrait" use:holo>
-			<img src="/assets/img/card.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="hero-bg" />
+			<img src="/assets/img/card-small.webp" alt="Luka Liefers looking through binoculars in a pine forest" class="hero-bg" />
 		</div>
 	</div>
 

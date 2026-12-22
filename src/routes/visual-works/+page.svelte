@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Meta from '$lib/Meta.svelte';
-	import { fields, imagesOf, yearOf } from '$lib/data/projects';
+	import { fields, imagesOf, smallOf, srcsetOf, yearOf } from '$lib/data/projects';
 
 	// One slide per project: its main image (1.webp) in the upper row, its second one in the lower.
 	// Projects with a single image are in the upper row only.
@@ -52,7 +52,11 @@
 								href={s.href} tabindex="-1" class="slide" class:dim={active && active !== s.field} style:aspect-ratio={s.ratio}
 								onpointerenter={point(s.field)} onpointerleave={point(null)}
 							>
-								<img src={s.src} alt="" decoding="async" draggable="false" />
+								<!-- A slide is at most a quarter of the window high (see .carousel), on phones just under half its width. -->
+								<img
+									src={s.src} srcset={srcsetOf(s.src)} sizes="(max-width: 900px) {Math.round(45 * s.ratio)}vw, {Math.round(25 * s.ratio)}vw"
+									alt="" decoding="async" draggable="false"
+								/>
 							</a>
 						{/each}
 					{/each}
@@ -68,7 +72,7 @@
 				onpointerenter={point(f.id)} onpointerleave={point(null)}
 			>
 				<span class="folder-peek" aria-hidden="true">
-					{#each f.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
+					{#each f.projects.flatMap(imagesOf).slice(0, 3) as src}<img src={smallOf(src)} alt="" loading="lazy" decoding="async" />{/each}
 				</span>
 				<span class="folder-tab">{yearOf(f)}</span>
 				<span class="folder-body"><span class="folder-title font-akony">{f.title.toUpperCase()}</span></span>

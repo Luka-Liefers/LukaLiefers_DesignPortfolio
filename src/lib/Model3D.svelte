@@ -12,9 +12,12 @@
 		const start = () =>
 			// Hidden at this screen size (e.g. phones): don't download anything.
 			el.getClientRects().length &&
-			import('$lib/three/stage').then((m) => {
-				if (!gone) remove = m.addModel(el, src, turn, zoom);
-			});
+			import('$lib/three/stage')
+				.then((m) => {
+					if (!gone) remove = m.addModel(el, src, turn, zoom);
+				})
+				// No 3D on this device, or the code didn't load: the page works without the model.
+				.catch(() => el.classList.add('failed'));
 		if (document.readyState === 'complete') start();
 		else addEventListener('load', start, { once: true });
 		return () => {

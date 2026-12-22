@@ -10,6 +10,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Google's own file, weights 400 to 700, Latin characters. */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/assets/fonts/Montserrat.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg-dark: #1a1a1a;
@@ -25,8 +33,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { min-height: 100%; }
-/* Text and spacing grow with big screens: 16px up to 1440px wide, rising to 22px at 2560px (1440p). */
-html { font-size: clamp(16px, calc(8.28px + 0.536vw), 22px); }
+/* Text and spacing grow with big screens: 16px up to 1440px wide, rising to 22px at 2560px (1440p).
+   In percentages, so it also follows the text size people set in their browser. */
+html { font-size: clamp(100%, calc(51.75% + 0.536vw), 137.5%); }
 
 body {
   font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -93,7 +102,7 @@ img { display: block; }
 .hero-text .highlight { font-size: min(2rem, (100cqi - 3rem) / 10.8); font-weight: 700; }
 
 /* Holographic hero: tilts toward the pointer; a coral foil and a soft glare follow it.
-   main.js sets --mx/--my (pointer position) and --rx/--ry (tilt) while the mouse is over it. */
+   holo.js sets --mx/--my (pointer position) and --rx/--ry (tilt) while the mouse is over it. */
 .card.hero-card {
   transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -249,6 +258,11 @@ img { display: block; }
 .notfound-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; }
 .notfound-links a { padding: 0.75rem 0; color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
 .notfound-links a:hover { color: #fff; }
+/* No 3D on this device: the model's box goes, and the 404 page shows its number as text. */
+.model3d.failed { display: none; }
+.index-row:has(.failed) { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.notfound-title { font-size: min(11rem, 26vw); line-height: 1; color: var(--coral); }
+.notfound-page:not(:has(.failed)) .notfound-title,
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
@@ -269,6 +283,8 @@ img { display: block; }
 /* The homepage's holo card, small: its own width beats the card's height-based size at every screen size. */
 .hero-card.about-portrait { width: clamp(7rem, 14vw, 12rem); height: auto; border-radius: 1rem; }
 .contact-links { margin-top: 1.25rem; font-size: 1.15rem; color: rgba(255,255,255,0.6); }
+/* A taller area to tap, without moving anything. */
+.contact-links a, .folder-contact a { display: inline-block; max-width: 100%; padding: 0.6rem 0; margin: -0.6rem 0; overflow-wrap: anywhere; }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
 
@@ -465,12 +481,13 @@ img { display: block; }
 .folder-page article { min-height: calc(100vh - var(--nav-h) - 1.5rem - 1.1 * min(3.4vw, 3rem) - var(--peek)); display: flex; flex-direction: column; }
 .folder-page .folder-tab { padding-left: 3rem; }
 .folder-band { background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 3rem 0; border-bottom: 1px solid var(--rule); }
-.folder-page .folder-title { font-size: min(5vw, 4.5rem); padding-bottom: 1rem; }
+/* the last size: ILLUSTRATION never wider than the folder */
+.folder-page .folder-title { font-size: min(5vw, 4.5rem, (100vw - var(--side) - 6rem) / 15.2); padding-bottom: 1rem; }
 .folder-page .folder-body { flex: 1; border-radius: 0; padding: 0 3rem 3rem; }
 
 /* The end of an open folder: an email address, then the next folder standing in front of it. */
 .folder-contact { margin: 2rem 0 5.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.folder-contact a { font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.3em; white-space: nowrap; }
+.folder-contact a { font-weight: 700; color: inherit; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .next-folder {
   grid-column: 2; position: relative; z-index: 1; display: block; margin-top: -4rem; text-decoration: none;
   filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.3));
@@ -491,7 +508,7 @@ img { display: block; }
   margin-bottom: 2rem;
 }
 .project-intro h2 { font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.2; }
-.project-subtitle { margin-top: 0.35rem; font-weight: 600; }
+.project-subtitle { margin-top: 0.35rem; font-weight: 700; }
 .project-hook { margin: 0.75rem 0 1.25rem; max-width: 40rem; line-height: 1.6; }
 .folder .tag { background: transparent; border-color: var(--rule); color: var(--ink); }
 .folder-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
@@ -523,11 +540,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* Fact strip: label column + value, separated by hairlines like the resume rows. */
 .project-facts { border-top: 1px solid var(--rule, rgba(255,255,255,0.1)); }
 .project-facts > div {
-  display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem;
   padding: 0.55rem 0; border-bottom: 1px solid var(--rule, rgba(255,255,255,0.1));
 }
 .project-facts dt { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft, rgba(255,255,255,0.6)); align-self: center; }
-.project-facts dd { font-size: 0.95rem; }
+.project-facts dd { font-size: 0.95rem; overflow-wrap: anywhere; }
 
 @media (max-width: 900px) {
   .site-nav { padding: 0 1.25rem; }
@@ -564,17 +581,22 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .lightbox img { max-width: none; width: auto; height: 70dvh; }
   .folder-tags, .project-facts { order: 2; margin-bottom: 1.25rem; }
 }
-@media (max-width: 600px) {
+/* In em, so it also applies on wider screens when people set larger text. The vw sizes keep the bar and
+   the title inside the screen then; at normal text size the rem ones are smaller and win. */
+@media (max-width: 37.5em) {
   /* The name on two lines, like on the card, so both links fit beside it. */
-  .site-nav .site-name { width: min-content; white-space: normal; font-size: 0.75rem; line-height: 1.25; }
-  .works-head h1 { font-size: 2rem; }
+  .site-nav { padding: 0 min(1.25rem, 5.2vw); gap: min(1rem, 4vw); }
+  .site-nav nav { gap: min(1.1rem, 4.6vw); }
+  .site-nav nav a { font-size: min(0.85rem, 3.6vw); }
+  .site-nav .site-name { width: min-content; white-space: normal; font-size: min(0.75rem, 3.1vw); line-height: 1.25; }
+  .works-head h1 { font-size: min(2rem, 10.4vw); }
   .works-head .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
 }
 @media (max-width: 360px) {
-  .site-nav { padding: 0 1rem; gap: 0.5rem; }
-  .site-nav nav { gap: 0.7rem; }
-  .site-nav nav a { font-size: 0.72rem; }
-  .site-nav .site-name { font-size: 0.65rem; }
+  .site-nav { padding: 0 min(1rem, 4.5vw); gap: min(0.5rem, 2.3vw); }
+  .site-nav nav { gap: min(0.7rem, 3.2vw); }
+  .site-nav nav a { font-size: min(0.72rem, 3.3vw); }
+  .site-nav .site-name { font-size: min(0.65rem, 3vw); }
 }
 
 /* =========================================================
@@ -622,7 +644,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
   .hero-card.about-portrait { width: 6.5rem; }
   .subtitle { font-size: 0.85rem; margin-top: 0.75rem; }
-  .section-title { font-size: 0.95rem; }
+  .section-title { font-size: min(0.95rem, 4.75vw); }
   .section-title { --tab-h: 3.4rem; --slope: 2.83rem; }
   .section-label { padding-left: 1rem; padding-right: 0.75rem; }
   .item-bar-header { gap: 0.75rem; padding: 1rem; }

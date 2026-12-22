@@ -2,11 +2,12 @@
 	import { beforeNavigate } from '$app/navigation';
 	import Meta from '$lib/Meta.svelte';
 	import Model3D from '$lib/Model3D.svelte';
-	import { fields, imagesOf, yearOf } from '$lib/data/projects';
+	import { fields, imagesOf, srcsetOf, yearOf } from '$lib/data/projects';
 
 	let { data } = $props();
 	const f = $derived(data.field);
 	const next = $derived(fields[(fields.indexOf(f) + 1) % fields.length]);
+	const peek = $derived(next.projects.flatMap(imagesOf).slice(0, 3));
 
 	// The image shown large. The browser's own dialog handles Escape and keyboard focus.
 	let dialog: HTMLDialogElement;
@@ -70,7 +71,7 @@
 		<span class="folder-body">
 			<span class="folder-title font-akony">{next.title.toUpperCase()}</span>
 			<span class="next-peek">
-				{#each next.projects.flatMap(imagesOf).slice(0, 3) as src}<img {src} alt="" loading="lazy" decoding="async" />{/each}
+				{#each peek as src}<img {src} srcset={srcsetOf(src)} sizes="{Math.round(100 / peek.length)}vw" alt="" loading="lazy" decoding="async" />{/each}
 			</span>
 		</span>
 	</a>

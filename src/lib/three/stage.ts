@@ -63,8 +63,10 @@ function frame() {
 	let any = false;
 	for (const v of views) {
 		if (!v.onScreen) continue;
-		any = true;
-		if (!v.still) v.mixer?.update(dt);
+		if (!v.still) {
+			any = true;
+			v.mixer?.update(dt);
+		}
 		const w = v.el.clientWidth, h = v.el.clientHeight;
 		if (w < 1 || h < 1) continue;
 		const size = v.renderer.getSize(new Vector2());
@@ -78,12 +80,15 @@ function frame() {
 	if (any) raf = requestAnimationFrame(frame);
 }
 
+// Models that stand still are drawn once here, each time they come into view or the window changes size.
 function run() {
 	if (!raf && views.size) {
 		clock.getDelta(); // don't jump after a pause
 		raf = requestAnimationFrame(frame);
 	}
 }
+
+addEventListener('resize', run);
 
 function play(v: View, name: string, opts: { once?: boolean; reverse?: boolean } = {}) {
 	const a = v.actions[name];
@@ -181,7 +186,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 			target.addEventListener('click', click);
 		}
 		io?.observe(el);
-	});
+	}, undefined, () => el.classList.add('failed'));
 
 	return () => {
 		views.delete(v);

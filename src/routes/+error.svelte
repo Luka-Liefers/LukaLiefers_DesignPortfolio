@@ -8,8 +8,8 @@
 </svelte:head>
 
 <main class="notfound-page">
-	<!-- The model spells 404 itself; the heading keeps it for screen readers. -->
-	<h1 class="sr-only">404, page not found</h1>
+	<!-- The model spells 404 itself; this shows only when it can't load. Screen readers always get it. -->
+	<h1 class="notfound-title font-akony">404<span class="sr-only">, page not found</span></h1>
 	<Model3D src="/assets/models/Folder_404.glb" zoom={1.6} class="notfound-model" />
 	<p class="notfound-text">This page doesn't exist (anymore).</p>
 	<p class="notfound-links"><a href="/">back home</a> <a href="/visual-works/">see the work</a></p>
