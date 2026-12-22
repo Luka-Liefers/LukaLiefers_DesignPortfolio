@@ -153,6 +153,18 @@ export const fields: Field[] = [
 export const imagesOf = (p: Project) =>
 	p.ratios.map((_, i) => `/assets/img/${p.folder}/${i + 1}.webp`);
 
+// The images in two columns that are as equal in height as possible, in order: the first ones on the left.
+// Worked out here, not with CSS columns: browsers divide those differently, or leave one empty.
+export const columnsOf = (p: Project) => {
+	const heights = p.ratios.map((r) => 1 / r), n = heights.length;
+	const sum = (a: number[]) => a.reduce((s, h) => s + h, 0);
+	const tallest = (k: number) => Math.max(sum(heights.slice(0, k)), sum(heights.slice(k)));
+	let split = 1;
+	for (let k = 2; k < n; k++) if (tallest(k) < tallest(split)) split = k;
+	const all = heights.map((_, i) => i);
+	return n > 1 ? [all.slice(0, split), all.slice(split)] : [all];
+};
+
 export const smallOf = (src: string) => src.replace('.webp', '-small.webp');
 // For an <img>: the browser takes the small copy when it is sharp enough for the screen.
 export const srcsetOf = (src: string) => `${smallOf(src)} 900w, ${src} 1500w`;

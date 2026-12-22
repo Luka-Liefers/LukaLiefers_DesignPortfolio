@@ -153,10 +153,13 @@ img { display: block; }
 /* turned over, the vertical tilt works the other way round */
 .turned .flip-inner { rotate: y 180deg; transform: rotateX(calc(-1 * var(--rx, 0deg))) rotateY(var(--ry, 0deg)); }
 .flip .card.hero-card {
-  position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; animation: none; transition: none;
+  position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; animation: none; transition: opacity 0s 0.13s;
   transform: none; -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
 .flip .card.card-back { transform: rotateY(180deg); background-color: var(--coral); }
+/* The side that is turned away is also switched off, at the moment the card stands on its edge (0.13s into the turn,
+   0.26s into the deal). backface-visibility alone is not enough: some browsers let the text of the front shine through. */
+.flip:not(.turned) .card.card-back, .turned .card.hero-card:not(.card-back) { opacity: 0; }
 /* The logo fills the room above the facts; it lies over the foil, which would tint it. */
 .back-logo { position: absolute; z-index: 3; inset: 0 0 auto; height: 58%; }
 .card-back dl { position: absolute; inset: auto 1.5rem 1.5rem; display: grid; gap: min(1rem, 3.5cqi); }
@@ -171,10 +174,14 @@ img { display: block; }
 .flip:has(.flip-button:hover) .turn-icon { opacity: 1; rotate: 90deg; }
 
 /* On the first visit the card is dealt: thrown in face down, it turns over as it lands. Then the prints rise. */
-.deal .flip-inner { animation: deal 1.3s cubic-bezier(0.3, 0.7, 0.25, 1) backwards; }
-@keyframes deal {
-  from { translate: 0 95vh; rotate: y -180deg; transform: rotateX(30deg) rotateZ(16deg); }
-}
+.deal .flip-inner { animation: 1.3s cubic-bezier(0.3, 0.7, 0.25, 1) backwards; animation-name: deal, dealTilt; }
+.deal .flip-inner .card.card-back { animation: faceUp 0.26s; }
+.deal .flip-inner .card.hero-card:not(.card-back) { animation: faceDown 0.26s; }
+@keyframes faceUp { from, to { opacity: 1; } }
+@keyframes faceDown { from, to { opacity: 0; } }
+/* Two animations: the build drops translate and rotate from a keyframe that also has a transform. */
+@keyframes deal { from { translate: 0 95vh; rotate: y -180deg; } }
+@keyframes dealTilt { from { transform: rotateX(30deg) rotateZ(16deg); } }
 .deal .index-peek img { animation: printUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.55s + var(--i) * 0.09s) backwards; }
 @keyframes printUp { from { translate: 0 120%; } }
 
@@ -243,7 +250,7 @@ img { display: block; }
   font-size: clamp(1.1rem, 1.8vw, 1.8rem); letter-spacing: 0.04em; line-height: 1;
   transition: color 0.25s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.index-model { flex: none; width: var(--object); aspect-ratio: 1; min-height: 0; } /* 0: the old drawing's height must not hold it open when the window shrinks */
+.index-model { flex: none; width: var(--object); aspect-ratio: 1; }
 /* The work leads: a much larger row than About, sized to the index's own width (cqi) so it always fits. */
 .index-main { flex-wrap: wrap; padding: 0 0 1.25rem; border-top: 0; row-gap: 1.25rem; }
 /* Prints of the work stand behind the row: cut off by its top line, free to stick out above. */
@@ -305,6 +312,8 @@ img { display: block; }
 .notfound-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; }
 .notfound-links a { padding: 0.75rem 0; color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
 .notfound-links a:hover { color: #fff; }
+/* The height of the last drawing must not hold the box open when the window changes size. */
+.model3d { min-height: 0; }
 /* No 3D on this device: the model's box goes, and the 404 page shows its number as text. */
 .model3d.failed { display: none; }
 .index-row:has(.failed) { padding-top: 1.25rem; padding-bottom: 1.25rem; }
@@ -572,10 +581,11 @@ img { display: block; }
 .project-hook { margin: 0.75rem 0 1.25rem; max-width: 40rem; line-height: 1.6; }
 .folder .tag { background: transparent; border-color: var(--rule); color: var(--ink); }
 .folder-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.gallery { columns: 2; column-gap: 1.25rem; }
-.gallery.single { columns: 1; max-width: 60rem; }
+.gallery { display: flex; gap: 1.25rem; }
+.gallery.single { max-width: 60rem; }
+.gallery-column { flex: 1; min-width: 0; }
 .gallery button {
-  display: block; width: 100%; margin-bottom: 1.25rem; padding: 0; break-inside: avoid;
+  display: block; width: 100%; margin-bottom: 1.25rem; padding: 0;
   border: 0; border-radius: 0.5rem; background: rgba(0,0,0,0.15); cursor: zoom-in;
 }
 .gallery button:focus-visible { outline-color: var(--ink); }
@@ -584,7 +594,6 @@ img { display: block; }
 @media (min-width: 901px) {
   .project.beside { display: grid; grid-template-columns: minmax(0, 1fr) min(50%, (100vh - var(--nav-h) - 3rem) * 0.8); gap: 4rem; align-items: start; }
   .beside .project-intro { grid-template-columns: 1fr; margin: 0; }
-  .beside .gallery { columns: 1; }
 }
 
 /* An image shown large: as big as the window allows; on phones larger than the screen, to slide around in. */
@@ -634,16 +643,15 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .folder-body { padding: 0.75rem 1.25rem 1.25rem; }
   .folder-band { padding: 0.75rem 1.25rem 0; }
   .folder-page .folder-body { padding: 0 1.25rem 2.5rem; }
-  .gallery { columns: 1; }
   .folder-page .folder-title { font-size: 5.4vw; }
   .folder-page .folder-tab { padding-left: 1.25rem; }
   .folder-page .next-folder .folder-title { font-size: 5.4vw; }
   .next-peek { gap: 0.75rem; }
   /* One column: the first image comes right after the text, before the tags and facts. */
   .project { display: flex; flex-direction: column; }
-  .project-intro, .project-intro > div, .gallery { display: contents; }
+  .project-intro, .project-intro > div, .gallery, .gallery-column { display: contents; }
   .gallery button { order: 3; flex: none; }
-  .gallery button:first-child { order: 1; }
+  .gallery-column:first-child button:first-child { order: 1; }
   .lightbox { overflow: auto; }
   .lightbox img { width: auto; height: 70dvh; }
   .folder-tags, .project-facts { order: 2; margin-bottom: 1.25rem; }
@@ -808,6 +816,6 @@ html[data-move="back"]::view-transition-new(root) { animation: none; }
   .carousel-track {
     animation: none !important;
   }
-  .flip-inner, .is-holo .flip-inner { transition: none; }
+  .flip-inner, .is-holo .flip-inner, .flip .card.hero-card { transition: none; }
   .carousel { overflow-x: auto; cursor: auto; } /* scroll by hand instead */
 }

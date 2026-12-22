@@ -3,7 +3,7 @@
 	import { beforeNavigate } from '$app/navigation';
 	import Meta from '$lib/Meta.svelte';
 	import Model3D from '$lib/Model3D.svelte';
-	import { fields, imagesOf, peekOf, printOf, smallOf, srcsetOf, type Project } from '$lib/data/projects';
+	import { columnsOf, fields, imagesOf, peekOf, printOf, smallOf, srcsetOf, type Project } from '$lib/data/projects';
 
 	let { data } = $props();
 	const f = $derived(data.field);
@@ -95,14 +95,18 @@
 						</dl>
 					</div>
 					<div class="gallery" class:single={images.length === 1}>
-						{#each images as src, i}
-							<button type="button" aria-label="Enlarge: {p.alts[i]}" onclick={() => enlarge(p, i)}>
-								<!-- The first ones are on screen at once: the small copy is there while the sharp one loads. -->
-								<img
-									{src} alt={p.alts[i]} style:aspect-ratio={p.ratios[i]}
-									data-print={printOf(p, i)} style:background-image={n === 0 && i < 3 ? `url(${smallOf(src)})` : undefined}
-									loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
-							</button>
+						{#each columnsOf(p) as column}
+							<div class="gallery-column">
+								{#each column as i}
+									<button type="button" aria-label="Enlarge: {p.alts[i]}" onclick={() => enlarge(p, i)}>
+										<!-- The first ones are on screen at once: the small copy is there while the sharp one loads. -->
+										<img
+											src={images[i]} alt={p.alts[i]} style:aspect-ratio={p.ratios[i]}
+											data-print={printOf(p, i)} style:background-image={n === 0 && i < 3 ? `url(${smallOf(images[i])})` : undefined}
+											loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+									</button>
+								{/each}
+							</div>
 						{/each}
 					</div>
 				</section>
