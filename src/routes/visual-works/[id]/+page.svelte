@@ -13,9 +13,12 @@
 	path="/visual-works/{f.id}/"
 />
 
-<!-- An open folder: its 3D object in a narrow side column, then every project in full, one below the other. -->
+<!-- An open folder: the way back and its 3D object in a narrow side column, then every project in full, one below the other. -->
 <main class="folder-page">
-	<div class="folder-side"><Model3D src={f.model} class="side-model" /></div>
+	<div class="folder-side">
+		<a href="/visual-works/" class="back-link">← All works</a>
+		<Model3D src={f.model} class="side-model" />
+	</div>
 	<article class="folder tone-{f.tone}">
 		<header>
 			<span class="folder-tab">{yearOf(f)}</span>
