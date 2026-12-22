@@ -25,6 +25,11 @@
 	description="Portfolio of Luka Liefers, a graphic designer based in Groningen: illustration, photography, 3D modeling and branding."
 />
 
+<!-- On both sides of the card, so it tilts and turns along. -->
+{#snippet turnIcon()}
+	<svg class="turn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" /></svg>
+{/snippet}
+
 <main class="homepage" class:deal>
 	<!-- A trading card with two sides. The button lies over it and stays still while the card turns. -->
 	<div class="flip" class:turned use:holo>
@@ -38,17 +43,17 @@
 						<p class="hero-place">based in Groningen</p>
 					</div>
 				</div>
+				{@render turnIcon()}
 			</div>
 			<div class="card hero-card card-back">
 				<Model3D src="/assets/models/LogoLL.glb" shown={turned} turn={14} zoom={1.25} class="back-logo" />
 				<dl>
 					{#each facts as [label, value]}<div><dt>{label}</dt><dd>{value}</dd></div>{/each}
 				</dl>
+				{@render turnIcon()}
 			</div>
 		</div>
-		<button type="button" class="flip-button" aria-label="Turn the card over" aria-pressed={turned} onclick={() => (turned = !turned)}>
-			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" /></svg>
-		</button>
+		<button type="button" class="flip-button" aria-label="Turn the card over" aria-pressed={turned} onclick={() => (turned = !turned)}></button>
 	</div>
 
 	<!-- An index: the work large, About small under it, each with its 3D object in front of it. -->
