@@ -28,6 +28,8 @@ type View = {
 	renderer: WebGLRenderer;
 	scene: Scene;
 	camera: PerspectiveCamera;
+	model?: Object3D;
+	turn: number;
 	mixer?: AnimationMixer;
 	actions: Record<string, AnimationAction>;
 	onScreen: boolean;
@@ -40,6 +42,19 @@ const views = new Set<View>();
 const loader = new GLTFLoader();
 const clock = new Clock();
 let raf = 0;
+
+// The mouse, which the models turn toward a little. Touch leaves them facing their own way.
+let mouse: { x: number; y: number } | undefined;
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+
+function look(v: View, dt: number) {
+	if (!v.model || !mouse) return;
+	const r = v.el.getBoundingClientRect();
+	const x = (mouse.x - r.left - r.width / 2) / innerWidth, y = (mouse.y - r.top - r.height / 2) / innerHeight;
+	const k = 1 - Math.exp(-dt * 5);
+	v.model.rotation.y += (v.turn + x * 0.9 - v.model.rotation.y) * k;
+	v.model.rotation.x += (y * 0.35 - v.model.rotation.x) * k;
+}
 
 const io =
 	typeof IntersectionObserver !== 'undefined'
@@ -66,6 +81,7 @@ function frame() {
 		if (!v.still) {
 			any = true;
 			v.mixer?.update(dt);
+			look(v, dt);
 		}
 		const w = v.el.clientWidth, h = v.el.clientHeight;
 		if (w < 1 || h < 1) continue;
@@ -154,7 +170,7 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 	const click = () => play(v, 'open', { once: true, reverse: (open = !open) === false });
 
 	const v: View = {
-		el, renderer, scene, camera, actions: {}, onScreen: false, popped: false, still,
+		el, renderer, scene, camera, turn: (turn * Math.PI) / 180, actions: {}, onScreen: false, popped: false, still,
 		dispose() {
 			io?.unobserve(el);
 			target.removeEventListener('pointerenter', enter);
@@ -174,7 +190,8 @@ export function addModel(el: HTMLElement, src: string, turn = 0, zoom = 1): () =
 
 	loader.load(src, (gltf) => {
 		if (!views.has(v)) return; // removed while loading
-		gltf.scene.rotation.y = (turn * Math.PI) / 180;
+		gltf.scene.rotation.y = v.turn;
+		v.model = gltf.scene;
 		scene.add(gltf.scene);
 		frameCamera(gltf.scene, camera, zoom);
 		v.mixer = new AnimationMixer(gltf.scene);

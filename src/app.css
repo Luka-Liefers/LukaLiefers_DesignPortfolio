@@ -135,8 +135,8 @@ img { display: block; }
     rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 35%, transparent 70%);
   mix-blend-mode: soft-light;
 }
-.hero-card.is-holo::before { opacity: 0.32; }
-.hero-card.is-holo::after { opacity: 1; }
+.is-holo.hero-card::before, .is-holo .hero-card::before { opacity: 0.32; }
+.is-holo.hero-card::after, .is-holo .hero-card::after { opacity: 1; }
 /* Touch screens have no hover: the foil drifts slowly on its own (moved with transform, so no repainting). */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .hero-card { clip-path: inset(0 round var(--r)); } /* the foil is larger than the card; see .hero-bg */
@@ -146,6 +146,44 @@ img { display: block; }
   }
 }
 @keyframes holoDrift { from { transform: translate(-12%, -8%); } to { transform: translate(12%, 8%); } }
+
+/* The homepage's card has two sides and turns over on a click. .flip stays still (and catches the mouse),
+   .flip-inner tilts and turns, the two .hero-cards are its faces. */
+.flip { position: relative; flex: none; height: min(75vh, 140vw); aspect-ratio: 5 / 7; perspective: 1200px; }
+.flip-inner {
+  position: absolute; inset: 0; transform-style: preserve-3d; rotate: y 0deg;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: rotate 0.9s cubic-bezier(0.3, 1.25, 0.4, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.is-holo .flip-inner { transition: rotate 0.9s cubic-bezier(0.3, 1.25, 0.4, 1), transform 0.12s ease-out; }
+/* turned over, the vertical tilt works the other way round */
+.turned .flip-inner { rotate: y 180deg; transform: rotateX(calc(-1 * var(--rx, 0deg))) rotateY(var(--ry, 0deg)); }
+.flip .card.hero-card {
+  position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; animation: none; transition: none;
+  transform: none; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.flip .card.card-back { transform: rotateY(180deg); background-color: var(--coral); }
+.back-mark {
+  position: absolute; top: 1.5rem; left: 1.5rem; font-size: 24cqi; line-height: 1; color: var(--bg-dark);
+}
+.card-back dl { position: absolute; inset: auto 1.5rem 1.5rem; display: grid; gap: min(1rem, 3.5cqi); }
+.card-back dt { font-size: min(0.85rem, 3.6cqi); color: var(--bg-dark); }
+.card-back dd { font-size: min(1.25rem, 5.2cqi); font-weight: 700; line-height: 1.25; }
+.card-back > div:last-of-type { padding-right: 2.5rem; }
+.flip-button { position: absolute; inset: 0; z-index: 4; border: 0; border-radius: 1.5rem; background: none; color: #fff; cursor: pointer; }
+.flip-button svg {
+  position: absolute; right: 1.4rem; bottom: 1.4rem; width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2;
+  opacity: 0.8; transition: rotate 0.6s cubic-bezier(0.3, 1.25, 0.4, 1), opacity 0.2s;
+}
+.flip-button:hover svg { opacity: 1; rotate: 90deg; }
+
+/* On the first visit the card is dealt: thrown in face down, it turns over as it lands. Then the prints rise. */
+.deal .flip-inner { animation: deal 1.3s cubic-bezier(0.3, 0.7, 0.25, 1) backwards; }
+@keyframes deal {
+  from { translate: 0 95vh; rotate: y -180deg; transform: rotateX(30deg) rotateZ(16deg); }
+}
+.deal .index-peek img { animation: printUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.55s + var(--i) * 0.09s) backwards; }
+@keyframes printUp { from { translate: 0 120%; } }
 
 /* Falling stars behind the landing page and the 404 page.
    Six star tiles of unrelated sizes overlap, so the pattern never visibly repeats.
@@ -425,6 +463,8 @@ img { display: block; }
 /* A row is a quarter of the window wide in height, but always low enough to show some of the lower
    row above the folders, and high enough for that row to reach behind the folders. */
 .carousel { position: relative; height: clamp((var(--room) + 4rem) / 2, 25vw, var(--room) - 7rem); }
+.carousel { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.carousel.held, .carousel.held .slide { cursor: grabbing; }
 .carousel + .carousel { margin-top: 1.25rem; }
 .carousel + .carousel .carousel-track { animation-direction: reverse; }
 .carousel-track {
@@ -534,7 +574,7 @@ img { display: block; }
   border: 0; border-radius: 0.5rem; background: rgba(0,0,0,0.15); cursor: zoom-in;
 }
 .gallery button:focus-visible { outline-color: var(--ink); }
-.gallery img { width: 100%; height: auto; border-radius: 0.5rem; }
+.gallery img { width: 100%; height: auto; border-radius: 0.5rem; background-size: cover; }
 /* A single upright image stands next to its text, never taller than the window. */
 @media (min-width: 901px) {
   .project.beside { display: grid; grid-template-columns: minmax(0, 1fr) min(50%, (100vh - var(--nav-h) - 3rem) * 0.8); gap: 4rem; align-items: start; }
@@ -543,9 +583,18 @@ img { display: block; }
 }
 
 /* An image shown large: as big as the window allows; on phones larger than the screen, to slide around in. */
-.lightbox { margin: auto; padding: 0; border: 0; max-width: 100vw; max-height: 100dvh; background: none; cursor: zoom-out; }
+/* As large as the screen: Safari cuts off the buttons at the edge of a scrolling dialog. */
+.lightbox { padding: 0; border: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; cursor: zoom-out; }
+.lightbox[open] { display: grid; }
 .lightbox::backdrop { background: rgba(26, 26, 26, 0.94); }
-.lightbox img { max-width: 94vw; max-height: 90dvh; width: 100rem; height: auto; object-fit: contain; border-radius: 0.5rem; }
+.lightbox img { margin: auto; width: min(94vw, 100rem, 90dvh * var(--ratio)); aspect-ratio: var(--ratio); border-radius: 0.5rem; }
+.lightbox-leaf {
+  position: fixed; z-index: 1; bottom: 0.75rem; left: 50%; translate: -50% 0; display: flex; align-items: center;
+  border-radius: 0.5rem; background: var(--bg-dark); color: #fff; font-size: 0.9rem; cursor: default;
+}
+.lightbox-leaf span { min-width: 3rem; text-align: center; }
+.lightbox-leaf button { width: 3rem; height: 2.75rem; border: 0; background: none; color: inherit; font: inherit; font-size: 1.2rem; cursor: pointer; }
+.lightbox-leaf button:hover { color: var(--coral); }
 .lightbox-close {
   position: fixed; z-index: 1; top: 0.75rem; right: 0.75rem; min-height: 2.75rem; padding: 0 1.1rem;
   border: 0; border-radius: 0.5rem; background: var(--bg-dark); color: #fff; font: inherit; font-size: 0.9rem; cursor: pointer;
@@ -593,7 +642,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .gallery button { order: 3; flex: none; }
   .gallery button:first-child { order: 1; }
   .lightbox { overflow: auto; }
-  .lightbox img { max-width: none; width: auto; height: 70dvh; }
+  .lightbox img { width: auto; height: 70dvh; }
   .folder-tags, .project-facts { order: 2; margin-bottom: 1.25rem; }
 }
 /* In em, so it also applies on wider screens when people set larger text. The vw sizes keep the bar and
@@ -620,7 +669,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 1024px) {
   /* Phones and tablets: the card first, then the objects as a list. */
   .homepage { height: auto; min-height: 100vh; overflow: auto; flex-direction: column; padding: 1.5rem 1.25rem 3rem; gap: 2.5rem; }
-  .hero-card { height: auto; width: min(100%, 26rem); }
+  .flip { height: auto; width: min(100%, 26rem); }
   .index { --object: 5rem; align-self: stretch; }
   .hero-overlay h1 { font-size: min(2rem, (100cqi - 3rem) / 9.3); }
   .hero-text p { font-size: 1.1rem; }
@@ -671,14 +720,82 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 
 /* =========================================================
+   PAGE CHANGES — words, folders and prints travel from page to page. transitions.ts marks <html> with
+   the kind of move and its phase; --go is the name a folder or print keeps on both pages.
+   ========================================================= */
+[class*="go-"], .folder-title > span { display: inline-block; }
+html[data-phase] .site-nav { view-transition-name: site-nav; }
+html[data-phase] .go-luka { view-transition-name: luka; }
+html[data-phase] .go-liefers { view-transition-name: liefers; }
+html[data-move="swap"] .go-visual { view-transition-name: visual; }
+html[data-move="swap"] .go-works { view-transition-name: works; }
+html[data-move="swap"] .go-about { view-transition-name: about; }
+html[data-phase] [class*="go-"] { view-transition-class: word; }
+
+/* Homepage and overview: the prints behind Visual Works become the first round of the upper carousel. */
+html[data-move="swap"] .index-peek img,
+html[data-move="swap"] .carousel:first-child .slide.first,
+/* Opening a folder: the prints sticking out of it, or the slide that was clicked, land in the gallery. */
+html[data-move="open"][data-phase="old"] :is(.folder:focus-visible .folder-peek img, .slide.picked, .next-peek img),
+html[data-move="open"][data-phase="new"] .gallery .print.carried { view-transition-name: var(--go); view-transition-class: print; }
+@media (hover: hover) {
+  html[data-move="open"][data-phase="old"] .folder:hover .folder-peek img { view-transition-name: var(--go); view-transition-class: print; }
+}
+html[data-move="open"][data-phase="old"] :is(.folders .folder, .next-folder),
+html[data-move="open"][data-phase="new"] article.folder,
+html[data-move="back"][data-phase="new"] .folders .folder { view-transition-name: var(--go); view-transition-class: folder; }
+html[data-move="open"][data-phase="old"] :is(.folders, .next-folder) .folder-title > span,
+html[data-move="open"][data-phase="new"] article .folder-title > span { view-transition-name: var(--go); view-transition-class: title; }
+/* Only the part on screen is animated: a whole page of images is too much for a phone. */
+html[data-move="open"][data-phase="new"] .folder-page article.folder { height: calc(100vh - var(--nav-h)); min-height: 0; overflow: clip; }
+
+::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(root) { animation-duration: 0.2s; }
+::view-transition-new(root) { animation-duration: 0.35s; }
+/* Words without a place on the next page are gone at once. */
+::view-transition-old(*.word):only-child, ::view-transition-old(*.title):only-child { animation-duration: 0.12s; }
+::view-transition-group(*.folder) { z-index: 1; }
+::view-transition-group(*.print) { z-index: 2; }
+::view-transition-group(*.title) { z-index: 3; }
+::view-transition-group(site-nav) { z-index: 4; }
+::view-transition-group(*.word) { z-index: 5; }
+/* A folder grows like paper being pulled out: the page inside keeps its size and comes into view. */
+::view-transition-old(*.folder), ::view-transition-new(*.folder) {
+  width: 100%; height: 100%; object-fit: none; object-position: 0 0; mix-blend-mode: normal;
+}
+::view-transition-old(*.folder) { animation: none; }
+::view-transition-new(*.folder) { animation: vtShow 0.1s both; }
+/* The folders that stay shut sink away; on the way back they all come up again. */
+::view-transition-old(*.folder):only-child { animation: vtSink 0.35s cubic-bezier(0.5, 0, 0.8, 0.4) both; }
+::view-transition-new(*.folder):only-child { animation: vtSink 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) reverse both; }
+::view-transition-old(*.print), ::view-transition-new(*.print), ::view-transition-old(zoom), ::view-transition-new(zoom) {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem; mix-blend-mode: normal;
+}
+::view-transition-old(*.print), ::view-transition-old(zoom) { animation: none; }
+::view-transition-new(*.print), ::view-transition-new(zoom) { animation: vtShow 0.25s 0.3s both; }
+::view-transition-old(*.print):only-child { animation: vtShow 0.2s reverse both; }
+::view-transition-new(*.print):only-child { animation-delay: 0.15s; }
+/* Going back: the open page drops off the screen, with the overview already lying behind it. */
+html[data-move="back"]::view-transition-old(root) { z-index: 1; animation: vtDrop 0.45s cubic-bezier(0.5, 0, 0.8, 0.4) both; mix-blend-mode: normal; }
+html[data-move="back"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-move="back"]::view-transition-new(*.folder):only-child { animation-delay: 0.2s; }
+@keyframes vtShow { from { opacity: 0; } }
+@keyframes vtSink { to { translate: 0 110%; } }
+@keyframes vtDrop { to { translate: 0 100vh; } }
+.zoomed { view-transition-name: zoom; }
+
+/* =========================================================
    Accessibility — honour reduced-motion preferences
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   .card,
   .notfound-page::before,
   .homepage::before,
+  .deal .flip-inner,
+  .deal .index-peek img,
   .carousel-track {
     animation: none !important;
   }
-  .carousel { overflow-x: auto; } /* scroll by hand instead */
+  .flip-inner, .is-holo .flip-inner { transition: none; }
+  .carousel { overflow-x: auto; cursor: auto; } /* scroll by hand instead */
 }

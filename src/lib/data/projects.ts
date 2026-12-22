@@ -157,5 +157,11 @@ export const smallOf = (src: string) => src.replace('.webp', '-small.webp');
 // For an <img>: the browser takes the small copy when it is sharp enough for the screen.
 export const srcsetOf = (src: string) => `${smallOf(src)} 900w, ${src} 1500w`;
 
+// The name an image keeps while it travels from one page to the next (see transitions.ts).
+export const printOf = (p: Project, i: number) => `print-${p.id}-${i}`;
+// A folder's preview images: the first three of all its projects.
+export const peekOf = (f: Field) =>
+	f.projects.flatMap((p) => imagesOf(p).map((src, i) => ({ src, print: printOf(p, i) }))).slice(0, 3);
+
 // A field's tab shows its newest project's year.
 export const yearOf = (f: Field) => f.projects.map((p) => p.year).sort().at(-1);
