@@ -169,7 +169,7 @@ img { display: block; }
 .card-back dl { position: absolute; inset: auto 1.5rem 1.5rem; display: grid; gap: min(1rem, 3.5cqi); }
 .card-back dt { font-size: min(0.85rem, 3.6cqi); color: var(--bg-dark); }
 .card-back dd { font-size: min(1.25rem, 5.2cqi); font-weight: 700; line-height: 1.25; }
-.card-back > div:last-of-type { padding-right: 2.5rem; }
+.card-back dl > div:last-child { padding-right: 2.5rem; } /* room for the turn icon */
 .flip-button { position: absolute; inset: 0; z-index: 4; border: 0; border-radius: 1.5rem; background: none; color: #fff; cursor: pointer; }
 .flip-button svg {
   position: absolute; right: 1.4rem; bottom: 1.4rem; width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2;

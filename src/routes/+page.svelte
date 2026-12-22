@@ -16,8 +16,7 @@
 	const facts = [
 		['Focus', 'Graphic work & 3D modeling'],
 		['Studies', 'Communication & Multimedia Design, NHL Stenden'],
-		['Tools', 'Blender, Procreate, Clip Studio Paint'],
-		['Camera', 'Canon EOS R8']
+		['Tools', 'Blender, Procreate, Clip Studio Paint']
 	];
 </script>
 
