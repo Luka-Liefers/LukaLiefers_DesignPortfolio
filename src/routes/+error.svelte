@@ -12,5 +12,5 @@
 	<h1 class="sr-only">404, page not found</h1>
 	<Model3D src="/assets/models/Folder_404.glb" zoom={1.6} class="notfound-model" />
 	<p class="notfound-text">This page doesn't exist (anymore).</p>
-	<a href="/" class="notfound-link">back home</a>
+	<p class="notfound-links"><a href="/">back home</a> <a href="/visual-works/">see the work</a></p>
 </main>

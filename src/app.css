@@ -84,7 +84,9 @@ img { display: block; }
 .hero-card { container-type: inline-size; }
 .hero-overlay h1 {
   font-size: min(2.5rem, (100cqi - 3rem) / 9.3); line-height: 1; letter-spacing: 0.05em;
-  color: var(--coral); text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  color: var(--coral);
+  /* a tight dark edge plus a soft glow: the forest behind it is bright in places */
+  text-shadow: 0 0 2px rgba(0,0,0,0.7), 0 1px 6px rgba(0,0,0,0.75), 0 0 18px rgba(0,0,0,0.6);
 }
 .hero-text { color: #fff; }
 .hero-text p { font-size: 1.4rem; margin: 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
@@ -244,11 +246,9 @@ img { display: block; }
 }
 .notfound-model { width: min(44rem, 96vw); height: min(62vh, 72vw); cursor: pointer; }
 .notfound-text { margin-top: 0.5rem; color: rgba(255, 255, 255, 0.7); }
-.notfound-link {
-  margin-top: 1rem; color: var(--coral-light); font-size: 0.85rem;
-  letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
-}
-.notfound-link:hover { color: #fff; }
+.notfound-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; }
+.notfound-links a { padding: 0.75rem 0; color: var(--coral-light); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.notfound-links a:hover { color: #fff; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
@@ -460,7 +460,7 @@ img { display: block; }
 .folder-side { position: sticky; top: var(--nav-h); padding: 0.5rem 1rem 0 3rem; }
 .back-link { display: inline-block; padding: 0.4rem 0; font-size: 0.9rem; white-space: nowrap; color: var(--coral); transition: color 0.2s; }
 .back-link:hover { color: var(--coral-light); }
-.side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 0.75rem 0 0 -1rem; cursor: pointer; }
+.side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 0.75rem 0 0 -1rem; }
 /* leaves room for the next folder, so its title shows even when the work is short */
 .folder-page article { min-height: calc(100vh - var(--nav-h) - 1.5rem - 1.1 * min(3.4vw, 3rem) - var(--peek)); display: flex; flex-direction: column; }
 .folder-page .folder-tab { padding-left: 3rem; }
