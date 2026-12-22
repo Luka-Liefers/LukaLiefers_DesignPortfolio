@@ -1,6 +1,13 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "build",
+  "redirects": [
+    {
+      "source": "/visual-works/:field/:project{/}?",
+      "destination": "/visual-works/:field/#:project",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",

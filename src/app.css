@@ -20,10 +20,11 @@
   --coral-light: #ff9896;
   --text-white: #ffffff;
   --text-gray: #a0a0a0;
+  --nav-h: 3.5rem;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { height: 100%; }
+html, body { min-height: 100%; }
 /* Text and spacing grow with big screens: 16px up to 1440px wide, rising to 22px at 2560px (1440p). */
 html { font-size: clamp(16px, calc(8.28px + 0.536vw), 22px); }
 
@@ -182,8 +183,8 @@ img { display: block; }
   to   { transform: skewX(14deg) translateY(800px); }
 }
 
-/* The index: three rows divided by thin lines; its object on the left, the word beside it. */
-.index { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+/* The index: rows divided by thin lines; its object on the left, the word beside it. */
+.index { container-type: inline-size; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .index-row {
   display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem);
   padding: 0.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -191,19 +192,31 @@ img { display: block; }
 }
 .index-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 .index-word {
-  font-size: clamp(1.6rem, 3.6vw, 3.6rem); letter-spacing: 0.04em; line-height: 1;
+  font-size: clamp(1.1rem, 1.8vw, 1.8rem); letter-spacing: 0.04em; line-height: 1;
   transition: color 0.25s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.index-sub {
-  display: block; margin-top: 0.6rem; font-family: Montserrat, sans-serif; font-size: 0.7rem;
-  letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
-}
-.index-model { flex: none; width: min(11rem, 22vh); aspect-ratio: 1; }
+.index-model { flex: none; width: min(7rem, 14vh); aspect-ratio: 1; }
+/* The work leads: a much larger row than About, sized to the index's own width (cqi) so it always fits. */
+.index-main { padding: 1.5rem 0; }
+.index-main .index-word { font-size: 7.5cqi; }
+.index-main .index-model { width: min(28cqi, 45vh); }
 .index-row:hover .index-word, .index-row:focus-visible .index-word { color: var(--coral); transform: translateX(0.75rem); }
 .index-row:focus-visible { outline: none; }
 
 /* One visible keyboard focus ring for every link and button. */
 :focus-visible { outline: 2px solid var(--coral-light); outline-offset: 3px; }
+
+/* The bar on every page behind the homepage; it stays in view while the work scrolls. */
+.site-nav {
+  position: sticky; top: 0; z-index: 10; height: var(--nav-h); padding: 0 3rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--bg-dark);
+}
+.site-name { font-size: 0.95rem; letter-spacing: 0.05em; white-space: nowrap; color: var(--coral); }
+.site-nav nav { display: flex; gap: 2rem; }
+.site-nav nav a { padding: 0.5rem 0; font-size: 0.9rem; white-space: nowrap; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+.site-nav a:hover, .site-nav nav a.current { color: #fff; }
+.site-nav nav a.current { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
 
 /* =========================================================
    404 PAGE — the 404 folder model on the stars, text under it
@@ -229,22 +242,17 @@ img { display: block; }
    RESUME PAGE — accordion
    ========================================================= */
 .resume-page {
-  min-height: 100vh; width: 100%;
+  min-height: calc(100vh - var(--nav-h)); width: 100%;
   background-color: var(--bg-dark); color: #fff;
 }
-.resume-page .header { padding: 2rem 3rem; }
-.resume-page .back-link {
-  display: inline-block; margin-bottom: 1rem; color: var(--coral);
-  transition: color 0.2s; font-size: 0.9rem;
-}
-.resume-page .back-link:hover { color: var(--coral-light); }
+.resume-page .header { padding: 1.5rem 3rem 2rem; }
 .resume-page h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
 .resume-page .subtitle { margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
 /* About: intro on the left, portrait on the right. */
 .about-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
 /* The homepage's holo card, small: its own width beats the card's height-based size at every screen size. */
 .hero-card.about-portrait { width: clamp(7rem, 14vw, 12rem); height: auto; border-radius: 1rem; }
-.contact-links { margin-top: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+.contact-links { margin-top: 1.25rem; font-size: 1.15rem; color: rgba(255,255,255,0.6); }
 .contact-links a { color: var(--coral); transition: color 0.2s; }
 .contact-links a:hover { color: var(--coral-light); }
 
@@ -332,16 +340,11 @@ img { display: block; }
    VISUAL WORKS — folders (overview) and an open folder per field
    ========================================================= */
 .works-page {
-  min-height: 100vh; display: flex; flex-direction: column;
-  padding: 2rem 3rem 0; overflow-x: clip;
+  min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column;
+  padding: 0.5rem 3rem 0; overflow-x: clip;
 }
-.works-page .back-link, .folder-page .back-link {
-  display: inline-block; margin-bottom: 1rem; color: var(--coral);
-  transition: color 0.2s; font-size: 0.9rem;
-}
-.works-page .back-link:hover, .folder-page .back-link:hover { color: var(--coral-light); }
 .works-head h1 { font-size: 2.5rem; letter-spacing: 0.05em; line-height: 1.1; }
-.works-head .subtitle { margin-top: 1.5rem; max-width: 34rem; font-size: 0.95rem; color: rgba(255,255,255,0.6); }
+.works-head .subtitle { margin-top: 0.25rem; font-size: 0.95rem; color: rgba(255,255,255,0.6); }
 
 /* Each folder sets its own colours; text, rules and tags inside follow them. */
 .folder { --folder: #4f4f4f; --ink: #fff; --ink-soft: rgba(255,255,255,0.6); --rule: rgba(255,255,255,0.14); color: var(--ink); }
@@ -362,114 +365,77 @@ img { display: block; }
 }
 /* Akony is wide (PHOTOGRAPHY is ~16x its font size), so titles scale with the folder width. */
 .folder-title { display: block; font-size: min(2.3vw, 2.75rem); letter-spacing: 0.04em; line-height: 1.1; }
+.folder-projects { display: block; margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink-soft); }
 
-/* Overview: overlapping folders; each lower folder's tab rests on the one above. The top two split the
-   width; the bottom-right one starts at 40% and covers the end of the bottom-left one (whose title,
-   3D MODELING at ~33% of the width, stays clear of it). */
+/* Overview: open folders with their work standing up out of them. The lower two stand in front of the
+   upper two, whose bodies run on behind the lower images. The top two split the width; the
+   bottom-right one starts at 40% and covers the end of the bottom-left one. */
 .folders {
-  --overlap: 6rem; /* lower folders cover 3rem of the upper ones' bodies, so a lifted one shows no gap */
+  --peek: clamp(9rem, 21vh, 22rem); /* how far the images rise above the tab */
+  --front: 6.5rem; /* how much of a folder's body shows */
+  --behind: calc(var(--peek) + 3rem); /* how far it runs on behind the next folder's images and tab */
   display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 10fr) minmax(0, 50fr);
-  /* top padding: room for the images that rise out on hover; the -2rem bottom runs the folders past
-     the page edge, so a lifted one never shows a gap below it */
-  margin: auto -3rem -2rem; padding-top: 7rem;
+  margin: auto -3rem 0; padding-top: 1.5rem;
 }
 .folders .folder {
-  position: relative; display: block;
-  filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45));
-  transition: filter 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; isolation: isolate; display: block; padding-top: var(--peek);
+  transition: filter 0.35s ease;
 }
-.folders .folder-body { height: 12rem; padding-top: 1.5rem; }
+.folders .folder-body { height: calc(var(--front) + var(--behind)); }
 .folders .folder:nth-child(odd) { grid-column: 1 / 3; }
 .folders .folder:nth-child(2) { grid-column: 3; }
 .folders .folder:nth-child(4) { grid-column: 2 / 4; }
-.folders .folder:nth-child(n+3) { grid-row: 2; margin-top: calc(-1 * var(--overlap)); }
-.folders .folder:nth-child(n+3) .folder-body { height: 10rem; }
+.folders .folder:nth-child(n+3) { grid-row: 2; margin-top: calc(-1 * var(--behind)); }
+.folders .folder:nth-child(n+3) .folder-body { height: var(--front); }
 .folders .folder:focus-visible { outline: none; }
 .folders .folder:focus-visible .folder-title { text-decoration: underline; text-underline-offset: 0.3em; }
 
-/* Hover: three images rise out of the folder and the other folders dim. */
+/* The work: up to three images side by side, their lower part tucked into the folder. */
 .folder-peek {
-  position: absolute; z-index: 0; left: 1.5rem; top: 3.75rem;
+  position: absolute; z-index: 0; inset: 0 1.5rem auto; height: calc(var(--peek) + 4rem);
   display: flex; pointer-events: none;
 }
 .folder-peek img {
-  width: 9rem; height: 7rem; object-fit: cover; border-radius: 0.4rem;
-  margin-right: -1.5rem; box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.4);
-  transform: translateY(0) rotate(var(--tilt));
+  flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 0.4rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.4); transform: rotate(var(--tilt, 0deg));
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.folder-peek img:nth-child(1) { --tilt: -7deg; }
-.folder-peek img:nth-child(2) { --tilt: 2deg; transition-delay: 0.04s; }
-.folder-peek img:nth-child(3) { --tilt: 8deg; transition-delay: 0.08s; }
+.folder-peek img + img { margin-left: -0.75rem; }
+.folder-peek img:nth-child(1):not(:only-child) { --tilt: -2deg; }
+.folder-peek img:nth-child(2) { --tilt: 1deg; }
+.folder-peek img:nth-child(3) { --tilt: 2.5deg; }
 @media (hover: hover) {
-  .folder:hover .folder-peek img, .folder:focus-visible .folder-peek img { transform: translateY(-8.5rem) rotate(var(--tilt)); }
-  /* The hovered folder lifts a little, as if picked up. */
-  .folders .folder:hover, .folders .folder:focus-visible { transform: translateY(-0.75rem); }
-  .folders:has(.folder:hover) .folder:not(:hover) { filter: drop-shadow(0 -0.4rem 1rem rgba(0,0,0,0.45)) brightness(0.45) saturate(0.6); }
+  /* The hovered folder's work rises further and the others dim a little. */
+  .folder:hover .folder-peek img, .folder:focus-visible .folder-peek img { transform: translateY(-1rem) rotate(var(--tilt, 0deg)); }
+  .folders:has(.folder:hover) .folder:not(:hover) { filter: brightness(0.6); }
 }
-@media (hover: none) { .folder-peek { display: none; } }
 
-/* Inside a folder (a field, or one project): a narrow empty column on the left that sells the folder,
-   then the open folder to the right edge. Its tab and title stay pinned while the contents scroll. */
+/* Inside a folder: a narrow column on the left with its 3D object, then the open folder to the right edge. */
 .folder-page {
-  --side: clamp(9.5rem, 13vw, 15rem);
-  min-height: 100vh; padding-top: 2rem;
+  --side: clamp(8rem, 12vw, 14rem);
+  min-height: calc(100vh - var(--nav-h)); padding-top: 0.5rem;
   display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-items: start;
 }
-.folder-side { position: sticky; top: 0; padding: 0.9rem 1rem 0 2rem; white-space: nowrap; }
-.folder-page .back-link { margin: 0; }
-/* The field's 3D folder object, under the back link. */
-.side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin: 1.5rem 0 0 -1.5rem; cursor: pointer; }
-.folder-page .folder { min-height: calc(100vh - 2rem); display: flex; flex-direction: column; }
+.folder-side { position: sticky; top: var(--nav-h); padding: 0 1rem 0 2rem; }
+.side-model { width: calc(100% + 2rem); aspect-ratio: 1; margin-left: -1.5rem; cursor: pointer; }
+.folder-page .folder { min-height: calc(100vh - var(--nav-h) - 0.5rem); display: flex; flex-direction: column; }
 /* Coral fields open into a muted light grey to read on for long; the overview keeps the coral. */
 .folder-page .folder.tone-coral { --folder: #cfcfcc; --ink: #1a1a1a; --ink-soft: rgba(26,26,26,0.65); --rule: rgba(26,26,26,0.16); }
-/* The pinned head; the page colour fills the gap beside the sloped tab so scrolled content stays hidden. */
-.folder-head { position: sticky; top: 0; z-index: 2; background: var(--bg-dark); }
 .folder-page .folder-tab { padding-left: 3rem; }
-.folder-band { background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 3rem 0; }
+.folder-band { background: var(--folder); border-radius: 0 0.75rem 0 0; padding: 0.75rem 3rem 0; border-bottom: 1px solid var(--rule); }
 .folder-page .folder-title { font-size: min(5vw, 4.5rem); padding-bottom: 1rem; }
-.folder-page .folder-title.small { font-size: min(3.2vw, 3rem); }
-.folder-page .folder-body { flex: 1; border-radius: 0; padding: 0 3rem 4rem; }
+.folder-page .folder-body { flex: 1; border-radius: 0; padding: 0 3rem 3rem; }
 
-/* Field page, list layout: one row per project; hovering opens the row and enlarges its preview. */
-.work-labels, .work-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 18rem); column-gap: 2rem; }
-.work-labels, .work-more-inner, .work-caption, .work-num {
-  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft);
+/* A project: what it is on the left, the facts on the right, then the images at full width. */
+.project { padding-top: 1.75rem; scroll-margin-top: var(--nav-h); }
+.project + .project { margin-top: 3rem; border-top: 1px solid var(--rule); }
+.project-intro {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: start;
+  margin-bottom: 2rem;
 }
-.work-labels { padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
-.work-list, .work-grid { list-style: none; }
-.work-row { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
-.work-name { font-size: clamp(1.2rem, 1.9vw, 1.75rem); line-height: 1.25; }
-.work-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.work-more-inner { min-height: 0; overflow: hidden; display: flex; gap: 3rem; line-height: 1.8; }
-.work-more-inner > * { margin-top: 1.75rem; }
-.work-tags { display: flex; flex-direction: column; }
-.work-preview {
-  grid-column: 2; grid-row: 1 / span 2; width: 100%; height: 5.5rem; object-fit: cover;
-  border-radius: 0.4rem; transition: height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.work-row:hover .work-more, .work-row:focus-visible .work-more { grid-template-rows: 1fr; }
-.work-row:hover .work-preview, .work-row:focus-visible .work-preview { height: 11rem; }
-@media (hover: none) { .work-more { grid-template-rows: 1fr; } .work-preview { height: 9rem; } }
-
-/* Field page, grid layout (Photoworks): numbered covers with a caption. */
-.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem; padding-top: 1.5rem; }
-.work-tile { position: relative; display: block; }
-/* On hover the image zooms inside its unchanged frame. */
-.work-cover { position: relative; display: block; overflow: hidden; border-radius: 0.4rem; }
-.work-cover img {
-  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.work-tile:hover .work-cover img, .work-tile:focus-visible .work-cover img { transform: scale(1.1); }
-/* The number tag sits over the cover's top-left corner, half outside it, on the folder's colour. */
-.work-num { position: absolute; z-index: 1; top: -0.65rem; left: -0.65rem; padding: 0.35rem 0.55rem; line-height: 1; background: var(--folder); }
-.work-caption { display: block; margin-top: 0.9rem; line-height: 1.7; }
-.work-caption b { font-weight: 400; color: var(--ink); }
-
-.folder-intro { max-width: 40rem; margin: 1.5rem 0 2.5rem; }
-.folder-subtitle { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
-.folder-hook { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.project-intro h2 { font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.2; }
+.project-subtitle { margin-top: 0.35rem; font-weight: 600; }
+.project-hook { margin: 0.75rem 0 1.25rem; max-width: 40rem; line-height: 1.6; }
 .folder .tag { background: transparent; border-color: var(--rule); color: var(--ink); }
 .folder-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .gallery { columns: 2; column-gap: 1.25rem; }
@@ -480,7 +446,7 @@ img { display: block; }
 }
 
 /* Fact strip: label column + value, separated by hairlines like the resume rows. */
-.project-facts { margin: 0 0 1.5rem; max-width: 37.5rem; border-top: 1px solid var(--rule, rgba(255,255,255,0.1)); }
+.project-facts { border-top: 1px solid var(--rule, rgba(255,255,255,0.1)); }
 .project-facts > div {
   display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
   padding: 0.55rem 0; border-bottom: 1px solid var(--rule, rgba(255,255,255,0.1));
@@ -489,33 +455,33 @@ img { display: block; }
 .project-facts dd { font-size: 0.95rem; }
 
 @media (max-width: 900px) {
-  .works-page { padding: 1.5rem 1.25rem 0; }
-  .folder-page { display: flex; flex-direction: column; align-items: stretch; padding-top: 1.5rem; }
-  .folder-side { position: static; padding: 0 1.25rem 1rem; }
-  .side-model { display: none; }
+  .site-nav { padding: 0 1.25rem; }
+  .site-nav nav { gap: 1.1rem; }
+  .site-name { font-size: 0.7rem; }
+  .site-nav nav a { font-size: 0.85rem; }
+  .works-page { padding: 0.5rem 1.25rem 0; }
+  .folder-page { display: flex; flex-direction: column; align-items: stretch; }
+  .folder-side { display: none; }
   .folder-page .folder { flex: 1; min-height: 0; }
-  .folders { --overlap: 3.5rem; grid-template-columns: 1fr; margin: 3rem -1.25rem 0; padding-top: 0; }
+  /* One folder per row, each standing in front of the one before it. */
+  .folders { --peek: 42vw; --front: 6rem; grid-template-columns: 1fr; margin: 0 -1.25rem; }
   .folders .folder:nth-child(n) { grid-column: auto; grid-row: auto; }
-  .folders .folder + .folder { margin-top: calc(-1 * var(--overlap)); }
-  .folders .folder-body, .folders .folder:nth-child(n+3) .folder-body { height: 8.5rem; }
-  .folders .folder:last-child .folder-body { height: 11rem; }
+  .folders .folder + .folder { margin-top: calc(-1 * var(--behind)); }
+  .folders .folder:nth-child(n) .folder-body { height: calc(var(--front) + var(--behind)); }
+  .folders .folder:last-child .folder-body { height: var(--front); }
+  .folder-peek { left: 1.25rem; right: 1.25rem; }
   .folder-tab { padding: 0 1.25rem; }
   .folder-body { padding: 0.75rem 1.25rem 1.25rem; }
   .folder-band { padding: 0.75rem 1.25rem 0; }
   .folder-page .folder-body { padding: 0 1.25rem 2.5rem; }
   .gallery { columns: 1; }
   .folder-title, .folder-page .folder-title { font-size: 5.4vw; }
-  .folder-page .folder-title.small { font-size: 4.2vw; }
   .folder-page .folder-tab { padding-left: 1.25rem; }
-  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-intro { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .works-head h1 { font-size: 2rem; }
   .works-head .subtitle { font-size: 0.85rem; margin-top: 1rem; }
-  .work-labels { display: none; }
-  .work-row { grid-template-columns: 1fr; }
-  .work-preview { grid-column: 1; grid-row: 1; height: 12rem; margin-bottom: 1rem; }
-  .work-grid { grid-template-columns: 1fr; }
 }
 
 /* =========================================================
@@ -526,7 +492,7 @@ img { display: block; }
   .homepage { height: auto; min-height: 100vh; overflow: auto; flex-direction: column; padding: 1.5rem 1.25rem 3rem; gap: 2.5rem; }
   .hero-card { height: auto; width: min(100%, 26rem); }
   .index { align-self: stretch; }
-  .index-model { width: 6.5rem; }
+  .index-model { width: 5rem; }
   .hero-overlay h1 { font-size: min(2rem, (100cqi - 3rem) / 9.3); }
   .hero-text p { font-size: 1.1rem; }
   .hero-text .highlight { font-size: min(1.5rem, (100cqi - 3rem) / 10.8); }
@@ -540,8 +506,8 @@ img { display: block; }
   .hero-text .highlight { font-size: min(1.25rem, (100cqi - 2rem) / 10.8); }
   .card:hover { transform: none; }
   .index-row { gap: 0.75rem; }
-  .index-word { font-size: 1.35rem; }
-  .index-model { width: 5rem; }
+  .index-word { font-size: 1rem; }
+  .index-model { width: 4rem; }
 }
 
 /* =========================================================

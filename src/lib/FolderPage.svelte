@@ -2,42 +2,22 @@
 	import type { Snippet } from 'svelte';
 	import Model3D from '$lib/Model3D.svelte';
 
-	// An open folder filling the page: a narrow side column with the back link, then the folder.
-	let {
-		back,
-		backLabel,
-		tone,
-		tab,
-		title,
-		small = false,
-		model,
-		head,
-		children
-	}: {
-		back: string;
-		backLabel: string;
+	// An open folder filling the page: its 3D object in a narrow side column, then the folder.
+	let { tone, tab, title, model, children }: {
 		tone: string;
 		tab: string | undefined;
 		title: string;
-		small?: boolean;
-		model?: string;
-		head?: Snippet;
+		model: string;
 		children: Snippet;
 	} = $props();
 </script>
 
 <main class="folder-page">
-	<div class="folder-side">
-		<a href={back} class="back-link">← {backLabel}</a>
-		{#if model}<Model3D src={model} class="side-model" />{/if}
-	</div>
+	<div class="folder-side"><Model3D src={model} class="side-model" /></div>
 	<article class="folder tone-{tone}">
 		<header class="folder-head">
 			<span class="folder-tab">{tab}</span>
-			<div class="folder-band">
-				<h1 class="folder-title font-akony" class:small>{title.toUpperCase()}</h1>
-				{@render head?.()}
-			</div>
+			<div class="folder-band"><h1 class="folder-title font-akony">{title.toUpperCase()}</h1></div>
 		</header>
 		<div class="folder-body">{@render children()}</div>
 	</article>

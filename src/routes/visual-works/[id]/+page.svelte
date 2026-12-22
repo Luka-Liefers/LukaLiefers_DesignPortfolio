@@ -13,44 +13,29 @@
 	path="/visual-works/{f.id}/"
 />
 
-<FolderPage back="/visual-works/" backLabel="See all works" tone={f.tone} tab={yearOf(f)} title={f.title} model={f.model}>
-	{#snippet head()}
-		<!-- The grid has no column labels, but keeps the same rule under the title. -->
-		<div class="work-labels" aria-hidden="true">
-			{#if f.layout === 'list'}<span>Project</span><span>Preview</span>{:else}<span>&nbsp;</span>{/if}
-		</div>
-	{/snippet}
-
-	{#if f.layout === 'grid'}
-		<ol class="work-grid">
-			{#each f.projects as p, i (p.id)}
-				<li>
-					<a href="/visual-works/{f.id}/{p.id}/" class="work-tile">
-						<span class="work-num">{String(i + 1).padStart(2, '0')}</span>
-						<span class="work-cover">
-							<img src={imagesOf(p)[0]} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-						</span>
-						<span class="work-caption"><b>{p.title}</b><br />{p.year} · {p.subtitle}</span>
-					</a>
-				</li>
-			{/each}
-		</ol>
-	{:else}
-		<ul class="work-list">
-			{#each f.projects as p, i (p.id)}
-				<li>
-					<a href="/visual-works/{f.id}/{p.id}/" class="work-row">
-						<span class="work-name">{p.title}</span>
-						<span class="work-more">
-							<span class="work-more-inner">
-								<span>{p.year}</span>
-								<span class="work-tags">{#each p.tags as t}<span>{t}</span>{/each}</span>
-							</span>
-						</span>
-						<img class="work-preview" src={imagesOf(p)[0]} alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
-					</a>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+<!-- Every project of the field in full, one below the other. -->
+<FolderPage tone={f.tone} tab={yearOf(f)} title={f.title} model={f.model}>
+	{#each f.projects as p, n (p.id)}
+		{@const images = imagesOf(p)}
+		<section class="project" id={p.id}>
+			<div class="project-intro">
+				<div>
+					<h2>{p.title}</h2>
+					<p class="project-subtitle">{p.subtitle}</p>
+					<p class="project-hook">{p.hook}</p>
+					<div class="folder-tags">
+						{#each p.tags as tag}<span class="tag">{tag}</span>{/each}
+					</div>
+				</div>
+				<dl class="project-facts">
+					{#each [['Year', p.year], ...p.facts] as [label, value]}<div><dt>{label}</dt><dd>{value}</dd></div>{/each}
+				</dl>
+			</div>
+			<div class="gallery" class:single={images.length === 1}>
+				{#each images as src, i}
+					<img {src} alt="{p.title}, image {i + 1} of {images.length}" loading={n === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+				{/each}
+			</div>
+		</section>
+	{/each}
 </FolderPage>

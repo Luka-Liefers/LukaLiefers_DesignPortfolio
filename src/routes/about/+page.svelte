@@ -135,7 +135,6 @@
 <main class="resume-page">
 	<div class="header about-head">
 		<div>
-			<a href="/" class="back-link">← Back</a>
 			<h1 class="font-akony">ABOUT</h1>
 			<p class="subtitle">Communication &amp; Multimedia Design student at NHL Stenden, with experience in sales, coaching and education.</p>
 			<p class="contact-links"><a href="mailto:lukaliefers@icloud.com">lukaliefers@icloud.com</a> · <a href="https://www.instagram.com/lukaliefers/" target="_blank" rel="noopener">Instagram</a></p>
