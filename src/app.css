@@ -196,7 +196,7 @@ img { display: block; }
 }
 
 /* The index: rows divided by thin lines; its object on the left, the word beside it. */
-.index { container-type: inline-size; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.index { --object: min(7rem, 14vh); container-type: inline-size; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .index-row {
   display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem);
   padding: 0.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -207,7 +207,7 @@ img { display: block; }
   font-size: clamp(1.1rem, 1.8vw, 1.8rem); letter-spacing: 0.04em; line-height: 1;
   transition: color 0.25s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.index-model { flex: none; width: min(7rem, 14vh); aspect-ratio: 1; }
+.index-model { flex: none; width: var(--object); aspect-ratio: 1; }
 /* The work leads: a much larger row than About, sized to the index's own width (cqi) so it always fits. */
 .index-main { flex-wrap: wrap; padding: 0 0 1.25rem; border-top: 0; row-gap: 1.25rem; }
 /* Prints of the work stand behind the row: cut off by its top line, free to stick out above. */
@@ -226,10 +226,8 @@ img { display: block; }
 .index-main:hover .index-peek img, .index-main:focus-visible .index-peek img { transform: translateY(calc(var(--drop) - 1rem)) rotate(var(--tilt)); }
 .index-main .index-word { flex: 1; min-width: 0; font-size: 7.5cqi; }
 .index-main .index-model { width: min(28cqi, 45vh); }
-/* PC: the small object stands centred under the large one, so both words start on the same line. */
-@media (min-width: 1025px) {
-  .index-row:not(.index-main) .index-model { margin: 0 calc((min(28cqi, 45vh) - min(7rem, 14vh)) / 2); }
-}
+/* The small object stands centred under the large one, so both words start on the same line. */
+.index-row:not(.index-main) .index-model { margin: 0 calc((min(28cqi, 45vh) - var(--object)) / 2); }
 .index-row:hover .index-word, .index-row:focus-visible .index-word { color: var(--coral); transform: translateX(0.75rem); }
 .index-row:focus-visible { outline-offset: -2px; }
 
@@ -618,8 +616,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   /* Phones and tablets: the card first, then the objects as a list. */
   .homepage { height: auto; min-height: 100vh; overflow: auto; flex-direction: column; padding: 1.5rem 1.25rem 3rem; gap: 2.5rem; }
   .hero-card { height: auto; width: min(100%, 26rem); }
-  .index { align-self: stretch; }
-  .index-model { width: 5rem; }
+  .index { --object: 5rem; align-self: stretch; }
   .hero-overlay h1 { font-size: min(2rem, (100cqi - 3rem) / 9.3); }
   .hero-text p { font-size: 1.1rem; }
   .hero-text .highlight { font-size: min(1.5rem, (100cqi - 3rem) / 10.8); }
@@ -634,7 +631,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .card:hover { transform: none; }
   .index-row { gap: 0.75rem; }
   .index-word { font-size: 1rem; }
-  .index-model { width: 4rem; }
+  .index { --object: 4rem; }
+  /* Four prints would be thin strips here: only the last two, 3D and branding. */
+  .index-peek img:nth-child(-n + 2) { display: none; }
 }
 
 /* =========================================================
